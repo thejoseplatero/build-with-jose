@@ -1,0 +1,262 @@
+<title>The Never-Automate List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --surface: #fcf9f6; --surface-container: #f0edea;
+  --ink: #15171c; --ink-soft: #3d3a36; --ink-mute: #6c655e;
+  --ink-10: rgba(21,23,28,0.10);
+  --orange: #ff4a1c; --orange-deep: #d6310a;
+  --accent-text: var(--orange-deep);  /* --orange is 3.20:1 on cream, fails AA */ --orange-soft: #ffe4dc;
+  --paper: #ffffff; --char: #1c1c1a; --good: #1f6f4a; --good-soft: #e0f0e7;
+  --rule: rgba(21,23,28,0.18);
+  --serif: "Literata", "Iowan Old Style", Georgia, serif;
+  --sans: "Hanken Grotesk", -apple-system, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --max: 940px;
+}
+:root[data-theme="dark"] {
+  --surface: #14130f; --surface-container: #1e1c18; --ink: #f6f3ee;
+  --ink-soft: #d8d2c8; --ink-mute: #9a9287; --ink-10: rgba(246,243,238,0.14);
+  --orange: #ff6a3f; --orange-deep: #ff8a63; --orange-soft: #3a1d13;
+  --paper: #1c1a16; --char: #0e0d0b; --good: #6fc79b; --good-soft: #16281f;
+  --rule: rgba(246,243,238,0.22);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #14130f; --surface-container: #1e1c18; --ink: #f6f3ee;
+    --ink-soft: #d8d2c8; --ink-mute: #9a9287; --ink-10: rgba(246,243,238,0.14);
+    --orange: #ff6a3f; --orange-deep: #ff8a63; --orange-soft: #3a1d13;
+    --paper: #1c1a16; --char: #0e0d0b; --good: #6fc79b; --good-soft: #16281f;
+    --rule: rgba(246,243,238,0.22);
+  }
+}
+.paste, .rule-strip, .closing, .astep.last, th { --accent-text: #ff9c7a; }
+* , *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--surface); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; font-size: 16px; line-height: 1.6; }
+.sheet { max-width: var(--max); margin: 0 auto; padding: 40px 24px 80px; }
+h1,h2,h3 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+p { color: var(--ink-soft); margin: 0 0 12px; max-width: 68ch; }
+.sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; border-bottom: 1.5px solid var(--ink); padding-bottom: 18px; margin-bottom: 30px; flex-wrap: wrap; }
+.sheet-head .mark { display: inline-flex; padding: 6px; border: 1.5px solid var(--ink); background: var(--paper); }
+.sheet-head .who { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.3; }
+.sheet-head .who small { display: block; font-weight: 400; color: var(--ink-mute); font-size: 10px; letter-spacing: 0.12em; margin-top: 2px; }
+.namefield { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); }
+.namefield span { display: inline-block; border-bottom: 1px solid var(--rule); min-width: 170px; margin-left: 8px; }
+.eyebrow { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); display: block; margin-bottom: 10px; }
+.part { margin-bottom: 42px; }
+.part > h2 { font-size: 25px; margin: 0 0 8px; }
+.part > p.intro { font-size: 14.5px; color: var(--ink-mute); max-width: 64ch; margin: 0 0 18px; }
+.rule-strip { background: var(--char); color: #f6f3ee; padding: 14px 18px; font-family: var(--serif); font-style: italic; font-size: 17px; margin: 0 0 20px; }
+
+/* loop canvas */
+.loopgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lbox { border: 1.5px solid var(--ink); background: var(--paper); padding: 15px 16px; }
+.lbox.checker { background: var(--orange-soft); border-color: var(--accent-text); grid-column: 1 / -1; }
+.lbox.state { background: var(--surface-container); grid-column: 1 / -1; }
+.lbox .n { font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--accent-text); display: block; margin-bottom: 4px; }
+.lbox.state .n { color: var(--ink-mute); }
+.lbox h3 { font-size: 15px; margin: 0 0 3px; }
+.lbox .hint { font-size: 11.5px; color: var(--ink-mute); line-height: 1.4; margin-bottom: 9px; }
+.lbox .lines { background-image: repeating-linear-gradient(transparent 0 22px, var(--rule) 22px 23px); height: 68px; }
+.lbox.checker .lines { background-image: repeating-linear-gradient(transparent 0 22px, var(--orange) 22px 22.8px); opacity: 0.6; }
+
+.onesentence { border: 1.5px solid var(--ink); background: var(--paper); padding: 20px 22px; box-shadow: 6px 6px 0 var(--ink); margin-top: 18px; }
+.onesentence .k { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange-deep); display: block; margin-bottom: 10px; }
+.onesentence .big { border-bottom: 1.5px solid var(--rule); height: 34px; }
+.onesentence p { font-size: 12.5px; color: var(--ink-mute); margin: 10px 0 0; }
+
+.paste { background: var(--char); color: #e8e3db; border: 1.5px solid var(--ink); padding: 18px 20px; font-family: var(--mono); font-size: 12.5px; line-height: 1.7; white-space: pre-wrap; }
+.paste .k { color: #ff9c7a; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 10px; display: block; margin-bottom: 10px; }
+.paste .fill { color: #ffb08f; }
+
+.drift { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.dcol { border: 1.5px solid var(--ink); background: var(--paper); padding: 14px 16px; }
+.dcol .k { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--ink-mute); display: block; margin-bottom: 9px; }
+.dcol .lines { background-image: repeating-linear-gradient(transparent 0 22px, var(--rule) 22px 23px); height: 68px; }
+
+/* the list */
+.listbox { border: 2px solid var(--ink); background: var(--paper); padding: 28px 30px; box-shadow: 9px 9px 0 var(--orange); }
+.listbox h3 { font-size: 22px; margin: 0 0 6px; }
+.listbox .sub { font-size: 13.5px; color: var(--ink-mute); margin: 0 0 20px; }
+.lrow { display: grid; grid-template-columns: 26px 1fr; gap: 14px; margin-bottom: 20px; }
+.lrow .n { font-family: var(--mono); font-weight: 700; color: var(--accent-text); font-size: 15px; padding-top: 4px; }
+.lrow .fields .what { border-bottom: 1.5px solid var(--rule); height: 28px; }
+.lrow .fields .why { border-bottom: 1px solid var(--rule); height: 24px; margin-top: 8px; }
+.lrow .fields .lbl { font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); display: block; margin-top: 3px; }
+
+.qprompt { border-left: 3px solid var(--orange); padding-left: 16px; margin: 20px 0; }
+.qprompt p { font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--ink); margin: 0 0 8px; }
+.qprompt p:last-child { margin-bottom: 0; }
+.qprompt p.sharp { color: var(--orange-deep); font-weight: 700; font-style: normal; font-family: var(--sans); font-size: 15px; }
+
+.arc { display: grid; grid-template-columns: repeat(5,1fr); gap: 7px; margin-top: 16px; }
+.astep { border: 1px solid var(--ink-10); background: var(--paper); padding: 11px 12px; }
+.astep .n { font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--accent-text); display: block; margin-bottom: 4px; }
+.astep .t { font-size: 11px; color: var(--ink-soft); line-height: 1.35; }
+.astep.last { background: var(--char); border-color: var(--ink); }
+.astep.last .t { color: #cfc9c1; }
+.astep.last .n { color: #ff9c7a; }
+
+.closing { background: var(--char); color: #f6f3ee; padding: 26px 28px; margin-top: 22px; }
+.closing .k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #ff9c7a; display: block; margin-bottom: 12px; }
+.closing p { font-family: var(--serif); font-size: 18px; color: #fff; margin: 0; line-height: 1.45; max-width: 56ch; }
+
+.foot { border-top: 1.5px solid var(--ink); margin-top: 40px; padding-top: 16px; font-family: var(--mono); font-size: 10.5px; color: var(--ink-mute); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 720px) { .loopgrid, .drift { grid-template-columns: 1fr; } .arc { grid-template-columns: 1fr 1fr; } }
+@media print {
+  body { background: #fff; font-size: 11px; }
+  .sheet { padding: 0; max-width: none; }
+  .part { page-break-inside: avoid; margin-bottom: 24px; }
+  .page-break { page-break-before: always; }
+  .onesentence, .listbox { box-shadow: none; }
+}
+</style>
+
+<div class="sheet">
+
+  <div class="sheet-head">
+    <div style="display:flex; gap:12px; align-items:center;">
+      <span class="mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 11 11" shape-rendering="crispEdges">
+          <g fill="currentColor">
+            <rect x="1" y="1" width="2" height="2"></rect><rect x="3" y="1" width="2" height="2"></rect><rect x="5" y="1" width="2" height="2"></rect>
+            <rect x="1" y="3" width="2" height="2"></rect><rect x="7" y="3" width="2" height="2"></rect>
+            <rect x="1" y="5" width="2" height="2"></rect><rect x="3" y="5" width="2" height="2"></rect><rect x="5" y="5" width="2" height="2"></rect>
+            <rect x="1" y="7" width="2" height="2"></rect><rect x="7" y="7" width="2" height="2"></rect>
+          </g>
+          <rect x="7" y="1" width="2" height="2" fill="#ff4a1c"></rect>
+        </svg>
+      </span>
+      <span class="who">Session 05 &middot; Make it run without you<small>From Prompt to Agent</small></span>
+    </div>
+    <div class="namefield">Name<span></span></div>
+  </div>
+
+  <!-- PART 1 -->
+  <div class="part">
+    <span class="eyebrow">Part 1 &middot; 22 minutes</span>
+    <h2>Design one loop.</h2>
+    <div class="rule-strip">Small enough that you could read every run. If it is bigger than that, cut it in half.</div>
+
+    <div class="onesentence">
+      <span class="k">The job, in one sentence</span>
+      <div class="big"></div>
+      <p>If it takes two sentences, it is two loops, or it is too big. Cut it now, not later.</p>
+    </div>
+
+    <div class="loopgrid" style="margin-top:14px;">
+      <div class="lbox">
+        <span class="n">01</span>
+        <h3>Trigger</h3>
+        <span class="hint">What starts a run, without a person typing?</span>
+        <div class="lines"></div>
+      </div>
+      <div class="lbox">
+        <span class="n">02</span>
+        <h3>Isolation</h3>
+        <span class="hint">Where does it work, so two runs cannot collide?</span>
+        <div class="lines"></div>
+      </div>
+      <div class="lbox">
+        <span class="n">03</span>
+        <h3>Written rules</h3>
+        <span class="hint">What conventions must it not have to guess at?</span>
+        <div class="lines"></div>
+      </div>
+      <div class="lbox">
+        <span class="n">04</span>
+        <h3>Reach</h3>
+        <span class="hint">What outside the folder does it need to touch?</span>
+        <div class="lines"></div>
+      </div>
+      <div class="lbox checker">
+        <span class="n">05 &middot; the one people skip</span>
+        <h3>The checker</h3>
+        <span class="hint">A separate agent, with its own instructions and no memory of the work. What exactly is it looking for?</span>
+        <div class="lines"></div>
+      </div>
+      <div class="lbox state">
+        <span class="n">Underneath all five</span>
+        <h3>State</h3>
+        <span class="hint">Where does it write down what it did, so the next run starts from the last one?</span>
+        <div class="lines"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 2 -->
+  <div class="part">
+    <span class="eyebrow">Part 2 &middot; the checker</span>
+    <h2>Build it second, and build it separate.</h2>
+    <p class="intro">Adding "and check your work" to the first agent is not verification. It is the same judgment grading itself.</p>
+    <div class="paste"><span class="k">Starting point for your checker</span>You are reviewing work produced by another agent. You did not
+produce it and you have no stake in it being correct.
+
+Your only job is to find what is wrong with it.
+
+Check specifically: <span class="fill">[the things that would actually hurt if wrong]</span>
+
+List every problem you find. If you find none, say so plainly,
+but look properly first. Do not be generous.</div>
+    <p style="margin-top:14px; font-size:13.5px;"><b style="color:var(--ink);">Then run the whole thing twice.</b> Feed run one's output into run two and look for drift.</p>
+    <div class="drift">
+      <div class="dcol"><span class="k">Run one produced</span><div class="lines"></div></div>
+      <div class="dcol"><span class="k">Run two produced</span><div class="lines"></div></div>
+    </div>
+    <p style="margin-top:12px; font-size:13.5px;">Did anything drift? <span style="display:inline-block; border-bottom:1px solid var(--rule); min-width:340px;"></span></p>
+  </div>
+
+  <!-- PART 3 -->
+  <div class="part page-break">
+    <span class="eyebrow">Part 3 &middot; 10 minutes &middot; your last artifact</span>
+    <h2>Your never-automate list.</h2>
+    <p class="intro">Specific to your job. Not principles, decisions. The ones you are not handing to a loop no matter how good the checker gets.</p>
+
+    <div class="qprompt">
+      <p>Where would being wrong be expensive enough that speed does not pay for it?</p>
+      <p>Where does someone need to be accountable by name, not by process?</p>
+      <p>What would you be unable to explain afterwards if you had not done it yourself?</p>
+      <p class="sharp">And the honest one. What are you tempted to automate mostly because you dislike doing it?</p>
+    </div>
+
+    <div class="listbox">
+      <h3>I will not hand these to an unattended loop.</h3>
+      <p class="sub">Date it. Revisit it in six months. Expect it to change, and notice which direction.</p>
+
+      <div class="lrow"><span class="n">01</span><div class="fields"><div class="what"></div><span class="lbl">the decision</span><div class="why"></div><span class="lbl">because</span></div></div>
+      <div class="lrow"><span class="n">02</span><div class="fields"><div class="what"></div><span class="lbl">the decision</span><div class="why"></div><span class="lbl">because</span></div></div>
+      <div class="lrow"><span class="n">03</span><div class="fields"><div class="what"></div><span class="lbl">the decision</span><div class="why"></div><span class="lbl">because</span></div></div>
+      <div class="lrow" style="margin-bottom:0;"><span class="n">04</span><div class="fields"><div class="what"></div><span class="lbl">the decision</span><div class="why"></div><span class="lbl">because</span></div></div>
+
+      <p style="margin-top:22px; font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-mute);">Written on <span style="display:inline-block; border-bottom:1px solid var(--rule); min-width:130px;"></span></p>
+    </div>
+  </div>
+
+  <!-- PART 4 -->
+  <div class="part">
+    <span class="eyebrow">Five sessions</span>
+    <h2>What you did here.</h2>
+    <div class="arc">
+      <div class="astep"><span class="n">01</span><span class="t">Learned who decides, and that most of what you built was a workflow.</span></div>
+      <div class="astep"><span class="n">02</span><span class="t">Handed a decision over and watched a model make it.</span></div>
+      <div class="astep"><span class="n">03</span><span class="t">Found out whether it works, and what your fix quietly broke.</span></div>
+      <div class="astep"><span class="n">04</span><span class="t">Gave it your knowledge, and saw what it does at the edges.</span></div>
+      <div class="astep last"><span class="n">05</span><span class="t">Let it run, and wrote down what you never will.</span></div>
+    </div>
+
+    <div class="closing">
+      <span class="k">Last thing</span>
+      <p>Pick the narrowest loop on your list. Build it this month. Read every run for two weeks. If you cannot make yourself read them, that is your answer about whether it should run at all.</p>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>From Prompt to Agent &middot; Session 05 handout</span>
+    <span>Build with Jose</span>
+  </div>
+
+</div>

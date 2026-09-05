@@ -1,0 +1,439 @@
+<title>From Prompt to Agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --surface: #fcf9f6;
+  --surface-container: #f0edea;
+  --ink: #15171c;
+  --ink-soft: #3d3a36;
+  --ink-mute: #6c655e;
+  --ink-10: rgba(21,23,28,0.10);
+  --ink-06: rgba(21,23,28,0.06);
+  --orange: #ff4a1c;
+  --orange-deep: #d6310a;
+  --accent-text: var(--orange-deep);  /* --orange is 3.20:1 on cream, fails AA */
+  --orange-soft: #ffe4dc;
+  --paper: #ffffff;
+  --char: #1c1c1a;
+  --serif: "Literata", "Iowan Old Style", Georgia, serif;
+  --sans: "Hanken Grotesk", -apple-system, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --max: 1040px;
+}
+:root[data-theme="dark"] {
+  --surface: #14130f;
+  --surface-container: #1e1c18;
+  --ink: #f6f3ee;
+  --ink-soft: #d8d2c8;
+  --ink-mute: #9a9287;
+  --ink-10: rgba(246,243,238,0.14);
+  --ink-06: rgba(246,243,238,0.07);
+  --orange: #ff6a3f;
+  --orange-deep: #ff8a63;
+  --orange-soft: #3a1d13;
+  --paper: #1c1a16;
+  --char: #0e0d0b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #14130f;
+    --surface-container: #1e1c18;
+    --ink: #f6f3ee;
+    --ink-soft: #d8d2c8;
+    --ink-mute: #9a9287;
+    --ink-10: rgba(246,243,238,0.14);
+    --ink-06: rgba(246,243,238,0.07);
+    --orange: #ff6a3f;
+    --orange-deep: #ff8a63;
+    --orange-soft: #3a1d13;
+    --paper: #1c1a16;
+    --char: #0e0d0b;
+  }
+}
+
+section.dark { --accent-text: #ff9c7a; }
+* , *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--surface); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+
+header.top { border-bottom: 1.5px solid var(--ink); background: var(--surface); position: sticky; top: 0; z-index: 20; }
+.top-row { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; gap: 16px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.brand-mark { display: inline-flex; padding: 6px; border: 1.5px solid var(--ink); background: var(--paper); }
+.brand .stack { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.25; }
+.brand .stack small { display: block; font-weight: 400; color: var(--ink-mute); font-size: 10px; letter-spacing: 0.12em; }
+.back-link { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); text-decoration: none; }
+.back-link:hover { color: var(--accent-text); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 14px 22px; background: var(--orange-deep); color: #fff;
+  border: 1.5px solid var(--ink);
+  font-family: var(--mono); font-size: 12px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  cursor: pointer; text-decoration: none;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: none; }
+.btn.ghost:hover { transform: none; box-shadow: none; background: var(--ink-06); }
+.btn:focus-visible { outline: 3px solid var(--orange-deep); outline-offset: 3px; }
+
+.eyebrow {
+  font-family: var(--mono); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text);
+  display: inline-block; margin-bottom: 14px;
+}
+
+.hero { padding: 64px 0 48px; }
+.hero h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(32px, 5.4vw, 52px); line-height: 1.06; letter-spacing: -0.01em; margin: 0 0 18px; max-width: 17ch; text-wrap: balance; }
+.hero .sub { font-size: clamp(16px, 2vw, 19px); color: var(--ink-soft); max-width: 62ch; line-height: 1.55; margin: 0 0 28px; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+.fact { font-family: var(--mono); font-size: 11.5px; color: var(--ink-soft); background: var(--paper); border: 1px solid var(--ink-10); padding: 9px 13px; }
+.fact b { color: var(--ink); }
+
+section { padding: 56px 0; border-top: 1px solid var(--ink-10); }
+section.dark { background: var(--char); color: #f6f3ee; border-top: none; }
+section.dark h2 { color: #fff; }
+section.dark p { color: #cfc9c1; }
+section.dark p b { color: #fff; }
+h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 3.5vw, 34px); letter-spacing: -0.01em; line-height: 1.15; margin: 0 0 14px; text-wrap: balance; }
+section > .wrap > p.lede { font-size: 16px; line-height: 1.6; color: var(--ink-soft); max-width: 66ch; margin: 0 0 32px; }
+section p { color: var(--ink-soft); line-height: 1.65; }
+
+/* session sequence */
+.sessions { display: grid; gap: 16px; }
+.session {
+  background: var(--paper); border: 1px solid var(--ink-10);
+  display: grid; grid-template-columns: 88px 1fr; gap: 0;
+}
+.session .num {
+  border-right: 1px solid var(--ink-10);
+  font-family: var(--mono); font-weight: 700; font-size: 26px; color: var(--accent-text);
+  display: flex; align-items: flex-start; justify-content: center; padding: 24px 0;
+  background: var(--surface-container);
+}
+.session .content { padding: 24px 26px; }
+.session h3 { font-family: var(--serif); font-size: 21px; font-weight: 700; margin: 0 0 8px; }
+.session .thesis { font-size: 15.5px; color: var(--ink-soft); line-height: 1.55; margin: 0 0 16px; max-width: 62ch; }
+.session dl { margin: 0; display: grid; gap: 8px; }
+.session .row { display: grid; grid-template-columns: 110px 1fr; gap: 14px; align-items: baseline; }
+.session dt { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); }
+.session dd { margin: 0; font-size: 14.5px; color: var(--ink-soft); line-height: 1.5; }
+.session dd b { color: var(--ink); }
+.mats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--ink-10); }
+.mats a {
+  font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  border: 1.5px solid var(--ink); background: var(--surface); color: var(--ink);
+  padding: 8px 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 7px;
+  transition: transform .1s ease, box-shadow .1s ease, background .1s ease;
+}
+.mats a:hover { background: var(--orange-deep); color: #fff; transform: translate(-1px,-1px); box-shadow: 3px 3px 0 var(--ink); }
+.mats a:focus-visible { outline: 3px solid var(--orange-deep); outline-offset: 2px; }
+.mats a i { font-style: normal; color: var(--accent-text); }
+.mats a:hover i { color: #fff; }
+
+/* takeaways */
+.take-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 16px; }
+.take {
+  background: var(--paper); border: 1px solid var(--ink-10); padding: 20px 22px;
+}
+.take .tag { font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-text); display: block; margin-bottom: 10px; }
+.take h4 { font-family: var(--serif); font-size: 17px; font-weight: 700; margin: 0 0 6px; }
+.take p { font-size: 14px; margin: 0; }
+
+/* not-this list */
+.not-list { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; max-width: 720px; }
+.not-list li {
+  display: flex; gap: 14px; align-items: flex-start;
+  background: var(--paper); border: 1px solid var(--ink-10); padding: 16px 18px;
+  font-size: 14.5px; color: var(--ink-soft); line-height: 1.55;
+}
+.not-list li i { flex: 0 0 auto; font-family: var(--mono); font-style: normal; font-weight: 700; color: var(--accent-text); }
+.not-list li b { color: var(--ink); }
+
+/* instructor block */
+.inst-box {
+  background: var(--paper); border: 1.5px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--orange); padding: 32px 30px; max-width: 720px;
+}
+.inst-box h3 { font-family: var(--serif); font-size: 20px; margin: 0 0 14px; }
+.inst-box ul { list-style: none; margin: 0; padding: 0; }
+.inst-box li { font-size: 14.5px; color: var(--ink-soft); padding: 10px 0 10px 20px; border-bottom: 1px solid var(--ink-10); position: relative; line-height: 1.5; }
+.inst-box li:last-child { border-bottom: none; }
+.inst-box li::before { content: "\25A0"; position: absolute; left: 0; top: 15px; color: var(--accent-text); font-size: 9px; }
+.inst-box li b { color: var(--ink); }
+
+.closing { text-align: center; padding: 64px 0 80px; }
+.closing h2 { max-width: 640px; margin: 0 auto 14px; }
+.closing p { max-width: 540px; margin: 0 auto 26px; }
+.closing .btn { margin: 0 auto; }
+
+footer.bot { border-top: 1.5px solid var(--ink); padding: 32px 0; }
+footer.bot .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+footer.bot .fine { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); }
+
+@media (max-width: 640px) {
+  .hero { padding: 44px 0 36px; }
+  section { padding: 40px 0; }
+  .session { grid-template-columns: 1fr; }
+  .session .num { border-right: none; border-bottom: 1px solid var(--ink-10); justify-content: flex-start; padding: 14px 22px; }
+  .session .row { grid-template-columns: 1fr; gap: 2px; }
+  .inst-box { padding: 24px 20px; box-shadow: 5px 5px 0 var(--orange); }
+}
+</style>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#top" aria-label="From Prompt to Agent">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true">
+          <rect width="11" height="11" fill="transparent"></rect>
+          <g fill="currentColor">
+            <rect x="1" y="1" width="2" height="2"></rect><rect x="3" y="1" width="2" height="2"></rect><rect x="5" y="1" width="2" height="2"></rect>
+            <rect x="1" y="3" width="2" height="2"></rect><rect x="7" y="3" width="2" height="2"></rect>
+            <rect x="1" y="5" width="2" height="2"></rect><rect x="3" y="5" width="2" height="2"></rect><rect x="5" y="5" width="2" height="2"></rect>
+            <rect x="1" y="7" width="2" height="2"></rect><rect x="7" y="7" width="2" height="2"></rect>
+          </g>
+          <rect x="7" y="1" width="2" height="2" fill="#ff4a1c"></rect>
+        </svg>
+      </span>
+      <span class="stack">From Prompt to Agent<small>by Build with Jose</small></span>
+    </a>
+    <a class="back-link" href="#instructor">Instructor notes &rarr;</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero" style="border-top:none;">
+  <div class="wrap">
+    <span class="eyebrow">Five sessions &middot; no code</span>
+    <h1>You have been building workflows. Not agents.</h1>
+    <p class="sub">Most people learn prompting, chain a few prompts together, package it as a skill, and stop. The next step is not more prompting. It is handing over a decision. This course is five sessions on what that actually takes, built and tested in the room, with nothing installed but a Claude account.</p>
+    <div class="facts">
+      <span class="fact">Sessions <b>5 &times; 90 min</b></span>
+      <span class="fact">For <b>PMs, designers, marketers</b></span>
+      <span class="fact">Tools <b>Claude Code app only</b></span>
+      <span class="fact">Code written <b>None</b></span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn" href="#arc">See the five sessions</a>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Why this exists">
+  <div class="wrap">
+    <span class="eyebrow">Why this exists</span>
+    <h2>The gap is not technical. It is the handover.</h2>
+    <p style="max-width:66ch;">I keep meeting people who prompt well, chain prompts competently, and have a folder of skills that work. Then they stall. Not because they cannot code. Because nobody told them the difference between a script that runs and a system that decides, so they keep building longer scripts and calling them agents.</p>
+    <p style="max-width:66ch;">The difference is one question: <b>when the situation is ambiguous, who chooses?</b> If you wrote the rule, it is a workflow. If the model reads the situation and picks, it is an agent. Everything in this course comes off that one line: how to design the decision, how to check the decision, how to ground it in your own knowledge, and how to let it run when you are not watching.</p>
+  </div>
+</section>
+
+<section id="arc" aria-label="The five sessions">
+  <div class="wrap">
+    <span class="eyebrow">The arc</span>
+    <h2>Distinguish, build, measure, ground, automate.</h2>
+    <p class="lede">Each session ends with something that runs. Order matters here, every session depends on the one before it.</p>
+
+    <div class="sessions">
+
+      <article class="session">
+        <div class="num">01</div>
+        <div class="content">
+          <h3>Workflow or agent?</h3>
+          <p class="thesis">The distinction that reframes everything you already built. Plus the actual mechanism underneath: a model that can only write text, asking your tools to go do things, in a loop, until it has enough to stop.</p>
+          <dl>
+            <div class="row"><dt>You build</dt><dd>Nothing yet. You take apart a real agent transcript and label every decision in it.</dd></div>
+            <div class="row"><dt>You leave with</dt><dd>The vocabulary, <b>turn, tool call, the exit condition</b>, and a test you can run on any AI product claim you hear this year.</dd></div>
+            <div class="row"><dt>The moment</dt><dd>Watching the room realize their best skill chain has no decision in it anywhere.</dd></div>
+          </dl>
+          <div class="mats">
+            <a href="https://claude.ai/code/artifact/1bf9db4c-cb2b-4adc-bdee-0eabdae1f8a3"><i>&#9632;</i>Deck</a>
+            <a href="https://claude.ai/code/artifact/76057abe-47ea-41ca-89e4-11cf2ba87a44"><i>&#9632;</i>Instructor guide</a>
+            <a href="https://claude.ai/code/artifact/a652d3bc-92a1-4a5a-be18-f1ed47c89fca"><i>&#9632;</i>Handout</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="session">
+        <div class="num">02</div>
+        <div class="content">
+          <h3>Build one</h3>
+          <p class="thesis">A support inbox, three specialists, and one routing decision that you are not allowed to write a rule for. The model has to make the call from your descriptions alone.</p>
+          <dl>
+            <div class="row"><dt>You build</dt><dd>A working agent team in the Claude Code app. No terminal, no SDK, no file you edit by hand.</dd></div>
+            <div class="row"><dt>You leave with</dt><dd>Three agent files that run, and a canvas you can point at any other job.</dd></div>
+            <div class="row"><dt>The moment</dt><dd>Message five. The angry customer who is plausibly a return and plausibly a save, where the room disagrees before the model answers.</dd></div>
+          </dl>
+          <div class="mats">
+            <a href="https://claude.ai/code/artifact/970798ac-e0f5-4f88-a4fc-6e905a4b0a17"><i>&#9632;</i>Deck</a>
+            <a href="https://claude.ai/code/artifact/4b257874-becf-4752-a4d0-234a0e25a1df"><i>&#9632;</i>Instructor guide</a>
+            <a href="https://claude.ai/code/artifact/149ee4c4-6792-4a80-8d24-c5489d127648"><i>&#9632;</i>Handout</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="session">
+        <div class="num">03</div>
+        <div class="content">
+          <h3>How do you know it works?</h3>
+          <p class="thesis">Everyone can demo an agent. Almost nobody can tell you whether it is working. This is the session that separates the two, and it needs no code either.</p>
+          <dl>
+            <div class="row"><dt>You build</dt><dd>An eval set from your own agent's real failures, scored by hand first, then by a second model as judge.</dd></div>
+            <div class="row"><dt>You leave with</dt><dd>A rubric, a judge prompt, and the habit of writing the test before the fix.</dd></div>
+            <div class="row"><dt>The moment</dt><dd>Finding out your agent scored well on the cases you invented and badly on the ones from real life.</dd></div>
+          </dl>
+          <div class="mats">
+            <a href="https://claude.ai/code/artifact/30d33f09-cb89-410e-977d-6a4769b1beca"><i>&#9632;</i>Deck</a>
+            <a href="https://claude.ai/code/artifact/737b3fa3-c571-45fc-a257-315b4ecb1fdb"><i>&#9632;</i>Instructor guide</a>
+            <a href="https://claude.ai/code/artifact/0e6cb05a-8a79-4351-8af1-46133f4cdd70"><i>&#9632;</i>Handout</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="session">
+        <div class="num">04</div>
+        <div class="content">
+          <h3>Give it your knowledge</h3>
+          <p class="thesis">The model does not know your company, your policies, or last quarter's decisions. Retrieval is how you fix that without training anything, and it is teachable without writing a line.</p>
+          <dl>
+            <div class="row"><dt>You build</dt><dd>An agent grounded in your own documents, with citations you can click back to the source.</dd></div>
+            <div class="row"><dt>You leave with</dt><dd>A working knowledge base, and the judgment to know when retrieval is overkill and pasting the document in is the right answer.</dd></div>
+            <div class="row"><dt>The moment</dt><dd>Seeing real embeddings plotted in space, and why "close together" is doing all the work.</dd></div>
+          </dl>
+          <div class="mats">
+            <a href="https://claude.ai/code/artifact/80cc4ec6-d60b-4925-82c1-432f3f1728e3"><i>&#9632;</i>Deck</a>
+            <a href="https://claude.ai/code/artifact/2f4fa624-8157-4790-9180-e4ed27eb9a5a"><i>&#9632;</i>Instructor guide</a>
+            <a href="https://claude.ai/code/artifact/77e0ea02-08ef-4c5b-8b6b-6738bde29ad0"><i>&#9632;</i>Handout</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="session">
+        <div class="num">05</div>
+        <div class="content">
+          <h3>Make it run without you</h3>
+          <p class="thesis">Loop engineering. A loop that runs unattended needs five things, and most people build one of them, schedule it, and call it automation.</p>
+          <dl>
+            <div class="row"><dt>You build</dt><dd>A loop with a trigger, isolation, memory between runs, and a second agent whose only job is checking the first one's work.</dd></div>
+            <div class="row"><dt>You leave with</dt><dd>The five primitives, and a written list of what you will never hand to an unattended loop.</dd></div>
+            <div class="row"><dt>The moment</dt><dd>The honest part. Comprehension debt, and what happens to a team that ships work nobody has read.</dd></div>
+          </dl>
+          <div class="mats">
+            <a href="https://claude.ai/code/artifact/6d793712-0620-4882-a2ee-ee7a1e9279a8"><i>&#9632;</i>Deck</a>
+            <a href="https://claude.ai/code/artifact/e60a01cf-3758-4281-939b-51b14c20d258"><i>&#9632;</i>Instructor guide</a>
+            <a href="https://claude.ai/code/artifact/e7e6fdca-6e84-4e0b-bb02-6f3b49cc458f"><i>&#9632;</i>Handout</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section aria-label="What students leave with">
+  <div class="wrap">
+    <span class="eyebrow">Take it home</span>
+    <h2>Everything is yours, and everything runs.</h2>
+    <p class="lede">No slide PDF that dies in your downloads folder. Every artifact below is something you use on a real problem the week after.</p>
+    <div class="take-grid">
+      <div class="take">
+        <span class="tag">Worksheet</span>
+        <h4>The Agent Canvas</h4>
+        <p>Five boxes, filled before you touch a tool. Persona and guardrails, when it applies, what it does, what it says, what it needs to know.</p>
+      </div>
+      <div class="take">
+        <span class="tag">Working files</span>
+        <h4>Three agents that run</h4>
+        <p>The support team you build in session two, yours to keep, rename, and repoint at your own job.</p>
+      </div>
+      <div class="take">
+        <span class="tag">Template</span>
+        <h4>The eval sheet</h4>
+        <p>A scoring rubric and the judge prompt that goes with it. The simplest real eval there is, and no code runs it.</p>
+      </div>
+      <div class="take">
+        <span class="tag">Test set</span>
+        <h4>Five customer messages</h4>
+        <p>Including the one with no right answer, which is the whole reason the set exists.</p>
+      </div>
+      <div class="take">
+        <span class="tag">Command</span>
+        <h4>A reset you can rerun</h4>
+        <p>Wipe it back to empty and build the whole thing again from scratch, as many times as you want.</p>
+      </div>
+      <div class="take">
+        <span class="tag">One page</span>
+        <h4>The never-automate list</h4>
+        <p>Written by you, in session five. The decisions in your own job you are not handing over, and why.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="What this is not">
+  <div class="wrap">
+    <span class="eyebrow">Set expectations</span>
+    <h2>What this is not.</h2>
+    <ul class="not-list">
+      <li><i>01</i><div><b>Not a developer course.</b> No SDK, no terminal, no repository you maintain. If you want to ship agents into production software, this is the session before that one, not that one.</div></li>
+      <li><i>02</i><div><b>Not a tool tour.</b> The tools will change again this year. The decisions will not. We use one app the whole way through so the tool stays out of the way.</div></li>
+      <li><i>03</i><div><b>Not theory.</b> Nothing here is taught from a slide alone. If it cannot be built and broken in the room, it is not in the course.</div></li>
+      <li><i>04</i><div><b>Not a promise that agents are the answer.</b> Session five is mostly about restraint. Plenty of the work in your job should stay a workflow, or stay human.</div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="dark" aria-label="Honest note">
+  <div class="wrap">
+    <span class="eyebrow" style="color:#ff9c7a;">Before you book it</span>
+    <h2>I am still working out session five.</h2>
+    <p style="max-width:66ch;">The first four sessions I can teach cold. I have built these things, broken them, and watched other people break them in worse ways. Session five is different. The part about what you should never hand to an unattended loop, I do not have a clean answer for yet. I have a strong opinion, a list I keep changing, and a real worry about teams shipping work nobody has read.</p>
+    <p style="max-width:66ch;"><b>You will get my actual thinking on that, not a tidy version of it.</b> If you want a course where the instructor is certain about everything, this is the wrong room.</p>
+  </div>
+</section>
+
+<section id="instructor" aria-label="For the instructor">
+  <div class="wrap">
+    <span class="eyebrow">Instructor</span>
+    <h2>What I need in the room, per session.</h2>
+    <p class="lede">Notes to myself. Every session runs the same shape: teach twenty, build forty, score twenty, debrief ten.</p>
+    <div class="inst-box">
+      <h3>Standing setup, every session</h3>
+      <ul>
+        <li><b>One empty folder</b> per person, made in Finder before class starts. This is the only setup step and it still eats five minutes if you skip it.</li>
+        <li><b>My demo folder resets to empty</b> before every cohort, so the build happens live and lands the same way every time. One command, run before the room fills.</li>
+        <li><b>The finished files stay in a backup folder</b> I can drop in within ten seconds if a live build goes sideways. Never demo without the net.</li>
+        <li><b>Project the transcript, not the slides,</b> for the whole build block. The delegation step showing up in the conversation is the lesson, and it does not read from a screenshot.</li>
+        <li><b>Message five never gets resolved for them.</b> The room argues, the model answers, and we compare. If I settle it, the session loses its point.</li>
+        <li><b>Watch for the person who scripts a rule</b> to force the routing. That is the workflow reflex, and catching it live is worth more than the slide about it.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="closing" aria-label="Close">
+  <div class="wrap">
+    <h2>Five sessions. Everything you build is yours, and everything runs.</h2>
+    <p>Nothing installed but a Claude account, and nothing taught that cannot be broken in the room.</p>
+    <a class="btn" href="#arc">Start at session one</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="bot">
+  <div class="wrap">
+    <span class="fine">From Prompt to Agent, by Build with Jose</span>
+    <a class="back-link" href="#top">Back to top &rarr;</a>
+  </div>
+</footer>

@@ -1,0 +1,310 @@
+<title>Transcript Labelling Handout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --surface: #fcf9f6; --surface-container: #f0edea;
+  --ink: #15171c; --ink-soft: #3d3a36; --ink-mute: #6c655e;
+  --ink-10: rgba(21,23,28,0.10);
+  --orange: #ff4a1c; --orange-deep: #d6310a;
+  --accent-text: var(--orange-deep);  /* --orange is 3.20:1 on cream, fails AA */ --orange-soft: #ffe4dc;
+  --paper: #ffffff; --char: #1c1c1a; --good: #1f6f4a; --good-soft: #e0f0e7;
+  --rule: rgba(21,23,28,0.18);
+  --serif: "Literata", "Iowan Old Style", Georgia, serif;
+  --sans: "Hanken Grotesk", -apple-system, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --max: 940px;
+}
+:root[data-theme="dark"] {
+  --surface: #14130f; --surface-container: #1e1c18; --ink: #f6f3ee;
+  --ink-soft: #d8d2c8; --ink-mute: #9a9287; --ink-10: rgba(246,243,238,0.14);
+  --orange: #ff6a3f; --orange-deep: #ff8a63; --orange-soft: #3a1d13;
+  --paper: #1c1a16; --char: #0e0d0b; --good: #6fc79b; --good-soft: #16281f;
+  --rule: rgba(246,243,238,0.22);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #14130f; --surface-container: #1e1c18; --ink: #f6f3ee;
+    --ink-soft: #d8d2c8; --ink-mute: #9a9287; --ink-10: rgba(246,243,238,0.14);
+    --orange: #ff6a3f; --orange-deep: #ff8a63; --orange-soft: #3a1d13;
+    --paper: #1c1a16; --char: #0e0d0b; --good: #6fc79b; --good-soft: #16281f;
+    --rule: rgba(246,243,238,0.22);
+  }
+}
+.test-strip { --accent-text: #ff9c7a; }
+* , *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--surface); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; font-size: 16px; line-height: 1.6; }
+.sheet { max-width: var(--max); margin: 0 auto; padding: 40px 24px 80px; }
+h1,h2,h3 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+p { color: var(--ink-soft); margin: 0 0 12px; max-width: 68ch; }
+.sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; border-bottom: 1.5px solid var(--ink); padding-bottom: 18px; margin-bottom: 30px; flex-wrap: wrap; }
+.sheet-head .mark { display: inline-flex; padding: 6px; border: 1.5px solid var(--ink); background: var(--paper); }
+.sheet-head .who { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.3; }
+.sheet-head .who small { display: block; font-weight: 400; color: var(--ink-mute); font-size: 10px; letter-spacing: 0.12em; margin-top: 2px; }
+.namefield { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); }
+.namefield span { display: inline-block; border-bottom: 1px solid var(--rule); min-width: 170px; margin-left: 8px; }
+.eyebrow { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); display: block; margin-bottom: 10px; }
+.part { margin-bottom: 42px; }
+.part > h2 { font-size: 25px; margin: 0 0 8px; }
+.part > p.intro { font-size: 14.5px; color: var(--ink-mute); max-width: 64ch; margin: 0 0 18px; }
+
+.legend { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-bottom: 18px; }
+.lg { border: 1.5px solid var(--ink); background: var(--paper); padding: 10px 12px; }
+.lg .n { font-family: var(--mono); font-weight: 700; color: var(--accent-text); font-size: 13px; display: block; }
+.lg .t { font-size: 11.5px; color: var(--ink-soft); line-height: 1.35; }
+
+/* transcript */
+.transcript { border: 1.5px solid var(--ink); background: var(--paper); }
+.tline { display: grid; grid-template-columns: 46px 1fr; border-bottom: 1px solid var(--ink-10); }
+.tline:last-child { border-bottom: none; }
+.tline .mark-col { border-right: 1px solid var(--ink-10); background: var(--surface-container); }
+.tline .body { padding: 12px 16px; }
+.tline .role { font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--ink-mute); display: block; margin-bottom: 5px; }
+.tline .role.user { color: var(--orange-deep); }
+.tline .role.tool { color: var(--good); }
+.tline .txt { font-size: 13.5px; color: var(--ink-soft); line-height: 1.5; }
+.tline .txt.code { font-family: var(--mono); font-size: 12px; background: var(--surface-container); padding: 8px 10px; border: 1px solid var(--ink-10); display: block; margin-top: 4px; white-space: pre-wrap; }
+.tline.usr .body { background: var(--orange-soft); }
+
+.qs { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 14px; }
+.qs li { font-size: 14.5px; color: var(--ink-soft); line-height: 1.5; }
+.qs li .writein { display: block; border-bottom: 1px solid var(--rule); height: 24px; margin-top: 6px; }
+
+/* audit */
+.audit { border: 1.5px solid var(--ink); background: var(--paper); padding: 22px 24px; box-shadow: 6px 6px 0 var(--ink); }
+.audit h3 { font-size: 18px; margin: 0 0 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 14px; }
+th, td { border: 1px solid var(--ink); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--char); color: #f6f3ee; font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; }
+td { background: var(--paper); }
+td.fill { height: 38px; background: var(--surface-container); }
+.table-wrap { overflow-x: auto; }
+.tally { display: flex; align-items: baseline; gap: 14px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--ink-10); flex-wrap: wrap; }
+.tally .lbl { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-mute); }
+.tally .boxbig { border: 1.5px solid var(--orange); background: var(--orange-soft); width: 72px; height: 52px; }
+
+/* sort */
+.sortlist { display: grid; gap: 9px; margin-top: 16px; }
+.sortrow { display: grid; grid-template-columns: 1fr 92px 92px; gap: 10px; align-items: center; border: 1px solid var(--ink-10); background: var(--paper); padding: 12px 14px; }
+.sortrow .s { font-size: 13.5px; color: var(--ink-soft); }
+.sortrow .opt { border: 1.5px solid var(--rule); height: 30px; background: var(--surface-container); position: relative; }
+.sortrow .opt::after { content: attr(data-l); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-mute); }
+
+.test-strip { background: var(--char); color: #f6f3ee; padding: 24px 26px; text-align: center; }
+.test-strip .k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #ff9c7a; display: block; margin-bottom: 12px; }
+.test-strip p { font-family: var(--serif); font-size: 22px; color: #fff; margin: 0; line-height: 1.35; max-width: none; }
+
+.foot { border-top: 1.5px solid var(--ink); margin-top: 40px; padding-top: 16px; font-family: var(--mono); font-size: 10.5px; color: var(--ink-mute); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 720px) { .legend { grid-template-columns: 1fr 1fr; } .sortrow { grid-template-columns: 1fr; } }
+@media print {
+  body { background: #fff; font-size: 11px; }
+  .sheet { padding: 0; max-width: none; }
+  .part { page-break-inside: avoid; margin-bottom: 24px; }
+  .page-break { page-break-before: always; }
+  .audit { box-shadow: none; }
+}
+</style>
+
+<div class="sheet">
+
+  <div class="sheet-head">
+    <div style="display:flex; gap:12px; align-items:center;">
+      <span class="mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 11 11" shape-rendering="crispEdges">
+          <g fill="currentColor">
+            <rect x="1" y="1" width="2" height="2"></rect><rect x="3" y="1" width="2" height="2"></rect><rect x="5" y="1" width="2" height="2"></rect>
+            <rect x="1" y="3" width="2" height="2"></rect><rect x="7" y="3" width="2" height="2"></rect>
+            <rect x="1" y="5" width="2" height="2"></rect><rect x="3" y="5" width="2" height="2"></rect><rect x="5" y="5" width="2" height="2"></rect>
+            <rect x="1" y="7" width="2" height="2"></rect><rect x="7" y="7" width="2" height="2"></rect>
+          </g>
+          <rect x="7" y="1" width="2" height="2" fill="#ff4a1c"></rect>
+        </svg>
+      </span>
+      <span class="who">Session 01 &middot; Workflow or agent?<small>From Prompt to Agent</small></span>
+    </div>
+    <div class="namefield">Pair<span></span></div>
+  </div>
+
+  <!-- PART 1 -->
+  <div class="part">
+    <span class="eyebrow">Part 1 &middot; 20 minutes, in pairs</span>
+    <h2>Label the transcript.</h2>
+    <p class="intro">A real agent session. Mark each event in the left margin with its number from the loop. Then answer the four questions underneath.</p>
+
+    <div class="legend">
+      <div class="lg"><span class="n">1</span><span class="t">Send: conversation goes to the model</span></div>
+      <div class="lg"><span class="n">2</span><span class="t">Model decides: text, tool calls, or both</span></div>
+      <div class="lg"><span class="n">3</span><span class="t">Execute: the tool actually runs</span></div>
+      <div class="lg"><span class="n">4</span><span class="t">Result goes back into the conversation</span></div>
+    </div>
+
+    <div class="transcript">
+      <div class="tline usr">
+        <div class="mark-col"></div>
+        <div class="body">
+          <span class="role user">Human</span>
+          <span class="txt">Signups are working but nobody is getting the confirmation email. Can you figure out why?</span>
+        </div>
+      </div>
+
+      <div class="tline">
+        <div class="mark-col"></div>
+        <div class="body">
+          <span class="role">Assistant</span>
+          <span class="txt">I will start by finding where signup is handled.</span>
+          <span class="txt code">Grep(pattern: "confirmation email", path: "src/")</span>
+        </div>
+      </div>
+
+      <div class="tline">
+        <div class="mark-col"></div>
+        <div class="body">
+          <span class="role tool">Tool result</span>
+          <span class="txt code">src/auth/signup.js:42
+src/email/send.js:17</span>
+        </div>
+      </div>
+
+      <div class="tline">
+        <div class="mark-col"></div>
+        <div class="body">
+          <span class="role">Assistant</span>
+          <span class="txt code">Read(file: "src/email/send.js")</span>
+        </div>
+      </div>
+
+      <div class="tline">
+        <div class="mark-col"></div>
+        <div class="body">
+          <span class="role tool">Tool result</span>
+          <span class="txt code">17  async function sendConfirmation(user) {
+18    try {
+19      await mailer.send({ to: user.email, ... })
+20    } catch (e) {
+21      // swallow, don't block signup
+22    }
+23  }</span>
+        </div>
+      </div>
+
+      <div class="tline">
+        <div class="mark-col"></div>
+        <div class="body">
+          <span class="role">Assistant</span>
+          <span class="txt">The error is being swallowed on line 21, so a failure here would be invisible. I could remove that and see what breaks, but that changes behaviour before I know the cause. The logs will tell me what the actual error is first.</span>
+          <span class="txt code">Bash(command: "grep -i 'mailer' logs/app.log | tail -20")</span>
+        </div>
+      </div>
+
+      <div class="tline">
+        <div class="mark-col"></div>
+        <div class="body">
+          <span class="role tool">Tool result</span>
+          <span class="txt code">[warn] mailer: auth failed, MAIL_API_KEY not set
+[warn] mailer: auth failed, MAIL_API_KEY not set</span>
+        </div>
+      </div>
+
+      <div class="tline">
+        <div class="mark-col"></div>
+        <div class="body">
+          <span class="role">Assistant</span>
+          <span class="txt code">Read(file: ".env.example")</span>
+        </div>
+      </div>
+
+      <div class="tline">
+        <div class="mark-col"></div>
+        <div class="body">
+          <span class="role tool">Tool result</span>
+          <span class="txt code">DATABASE_URL=
+SESSION_SECRET=</span>
+        </div>
+      </div>
+
+      <div class="tline">
+        <div class="mark-col"></div>
+        <div class="body">
+          <span class="role">Assistant</span>
+          <span class="txt">Found it. <b>MAIL_API_KEY</b> is missing from the environment, and it is not in <b>.env.example</b> either, so anyone setting this project up would hit the same thing. The mailer fails auth, the error gets swallowed on line 21, and signup succeeds silently.</span>
+          <span class="txt">Two fixes worth making: add the key to your environment, and add it to .env.example so the next person is not stuck. I would also log that error instead of swallowing it, but that is a judgment call about how noisy you want signup to be.</span>
+        </div>
+      </div>
+    </div>
+
+    <ul class="qs">
+      <li><b>1.</b> How many turns is this? <span class="writein"></span></li>
+      <li><b>2.</b> Circle the exact point where the loop ended. How can you tell? <span class="writein"></span></li>
+      <li><b>3.</b> Underline the one moment where the agent could reasonably have done something else. What did it choose, and why? <span class="writein"></span><span class="writein"></span></li>
+      <li><b>4.</b> Which steps here would have been identical in a workflow someone wrote in advance? <span class="writein"></span></li>
+    </ul>
+  </div>
+
+  <!-- PART 2 -->
+  <div class="part page-break">
+    <span class="eyebrow">Part 2 &middot; 15 minutes, on your own</span>
+    <h2>Audit your own build.</h2>
+    <p class="intro">Open the best thing you have built. Write out its steps. At each one, ask whether it could reasonably have gone another way, and if so, who decided.</p>
+
+    <div class="audit">
+      <h3>What I built: <span style="display:inline-block; border-bottom:1px solid var(--rule); min-width:280px;"></span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:22px;">#</th>
+              <th style="width:42%;">Step</th>
+              <th>Could it have gone another way?</th>
+              <th style="width:130px;">Who decided</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+            <tr><td>2</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+            <tr><td>3</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+            <tr><td>4</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+            <tr><td>5</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+            <tr><td>6</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tally">
+        <span class="lbl">Decisions the model actually made</span>
+        <span class="boxbig"></span>
+        <span class="lbl" style="max-width:34ch; text-transform:none; letter-spacing:0; font-family:var(--sans); font-size:13px;">If this is zero, you built a workflow. That is not a failure. It is a different thing, and often the right one.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 3 -->
+  <div class="part">
+    <span class="eyebrow">Part 3 &middot; quick round</span>
+    <h2>Workflow or agent?</h2>
+    <p class="intro">Tick one for each. Two of these are worth arguing about.</p>
+    <div class="sortlist">
+      <div class="sortrow"><span class="s">Sending the same onboarding email whenever someone signs up.</span><span class="opt" data-l="workflow"></span><span class="opt" data-l="agent"></span></div>
+      <div class="sortrow"><span class="s">Reading an incoming complaint and deciding who should handle it.</span><span class="opt" data-l="workflow"></span><span class="opt" data-l="agent"></span></div>
+      <div class="sortrow"><span class="s">Converting every invoice PDF into the same five spreadsheet columns.</span><span class="opt" data-l="workflow"></span><span class="opt" data-l="agent"></span></div>
+      <div class="sortrow"><span class="s">Researching a company before a meeting, following what looks interesting.</span><span class="opt" data-l="workflow"></span><span class="opt" data-l="agent"></span></div>
+      <div class="sortrow"><span class="s">Flagging expenses over five hundred dollars for review.</span><span class="opt" data-l="workflow"></span><span class="opt" data-l="agent"></span></div>
+    </div>
+  </div>
+
+  <!-- PART 4 -->
+  <div class="part">
+    <div class="test-strip">
+      <span class="k">Take this one question with you</span>
+      <p>"When the situation is ambiguous, who chooses?"</p>
+    </div>
+    <p style="margin-top:16px; font-size:14px;">Use it on your own work, and on anything sold to you as an agent this year. Ask them to show you one decision the model makes that nobody wrote a rule for.</p>
+  </div>
+
+  <div class="foot">
+    <span>From Prompt to Agent &middot; Session 01 handout</span>
+    <span>Build with Jose</span>
+  </div>
+
+</div>

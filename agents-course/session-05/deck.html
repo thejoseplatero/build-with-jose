@@ -1,0 +1,359 @@
+<title>Make It Run Without You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Single-theme by design: projection deck. */
+:root {
+  --surface: #fcf9f6; --surface-container: #f0edea;
+  --ink: #15171c; --ink-soft: #3d3a36; --ink-mute: #6c655e;
+  --ink-10: rgba(21,23,28,0.10); --ink-06: rgba(21,23,28,0.06);
+  --orange: #ff4a1c; --orange-deep: #d6310a;
+  --accent-text: var(--orange-deep);  /* --orange is 3.20:1 on cream, fails AA */ --orange-soft: #ffe4dc;
+  --paper: #ffffff; --char: #1c1c1a; --good: #1f6f4a; --good-soft: #e0f0e7;
+  --serif: "Literata", "Iowan Old Style", Georgia, serif;
+  --sans: "Hanken Grotesk", -apple-system, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+.slide.dark, .index, .arcstep.now { --accent-text: #ff9c7a; }
+* , *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body { background: var(--surface); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow: hidden; }
+.slide { display: none; position: absolute; inset: 0; padding: clamp(32px,5vw,76px) clamp(28px,6vw,92px) clamp(64px,7vw,96px); flex-direction: column; justify-content: center; background: var(--surface); color: var(--ink); overflow-y: auto; }
+.slide.active { display: flex; animation: fade .22s ease; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .slide.active { animation: none; } }
+.slide.dark { background: var(--char); color: #f6f3ee; }
+.slide.dark .eyebrow { color: #ff9c7a; }
+.slide.dark h1, .slide.dark h2 { color: #fff; }
+.slide.dark p.lede { color: #cfc9c1; }
+.slide.dark p.lede b { color: #fff; }
+.slide-inner { width: 100%; max-width: 1180px; margin: 0 auto; }
+.eyebrow { font-family: var(--mono); font-size: clamp(10px,1.05vw,13px); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-text); display: block; margin-bottom: clamp(12px,1.6vw,22px); }
+h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(38px,6.4vw,78px); line-height: 1.02; letter-spacing: -0.015em; margin: 0 0 18px; text-wrap: balance; }
+h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(28px,4.4vw,54px); line-height: 1.08; letter-spacing: -0.012em; margin: 0 0 18px; text-wrap: balance; }
+h3 { font-family: var(--serif); font-weight: 700; font-size: clamp(17px,1.9vw,23px); margin: 0 0 7px; }
+p.lede { font-size: clamp(16px,1.65vw,22px); line-height: 1.5; color: var(--ink-soft); max-width: 60ch; margin: 0 0 14px; }
+p.lede b { color: var(--ink); }
+.title-mark { display: inline-flex; padding: 8px; border: 1.5px solid #f6f3ee; margin-bottom: clamp(20px,3vw,34px); }
+.title-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(22px,3vw,36px); }
+.title-meta span { font-family: var(--mono); font-size: clamp(10px,1.05vw,13px); letter-spacing: 0.06em; border: 1px solid rgba(246,243,238,0.28); padding: 9px 14px; color: #cfc9c1; }
+.title-meta span b { color: #fff; }
+
+.prims { display: grid; grid-template-columns: repeat(5,1fr); gap: clamp(8px,1.1vw,14px); margin-top: clamp(14px,2vw,26px); }
+.prim { background: var(--paper); border: 1.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: clamp(12px,1.5vw,20px); display: flex; flex-direction: column; }
+.prim .n { font-family: var(--mono); font-size: clamp(9px,0.95vw,11.5px); font-weight: 700; letter-spacing: 0.11em; color: var(--accent-text); margin-bottom: 8px; display: block; }
+.prim h3 { font-size: clamp(14px,1.45vw,19px); }
+.prim p { font-size: clamp(11px,1.12vw,14.5px); line-height: 1.4; color: var(--ink-soft); margin: 0; }
+.prim.skipped { background: var(--orange-soft); border-color: var(--accent-text); box-shadow: 4px 4px 0 var(--orange); }
+
+.cards { display: grid; grid-template-columns: repeat(3,1fr); gap: clamp(12px,1.5vw,20px); margin-top: clamp(14px,2vw,26px); }
+.card { background: var(--paper); border: 1.5px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); padding: clamp(15px,1.8vw,24px); }
+.card .n { font-family: var(--mono); font-size: clamp(9.5px,0.98vw,12px); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 9px; display: block; }
+.card p { font-size: clamp(12.5px,1.22vw,16px); line-height: 1.45; color: var(--ink-soft); margin: 0; }
+
+.steps { display: grid; gap: clamp(10px,1.3vw,16px); margin-top: clamp(12px,1.8vw,22px); }
+.step { display: grid; grid-template-columns: auto 1fr; gap: clamp(14px,1.6vw,22px); align-items: start; background: var(--paper); border: 1px solid var(--ink-10); padding: clamp(14px,1.6vw,22px); }
+.step .sn { font-family: var(--mono); font-weight: 700; font-size: clamp(15px,1.7vw,22px); color: #fff; background: var(--orange-deep); border: 1.5px solid var(--ink); width: clamp(34px,3.4vw,44px); height: clamp(34px,3.4vw,44px); display: flex; align-items: center; justify-content: center; }
+.step .sd { font-size: clamp(13px,1.35vw,18px); line-height: 1.5; color: var(--ink-soft); }
+.step .sd b { color: var(--ink); }
+
+.limits { display: grid; gap: clamp(9px,1.1vw,13px); margin-top: clamp(14px,1.8vw,22px); }
+.limit { display: grid; grid-template-columns: auto 1fr; gap: clamp(14px,1.6vw,20px); align-items: baseline; border-left: 3px solid var(--orange); padding: clamp(9px,1.1vw,14px) 0 clamp(9px,1.1vw,14px) clamp(14px,1.6vw,20px); }
+.limit .ln { font-family: var(--mono); font-weight: 700; color: var(--accent-text); font-size: clamp(12.5px,1.3vw,16px); }
+.limit .lt { font-size: clamp(12.5px,1.3vw,17px); line-height: 1.5; color: var(--ink-soft); }
+.limit .lt b { color: var(--ink); }
+.slide.dark .limit .lt { color: #cfc9c1; }
+.slide.dark .limit .lt b { color: #fff; }
+
+.arc { display: grid; grid-template-columns: repeat(5,1fr); gap: clamp(8px,1vw,12px); margin-top: clamp(14px,2vw,26px); }
+.arcstep { border: 1.5px solid var(--ink); background: var(--paper); padding: clamp(12px,1.4vw,18px); }
+.arcstep .n { font-family: var(--mono); font-size: clamp(15px,1.8vw,24px); font-weight: 700; color: var(--accent-text); display: block; margin-bottom: 6px; }
+.arcstep .t { font-size: clamp(11.5px,1.15vw,15px); line-height: 1.4; color: var(--ink-soft); }
+.arcstep.now { background: var(--char); border-color: var(--ink); }
+.arcstep.now .t { color: #cfc9c1; }
+.arcstep.now .n { color: #ff9c7a; }
+
+.honest { border-left: 5px solid var(--orange); padding-left: clamp(18px,2.4vw,32px); margin-top: clamp(10px,1.5vw,20px); }
+.honest p { font-family: var(--serif); font-size: clamp(16px,1.85vw,26px); line-height: 1.45; color: #f6f3ee; margin: 0 0 14px; max-width: 54ch; }
+.honest p:last-child { margin-bottom: 0; }
+.honest p b { color: #fff; }
+
+.activity { display: inline-flex; align-items: center; gap: 14px; margin-top: clamp(16px,2vw,26px); background: var(--orange-deep); color: #fff; border: 1.5px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); padding: clamp(12px,1.4vw,18px) clamp(16px,1.9vw,26px); font-family: var(--mono); font-weight: 700; font-size: clamp(12px,1.3vw,17px); letter-spacing: 0.08em; text-transform: uppercase; }
+.qs { list-style: none; margin: clamp(14px,1.8vw,22px) 0 0; padding: 0; display: grid; gap: clamp(8px,1vw,13px); max-width: 68ch; }
+.qs li { position: relative; padding-left: 26px; font-size: clamp(13px,1.35vw,18px); line-height: 1.5; color: var(--ink-soft); }
+.qs li::before { content: "?"; position: absolute; left: 0; font-family: var(--mono); font-weight: 700; color: var(--accent-text); font-size: 1.1em; }
+.slide.dark .qs li { color: #cfc9c1; }
+.credit { font-family: var(--mono); font-size: clamp(9.5px,0.98vw,12px); color: var(--ink-mute); margin-top: clamp(14px,1.8vw,22px); }
+.slide.dark .credit { color: #9a9287; }
+
+.bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--orange); z-index: 60; transition: width .2s ease; }
+.count { position: fixed; right: clamp(16px,2.2vw,30px); bottom: clamp(14px,2vw,24px); z-index: 60; font-family: var(--mono); font-size: clamp(10px,1.05vw,13px); color: var(--ink-mute); letter-spacing: 0.08em; background: rgba(252,249,246,0.9); padding: 5px 9px; }
+.hint { position: fixed; left: clamp(16px,2.2vw,30px); bottom: clamp(14px,2vw,24px); z-index: 60; font-family: var(--mono); font-size: clamp(9px,0.95vw,11.5px); color: var(--ink-mute); letter-spacing: 0.08em; background: rgba(252,249,246,0.9); padding: 5px 9px; }
+.nav-zone { position: fixed; top: 0; bottom: 0; width: 22%; z-index: 40; cursor: pointer; background: transparent; border: 0; }
+.nav-zone.prev { left: 0; } .nav-zone.next { right: 0; }
+.nav-zone:focus-visible { outline: 3px solid var(--orange); outline-offset: -6px; }
+.index { position: fixed; inset: 0; z-index: 80; background: var(--char); color: #f6f3ee; padding: clamp(28px,4vw,60px); overflow-y: auto; display: none; }
+.index.open { display: block; }
+.index h4 { font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #ff9c7a; margin: 0 0 24px; font-weight: 700; }
+.index ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 10px; }
+.index li button { width: 100%; text-align: left; background: transparent; color: #f6f3ee; border: 1px solid rgba(246,243,238,0.2); padding: 13px 16px; cursor: pointer; font-family: var(--sans); font-size: 15px; display: flex; gap: 12px; align-items: baseline; }
+.index li button:hover, .index li button:focus-visible { background: rgba(255,74,28,0.18); border-color: var(--accent-text); outline: none; }
+.index li button i { font-family: var(--mono); font-style: normal; color: #ff9c7a; font-size: 12px; }
+.index li.on button { border-color: var(--accent-text); background: rgba(255,74,28,0.12); }
+@media (max-width: 900px) { .prims { grid-template-columns: 1fr 1fr; } .arc { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 780px) { .cards { grid-template-columns: 1fr; } .prims { grid-template-columns: 1fr; } }
+</style>
+
+<div class="bar" id="bar"></div>
+
+<!-- 1 -->
+<section class="slide dark active" data-title="Title">
+  <div class="slide-inner">
+    <span class="title-mark" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 11 11" shape-rendering="crispEdges">
+        <g fill="#f6f3ee">
+          <rect x="1" y="1" width="2" height="2"></rect><rect x="3" y="1" width="2" height="2"></rect><rect x="5" y="1" width="2" height="2"></rect>
+          <rect x="1" y="3" width="2" height="2"></rect><rect x="7" y="3" width="2" height="2"></rect>
+          <rect x="1" y="5" width="2" height="2"></rect><rect x="3" y="5" width="2" height="2"></rect><rect x="5" y="5" width="2" height="2"></rect>
+          <rect x="1" y="7" width="2" height="2"></rect><rect x="7" y="7" width="2" height="2"></rect>
+        </g>
+        <rect x="7" y="1" width="2" height="2" fill="#ff4a1c"></rect>
+      </svg>
+    </span>
+    <span class="eyebrow">Session 05 &middot; From Prompt to Agent</span>
+    <h1>Make it run<br>without you.</h1>
+    <p class="lede">Half of this session is how. The other half is when not to, and that half is the one I am still working out.</p>
+    <div class="title-meta">
+      <span>Time <b>90 min</b></span>
+      <span>Last session <b>of five</b></span>
+      <span>You leave with <b>A list you wrote</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide dark" data-title="Cold open">
+  <div class="slide-inner">
+    <span class="eyebrow">Four sessions in</span>
+    <h1>Every time it worked,<br>you were watching.</h1>
+    <p class="lede" style="font-size:clamp(17px,1.9vw,26px);">You read the reply. You caught the bad route. You checked the source.</p>
+    <p class="lede"><b>What breaks when you are not there?</b></p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-title="What changes">
+  <div class="slide-inner">
+    <span class="eyebrow">Three things change at once</span>
+    <h2>Nobody is in the middle any more.</h2>
+    <div class="cards">
+      <div class="card"><span class="n">01</span><h3>Nothing gets caught</h3><p>The bad answer you would have spotted in half a second goes straight out, because nobody read it.</p></div>
+      <div class="card"><span class="n">02</span><h3>Mistakes compound</h3><p>Run three works from run two's output. A small error at the start is a large one by Thursday.</p></div>
+      <div class="card"><span class="n">03</span><h3>You find out late</h3><p>Not from a log. From a customer, a colleague, or a number that looks wrong two weeks later.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="The five primitives">
+  <div class="slide-inner">
+    <span class="eyebrow">What a loop actually needs</span>
+    <h2>Five parts. Most people build one.</h2>
+    <div class="prims">
+      <div class="prim"><span class="n">01</span><h3>A trigger</h3><p>Something that starts a run without a person typing. A schedule, or an event.</p></div>
+      <div class="prim"><span class="n">02</span><h3>Isolation</h3><p>Its own working copy, so two runs cannot step on each other's changes.</p></div>
+      <div class="prim"><span class="n">03</span><h3>Written rules</h3><p>Your conventions on paper, so it does not relearn them, differently, every run.</p></div>
+      <div class="prim"><span class="n">04</span><h3>Reach</h3><p>Access to the things outside the folder. A tracker, a chat tool, a database.</p></div>
+      <div class="prim skipped"><span class="n">05</span><h3>A checker</h3><p>A separate agent whose only job is judging the first one's work.</p></div>
+    </div>
+    <p class="lede" style="margin-top:clamp(14px,1.9vw,24px);"><b>Underneath all five: somewhere it writes down what it did,</b> so the next run starts from the last one instead of from nothing.</p>
+    <div class="credit">Structure from Addy Osmani, "Loop Engineering"</div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide dark" data-title="One is not automation">
+  <div class="slide-inner">
+    <span class="eyebrow">The common version</span>
+    <h1>A schedule alone<br>is not a loop.</h1>
+    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Put a prompt on a timer with none of the other four, and you have not automated a job. You have automated repeating the same mistake, faster, where nobody is looking.</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-title="Verification">
+  <div class="slide-inner">
+    <span class="eyebrow">The one everyone skips</span>
+    <h2>It cannot grade its own homework.</h2>
+    <p class="lede">Ask an agent whether it did a good job and it will tell you yes. Not because it is dishonest. Because the judgment that produced the work is the same judgment being asked to check it.</p>
+    <p class="lede"><b>A separate agent, with its own instructions and no memory of the work, is the minimum bar.</b></p>
+    <div class="limits">
+      <div class="limit"><span class="ln">and</span><span class="lt"><b>It is still not a person.</b> A checker catches the obvious failures. It shares the blind spots on the hard ones, which is exactly where it matters most.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-title="Build it">
+  <div class="slide-inner">
+    <span class="eyebrow">Your turn</span>
+    <h2>Build a loop with a checker in it.</h2>
+    <div class="steps">
+      <div class="step"><span class="sn">1</span><span class="sd">Pick a small, real, recurring job. Something that runs weekly and nobody enjoys.</span></div>
+      <div class="step"><span class="sn">2</span><span class="sd">Write the trigger. When does it run, and what starts it?</span></div>
+      <div class="step"><span class="sn">3</span><span class="sd">Write the rules it needs, so it does not guess differently every time.</span></div>
+      <div class="step"><span class="sn">4</span><span class="sd"><b>Build the checker second.</b> A separate agent whose only instruction is to find what is wrong with the first one's output.</span></div>
+      <div class="step"><span class="sn">5</span><span class="sd">Run it twice. Feed run one's output into run two and see whether it drifts.</span></div>
+    </div>
+    <div class="activity">22 minutes &middot; at your table</div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide dark" data-title="Now the honest half">
+  <div class="slide-inner">
+    <span class="eyebrow">Halfway</span>
+    <h1>That was the how.</h1>
+    <p class="lede" style="font-size:clamp(17px,1.9vw,25px);">The rest of this session is the part that matters more, and the part I am least certain about.</p>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-title="Comprehension debt">
+  <div class="slide-inner">
+    <span class="eyebrow">The cost nobody counts</span>
+    <h2>Comprehension debt.</h2>
+    <p class="lede">The loop produces work. Decisions, code, drafts, reports. It produces them faster than anyone reads them, and the better it gets, the wider that gap opens.</p>
+    <p class="lede">Eventually your team is responsible for a body of work nobody in the room has actually read, and cannot explain when someone asks.</p>
+    <p class="lede"><b>That debt does not show up on a dashboard. It shows up the first time something goes wrong and nobody can say why the system did what it did.</b></p>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide dark" data-title="Cognitive surrender">
+  <div class="slide-inner">
+    <span class="eyebrow">The trap under the trap</span>
+    <h1>A loop built to avoid<br>thinking will not<br>make you faster.</h1>
+    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Loops built to remove a chore work. Loops built so you never have to hold the problem in your head produce output nobody understands well enough to trust, which is slower than doing it yourself.</p>
+    <div class="credit">Addy Osmani calls this cognitive surrender. It is the right name for it.</div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide dark" data-title="Honest note">
+  <div class="slide-inner">
+    <span class="eyebrow">Where I actually am on this</span>
+    <div class="honest">
+      <p>I can teach the first four sessions cold. I have built these things, broken them, and watched other people break them worse.</p>
+      <p>This one is different. I have a strong opinion about what should never go in an unattended loop, a list I keep changing, and a real worry about teams shipping work nobody has read.</p>
+      <p><b>I do not have a clean answer yet. You are getting my actual thinking, not a tidy version of it.</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-title="The never-automate list">
+  <div class="slide-inner">
+    <span class="eyebrow">Your last artifact</span>
+    <h2>Write your never-automate list.</h2>
+    <p class="lede">Specific to your job. Not principles, decisions. The ones you are not handing to a loop no matter how good the checker gets.</p>
+    <ul class="qs">
+      <li>Where would being wrong be expensive enough that speed does not pay for it?</li>
+      <li>Where does someone need to be accountable by name, not by process?</li>
+      <li>What would you be unable to explain afterwards if you did not do it yourself?</li>
+      <li>And the honest one: what are you tempted to automate mostly because you dislike doing it?</li>
+    </ul>
+    <div class="activity">10 minutes &middot; on your own</div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-title="What good looks like">
+  <div class="slide-inner">
+    <span class="eyebrow">The version that works</span>
+    <h2>What a good loop looks like.</h2>
+    <div class="cards">
+      <div class="card"><span class="n">Small</span><h3>One job</h3><p>It does a single, well understood thing. Not "improve the codebase." Not "handle support."</p></div>
+      <div class="card"><span class="n">Checked</span><h3>Something judges it</h3><p>A separate checker, and a human reading a sample on a schedule you actually keep.</p></div>
+      <div class="card"><span class="n">Legible</span><h3>You can read what it did</h3><p>A written trail short enough that someone genuinely reads it, not a log nobody opens.</p></div>
+    </div>
+    <p class="lede" style="margin-top:clamp(14px,1.9vw,24px);"><b>Boring, narrow, and observed beats clever, broad, and unattended.</b> Every time.</p>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-title="The whole arc">
+  <div class="slide-inner">
+    <span class="eyebrow">Five sessions</span>
+    <h2>Where you started, and where you are.</h2>
+    <div class="arc">
+      <div class="arcstep"><span class="n">01</span><span class="t">You learned who decides, and that most of what you built was a workflow.</span></div>
+      <div class="arcstep"><span class="n">02</span><span class="t">You handed a decision over and watched a model make it.</span></div>
+      <div class="arcstep"><span class="n">03</span><span class="t">You found out whether it works, and what your fix quietly broke.</span></div>
+      <div class="arcstep"><span class="n">04</span><span class="t">You gave it your knowledge, and saw what it does at the edges of it.</span></div>
+      <div class="arcstep now"><span class="n">05</span><span class="t">You let it run, and wrote down what you will never let it run.</span></div>
+    </div>
+    <p class="lede" style="margin-top:clamp(16px,2vw,26px);">Nobody wrote code. Every decision in this course was a judgment call about your own work, which is what it was always going to be.</p>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide dark" data-title="Close">
+  <div class="slide-inner">
+    <span class="eyebrow">Last slide</span>
+    <h1>Build the small one.<br>Read what it does.<br>Keep the list.</h1>
+    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Pick the narrowest loop on your list, build it this month, and read every run for the first two weeks. If you cannot make yourself read them, that is your answer about whether it should run at all.</p>
+  </div>
+</section>
+
+<div class="count" id="count">1 / 15</div>
+<div class="hint">&larr; &rarr; move &middot; G index</div>
+<button class="nav-zone prev" id="zprev" aria-label="Previous slide"></button>
+<button class="nav-zone next" id="znext" aria-label="Next slide"></button>
+
+<div class="index" id="index" role="dialog" aria-label="Slide index">
+  <h4>Jump to a slide &middot; press G to close</h4>
+  <ol id="indexList"></ol>
+</div>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var bar = document.getElementById('bar'), count = document.getElementById('count');
+  var index = document.getElementById('index'), indexList = document.getElementById('indexList');
+  var i = 0;
+  slides.forEach(function (s, n) {
+    var li = document.createElement('li'), b = document.createElement('button');
+    b.innerHTML = '<i>' + String(n + 1).padStart(2, '0') + '</i><span>' + (s.dataset.title || 'Slide') + '</span>';
+    b.addEventListener('click', function () { go(n); toggleIndex(false); });
+    li.appendChild(b); indexList.appendChild(li);
+  });
+  var indexItems = Array.prototype.slice.call(indexList.children);
+  function go(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); });
+    indexItems.forEach(function (li, k) { li.classList.toggle('on', k === i); });
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    slides[i].scrollTop = 0;
+  }
+  function toggleIndex(open) {
+    var isOpen = typeof open === 'boolean' ? open : !index.classList.contains('open');
+    index.classList.toggle('open', isOpen);
+  }
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'g' || k === 'G') { e.preventDefault(); toggleIndex(); return; }
+    if (k === 'Escape') { toggleIndex(false); return; }
+    if (index.classList.contains('open')) return;
+    if (k === 'ArrowRight' || k === ' ' || k === 'PageDown') { e.preventDefault(); go(i + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(i - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(slides.length - 1); }
+  });
+  document.getElementById('znext').addEventListener('click', function () { go(i + 1); });
+  document.getElementById('zprev').addEventListener('click', function () { go(i - 1); });
+  go(0);
+})();
+</script>

@@ -1,0 +1,299 @@
+<title>Session 04 Instructor Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --surface: #fcf9f6; --surface-container: #f0edea;
+  --ink: #15171c; --ink-soft: #3d3a36; --ink-mute: #6c655e;
+  --ink-10: rgba(21,23,28,0.10);
+  --orange: #ff4a1c; --orange-deep: #d6310a;
+  --accent-text: var(--orange-deep);  /* --orange is 3.20:1 on cream, fails AA */ --orange-soft: #ffe4dc;
+  --paper: #ffffff; --char: #1c1c1a; --green: #1f6f4a; --green-soft: #e0f0e7;
+  --serif: "Literata", "Iowan Old Style", Georgia, serif;
+  --sans: "Hanken Grotesk", -apple-system, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --max: 920px;
+}
+:root[data-theme="dark"] {
+  --surface: #14130f; --surface-container: #1e1c18; --ink: #f6f3ee;
+  --ink-soft: #d8d2c8; --ink-mute: #9a9287; --ink-10: rgba(246,243,238,0.14);
+  --orange: #ff6a3f; --orange-deep: #ff8a63; --orange-soft: #3a1d13;
+  --paper: #1c1a16; --char: #0e0d0b; --green: #6fc79b; --green-soft: #16281f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #14130f; --surface-container: #1e1c18; --ink: #f6f3ee;
+    --ink-soft: #d8d2c8; --ink-mute: #9a9287; --ink-10: rgba(246,243,238,0.14);
+    --orange: #ff6a3f; --orange-deep: #ff8a63; --orange-soft: #3a1d13;
+    --paper: #1c1a16; --char: #0e0d0b; --green: #6fc79b; --green-soft: #16281f;
+  }
+}
+.block.key, .cmd { --accent-text: #ff9c7a; }
+* , *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--surface); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; font-size: 16px; line-height: 1.6; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+h1,h2,h3 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+p { color: var(--ink-soft); margin: 0 0 14px; max-width: 68ch; }
+code { font-family: var(--mono); background: var(--surface-container); padding: 2px 6px; font-size: 0.9em; border: 1px solid var(--ink-10); }
+header.top { border-bottom: 1.5px solid var(--ink); background: var(--surface); position: sticky; top: 0; z-index: 20; }
+.top-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; gap: 16px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 10px; }
+.brand-mark { display: inline-flex; padding: 6px; border: 1.5px solid var(--ink); background: var(--paper); }
+.brand .stack { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.25; }
+.brand .stack small { display: block; font-weight: 400; color: var(--ink-mute); font-size: 10px; letter-spacing: 0.12em; }
+.top-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; background: var(--ink); color: var(--surface); padding: 5px 10px; }
+.eyebrow { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); display: inline-block; margin-bottom: 12px; }
+.hero { padding: 52px 0 40px; }
+.hero h1 { font-size: clamp(30px,4.6vw,44px); line-height: 1.08; margin: 0 0 16px; max-width: 20ch; }
+.hero p.sub { font-size: 17px; color: var(--ink-soft); max-width: 62ch; margin: 0 0 24px; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px; }
+.fact { font-family: var(--mono); font-size: 11.5px; color: var(--ink-soft); background: var(--paper); border: 1px solid var(--ink-10); padding: 8px 12px; }
+.fact b { color: var(--ink); }
+section { padding: 46px 0; border-top: 1px solid var(--ink-10); }
+h2 { font-size: clamp(24px,3.2vw,31px); margin: 0 0 12px; }
+p.lede { font-size: 15.5px; color: var(--ink-mute); max-width: 64ch; margin: 0 0 26px; }
+.critical { border: 1.5px solid var(--orange); background: var(--orange-soft); padding: 26px 28px; box-shadow: 7px 7px 0 var(--orange); }
+.critical .k { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange-deep); display: block; margin-bottom: 12px; }
+.critical h3 { font-size: 21px; margin: 0 0 10px; }
+.critical p b { color: var(--ink); }
+.check { display: grid; gap: 10px; margin-top: 16px; }
+.check-item { display: grid; grid-template-columns: 22px 1fr; gap: 14px; align-items: start; background: var(--paper); border: 1px solid var(--ink-10); padding: 15px 17px; }
+.check-item .box { width: 18px; height: 18px; border: 1.5px solid var(--ink); margin-top: 2px; background: var(--surface); }
+.check-item .t { font-size: 14.5px; color: var(--ink-soft); line-height: 1.5; }
+.check-item .t b { color: var(--ink); }
+.block { border: 1px solid var(--ink-10); background: var(--paper); margin-bottom: 16px; }
+.block-head { display: grid; grid-template-columns: 82px 1fr auto; gap: 14px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--ink-10); background: var(--surface-container); }
+.block-head .clock { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--orange-deep); }
+.block-head h3 { font-size: 18px; margin: 0; }
+.block-head .len { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); }
+.block.key .block-head { background: var(--char); }
+.block.key .block-head h3 { color: #fff; }
+.block.key .block-head .clock { color: #ffb08f; }
+.block.key .block-head .len { color: #9a9287; }
+.block-body { padding: 18px; }
+.block-body p { font-size: 14.5px; margin: 0 0 12px; }
+.block-body p:last-child { margin-bottom: 0; }
+.say { border-left: 3px solid var(--ink); padding: 4px 0 4px 16px; margin: 14px 0; }
+.say .k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mute); display: block; margin-bottom: 6px; }
+.say p { font-family: var(--serif); font-size: 16.5px; font-style: italic; color: var(--ink); margin: 0; line-height: 1.5; }
+.watch { background: var(--orange-soft); border: 1px solid var(--orange); padding: 13px 16px; margin: 14px 0 0; }
+.watch .k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange-deep); display: block; margin-bottom: 5px; font-weight: 700; }
+.watch p { font-size: 14px; margin: 0; color: var(--ink-soft); }
+.watch.g { background: var(--green-soft); border-color: var(--green); }
+.watch.g .k { color: var(--green); }
+.cmd { background: var(--char); color: #e8e3db; border: 1.5px solid var(--ink); padding: 20px 22px; margin: 18px 0; font-family: var(--mono); font-size: 13px; line-height: 1.7; white-space: pre-wrap; }
+.cmd .c { color: #9a9287; display: block; font-size: 11.5px; margin-bottom: 8px; letter-spacing: 0.06em; text-transform: uppercase; }
+.cmd b { color: #ffb08f; font-weight: 700; }
+.rec { display: grid; gap: 12px; margin-top: 18px; }
+.rec-row { display: grid; grid-template-columns: 1fr 1.3fr; border: 1px solid var(--ink-10); }
+.rec-row .p { background: var(--surface-container); padding: 16px 18px; border-right: 1px solid var(--ink-10); }
+.rec-row .f { background: var(--paper); padding: 16px 18px; }
+.rec-row .k { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mute); display: block; margin-bottom: 7px; font-weight: 700; }
+.rec-row .f .k { color: var(--green); }
+.rec-row p { font-size: 14px; margin: 0; line-height: 1.5; }
+.rec-row .p p { color: var(--ink); font-weight: 500; }
+footer.bot { border-top: 1.5px solid var(--ink); padding: 28px 0 60px; }
+footer.bot .fine { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); }
+@media (max-width: 640px) {
+  .block-head { grid-template-columns: 1fr; gap: 4px; }
+  .rec-row { grid-template-columns: 1fr; }
+  .rec-row .p { border-right: none; border-bottom: 1px solid var(--ink-10); }
+}
+@media print { header.top { position: static; } section { page-break-inside: avoid; } body { font-size: 12px; } }
+</style>
+
+<header class="top">
+  <div class="wrap top-row">
+    <span class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 11 11" shape-rendering="crispEdges">
+          <g fill="currentColor">
+            <rect x="1" y="1" width="2" height="2"></rect><rect x="3" y="1" width="2" height="2"></rect><rect x="5" y="1" width="2" height="2"></rect>
+            <rect x="1" y="3" width="2" height="2"></rect><rect x="7" y="3" width="2" height="2"></rect>
+            <rect x="1" y="5" width="2" height="2"></rect><rect x="3" y="5" width="2" height="2"></rect><rect x="5" y="5" width="2" height="2"></rect>
+            <rect x="1" y="7" width="2" height="2"></rect><rect x="7" y="7" width="2" height="2"></rect>
+          </g>
+          <rect x="7" y="1" width="2" height="2" fill="#ff4a1c"></rect>
+        </svg>
+      </span>
+      <span class="stack">Session 04 &middot; Give it your knowledge<small>From Prompt to Agent</small></span>
+    </span>
+    <span class="top-tag">Instructor only</span>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" style="border-top:none;">
+  <div class="wrap">
+    <span class="eyebrow">Instructor guide</span>
+    <h1>The lesson is restraint, then a demonstration of confident invention.</h1>
+    <p class="sub">Half this session talks people out of building something. The other half shows them what happens when a grounded agent hits a gap. Both halves matter, and the second one needs a specific setup to work reliably.</p>
+    <div class="facts">
+      <span class="fact">Runs <b>90 min</b></span>
+      <span class="fact">Deck <b>16 slides</b></span>
+      <span class="fact">They bring <b>Real documents</b></span>
+      <span class="fact">Projector <b>Embeddings demo</b></span>
+    </div>
+  </div>
+</section>
+
+<section aria-label="The demo that needs care">
+  <div class="wrap">
+    <span class="eyebrow">Read this first</span>
+    <h2>Getting a hallucination on demand.</h2>
+    <p class="lede">Slide 10 needs an agent to confidently invent an answer. Modern models are reasonably good at saying "that is not in the documents", so a blunt question often gets the honest answer instead. That is a good outcome for users and a bad one for your demo.</p>
+
+    <div class="critical">
+      <span class="k">The reliable version</span>
+      <h3>Ask a question the documents half answer.</h3>
+      <p>A total gap gets refused. A <b>partial</b> gap gets filled in. If the policy covers returns but says nothing about gift purchases, ask specifically about returning a gift. The model retrieves the real returns paragraph, and then quietly extends it to cover the case it does not actually address.</p>
+      <p style="margin-bottom:0;"><b>That is the realistic failure anyway.</b> Nobody gets burned by a question their docs are silent on. They get burned by a confident answer that is 80 percent grounded and 20 percent invented, in a shape they cannot tell apart.</p>
+    </div>
+
+    <div class="watch">
+      <span class="k">Prepare two of these</span>
+      <p>Find two partial gaps in your own demo documents before class, and know which paragraph the model will latch onto. Have one in reserve in case the first behaves well.</p>
+    </div>
+
+    <div class="watch g">
+      <span class="k">If it answers honestly anyway</span>
+      <p>Say so, and mean it: "Good, that's what you want, and it's not guaranteed." Then run your second, subtler gap. If that one also holds, use it as the lesson: the guardrail worked here, and you still cannot tell from the outside which case you are in without checking the source. That is exactly why citations exist. The point survives either way.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Setup">
+  <div class="wrap">
+    <span class="eyebrow">T minus 10</span>
+    <h2>Setup.</h2>
+    <div class="check">
+      <div class="check-item"><span class="box"></span><span class="t"><b>Tell them a week early to bring real documents.</b> Policies, a handbook, process docs, meeting notes. Nothing confidential. This session collapses without them.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>Have generic documents ready</b> for anyone who forgets. A made-up company handbook is fine, and better than watching someone sit out the build block.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>Two partial gaps found and rehearsed</b> in your demo documents.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>Embeddings visualiser open in a tab</b> and already loaded. It is slow to start, so do not do that live.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>Remind people about confidentiality</b> at the top, once, plainly. Some will otherwise upload something they should not.</span></div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Run of show">
+  <div class="wrap">
+    <span class="eyebrow">Run of show</span>
+    <h2>Block by block.</h2>
+
+    <div class="block">
+      <div class="block-head"><span class="clock">0:00</span><h3>Cold open and the gap</h3><span class="len">10 min</span></div>
+      <div class="block-body">
+        <p>Slides 1 to 3. Have them ask their own agent about their own refund window, right now, on their laptops. Let the confident wrong answers arrive before you explain anything.</p>
+        <div class="say"><span class="k">Say roughly</span><p>"It answered. With a number. Where did that number come from? It has read a lot about return policies. It has never read yours."</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><span class="clock">0:10</span><h3>Three fixes, cheapest first</h3><span class="len">12 min</span></div>
+      <div class="block-body">
+        <p>Slides 4 and 5. This is the restraint half of the session. Land it hard, because half the room arrived assuming they need to build something.</p>
+        <div class="say"><span class="k">Say roughly</span><p>"People skip option one and build option three. Because three sounds like the serious answer. One solves a startling number of real problems for nothing."</p></div>
+        <div class="watch"><span class="k">Ask the room</span><p>"How many documents, how often do they change, how many people ask?" Get actual numbers from two or three people. Most will describe a problem that option one solves.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><span class="clock">0:22</span><h3>What retrieval is, and the meaning demo</h3><span class="len">13 min</span></div>
+      <div class="block-body">
+        <p>Slides 6 and 7. Automated pasting, four steps, then the visualiser on the projector.</p>
+        <div class="cmd"><span class="c">Embeddings visualiser, in the browser</span>projector.tensorflow.org
+
+Search a word. Show the nearest neighbours.
+Try one with two meanings, <b>bank</b> or <b>spring</b>, and let
+them see the clusters separate.</div>
+        <div class="say"><span class="k">The line that makes it click</span><p>"'Can I get my money back' finds a paragraph titled Refund Eligibility. They share no words at all. That's what matching on meaning buys you."</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><span class="clock">0:35</span><h3>Build: ground your agent</h3><span class="len">20 min</span></div>
+      <div class="block-body">
+        <p>Slide 8. Their own documents, five questions with answers definitely in there, and they check every answer against the source themselves.</p>
+        <div class="watch"><span class="k">Watch for</span><p>People accepting answers without opening the document. That is the entire habit this session is trying to build. Ask at least three tables "did you check that against the source?" and wait for an honest answer.</p></div>
+      </div>
+    </div>
+
+    <div class="block key">
+      <div class="block-head"><span class="clock">0:55</span><h3>The gap test</h3><span class="len">15 min</span></div>
+      <div class="block-body">
+        <p>Slides 9 to 11. Run yours on the projector first, using the partial gap you prepared. Then send them to find their own.</p>
+        <div class="say"><span class="k">Set it up like this</span><p>"Not a trick question. Something a reasonable person would ask, that your documents don't actually answer. Watch what it does with that."</p></div>
+        <p>When someone gets a confidently invented answer, put it on the projector. A real one from the room beats yours every time.</p>
+        <div class="say"><span class="k">The line to land</span><p>"Retrieval failing looks exactly like retrieval working. Fluent, formatted like the real answers, and made up. Nothing about how it reads tells you which one you got."</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><span class="clock">1:10</span><h3>Citations and failure modes</h3><span class="len">12 min</span></div>
+      <div class="block-body">
+        <p>Slides 12 and 13. Give them the instruction text to paste, and have them add it and rerun the question that just failed. The change is visible immediately, which makes it stick.</p>
+        <div class="watch"><span class="k">Be honest about the limit</span><p>Citations do not make it correct. They make failures visible. Say that in those words, because someone will otherwise leave thinking they have solved it.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><span class="clock">1:22</span><h3>When not to, debrief, close</h3><span class="len">8 min</span></div>
+      <div class="block-body">
+        <p>Slides 14 to 16. The when-not-to slide is the bookend to the restraint opening. Then the closing question, which has a sting in it: whatever document they name will now be believed whether or not it is current.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Recovery">
+  <div class="wrap">
+    <span class="eyebrow">When it breaks</span>
+    <h2>Recovery playbook.</h2>
+    <div class="rec">
+      <div class="rec-row">
+        <div class="p"><span class="k">Problem</span><p>Nobody's agent will invent anything.</p></div>
+        <div class="f"><span class="k">Fix</span><p>Move to partial gaps, which is the prepared version anyway. If it still holds, run the honest version of the lesson: the guardrail worked, and you still cannot tell from the outside without checking. Do not fake a failure.</p></div>
+      </div>
+      <div class="rec-row">
+        <div class="p"><span class="k">Problem</span><p>Someone wants to upload confidential material.</p></div>
+        <div class="f"><span class="k">Fix</span><p>Stop it early and publicly, once, without making it awkward. Offer the generic documents. Better a slightly weaker exercise than a policy problem you own afterwards.</p></div>
+      </div>
+      <div class="rec-row">
+        <div class="p"><span class="k">Problem</span><p>"So is this what vendors mean by trained on our data?"</p></div>
+        <div class="f"><span class="k">Fix</span><p>Best question of the session. Almost always yes, it is retrieval, not training. Nothing about the model changed. Give them the follow-up question to ask a vendor: does it cite the source, and what does it do when the answer is not there.</p></div>
+      </div>
+      <div class="rec-row">
+        <div class="p"><span class="k">Problem</span><p>The room wants to talk vector databases.</p></div>
+        <div class="f"><span class="k">Fix</span><p>Name it as option three, say it is real engineering with a real team, and point out that nobody in the room has yet hit a problem option one cannot solve. Move on within a minute.</p></div>
+      </div>
+      <div class="rec-row">
+        <div class="p"><span class="k">Problem</span><p>Running long.</p></div>
+        <div class="f"><span class="k">Fix</span><p>Cut the failure modes slide to two of the four, and cut the debrief. Never cut the gap test or citations. Those two together are the session.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="After">
+  <div class="wrap">
+    <span class="eyebrow">After the room clears</span>
+    <h2>Two minutes.</h2>
+    <div class="check">
+      <div class="check-item"><span class="box"></span><span class="t"><b>Collect the best invented answer</b> from the room, anonymised. It is the strongest possible slide for the next cohort.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>Note which partial gap worked</b> in your demo documents, so you are not hunting for one next time.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>Flag anyone who uploaded something sensitive</b> and follow up privately. Do not leave it.</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bot">
+  <div class="wrap">
+    <span class="fine">Session 04 instructor guide &middot; From Prompt to Agent &middot; Build with Jose</span>
+  </div>
+</footer>

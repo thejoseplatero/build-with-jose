@@ -1,0 +1,331 @@
+<title>Session 03 Instructor Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --surface: #fcf9f6; --surface-container: #f0edea;
+  --ink: #15171c; --ink-soft: #3d3a36; --ink-mute: #6c655e;
+  --ink-10: rgba(21,23,28,0.10); --ink-06: rgba(21,23,28,0.06);
+  --orange: #ff4a1c; --orange-deep: #d6310a;
+  --accent-text: var(--orange-deep);  /* --orange is 3.20:1 on cream, fails AA */ --orange-soft: #ffe4dc;
+  --paper: #ffffff; --char: #1c1c1a;
+  --green: #1f6f4a; --green-soft: #e0f0e7;
+  --serif: "Literata", "Iowan Old Style", Georgia, serif;
+  --sans: "Hanken Grotesk", -apple-system, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --max: 920px;
+}
+:root[data-theme="dark"] {
+  --surface: #14130f; --surface-container: #1e1c18; --ink: #f6f3ee;
+  --ink-soft: #d8d2c8; --ink-mute: #9a9287;
+  --ink-10: rgba(246,243,238,0.14); --ink-06: rgba(246,243,238,0.07);
+  --orange: #ff6a3f; --orange-deep: #ff8a63; --orange-soft: #3a1d13;
+  --paper: #1c1a16; --char: #0e0d0b; --green: #6fc79b; --green-soft: #16281f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #14130f; --surface-container: #1e1c18; --ink: #f6f3ee;
+    --ink-soft: #d8d2c8; --ink-mute: #9a9287;
+    --ink-10: rgba(246,243,238,0.14); --ink-06: rgba(246,243,238,0.07);
+    --orange: #ff6a3f; --orange-deep: #ff8a63; --orange-soft: #3a1d13;
+    --paper: #1c1a16; --char: #0e0d0b; --green: #6fc79b; --green-soft: #16281f;
+  }
+}
+.block.key, .cmd { --accent-text: #ff9c7a; }
+* , *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--surface); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; font-size: 16px; line-height: 1.6; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+a { color: var(--orange-deep); }
+h1,h2,h3,h4 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+p { color: var(--ink-soft); margin: 0 0 14px; max-width: 68ch; }
+code { font-family: var(--mono); background: var(--surface-container); padding: 2px 6px; font-size: 0.9em; border: 1px solid var(--ink-10); }
+
+header.top { border-bottom: 1.5px solid var(--ink); background: var(--surface); position: sticky; top: 0; z-index: 20; }
+.top-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; gap: 16px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 10px; }
+.brand-mark { display: inline-flex; padding: 6px; border: 1.5px solid var(--ink); background: var(--paper); }
+.brand .stack { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.25; }
+.brand .stack small { display: block; font-weight: 400; color: var(--ink-mute); font-size: 10px; letter-spacing: 0.12em; }
+.top-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; background: var(--ink); color: var(--surface); padding: 5px 10px; }
+
+.eyebrow { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); display: inline-block; margin-bottom: 12px; }
+.hero { padding: 52px 0 40px; }
+.hero h1 { font-size: clamp(30px,4.6vw,44px); line-height: 1.08; margin: 0 0 16px; max-width: 20ch; }
+.hero p.sub { font-size: 17px; color: var(--ink-soft); max-width: 62ch; margin: 0 0 24px; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px; }
+.fact { font-family: var(--mono); font-size: 11.5px; color: var(--ink-soft); background: var(--paper); border: 1px solid var(--ink-10); padding: 8px 12px; }
+.fact b { color: var(--ink); }
+
+section { padding: 46px 0; border-top: 1px solid var(--ink-10); }
+h2 { font-size: clamp(24px,3.2vw,31px); margin: 0 0 12px; }
+p.lede { font-size: 15.5px; color: var(--ink-mute); max-width: 64ch; margin: 0 0 26px; }
+
+/* critical callout */
+.critical { border: 1.5px solid var(--orange); background: var(--orange-soft); padding: 26px 28px; box-shadow: 7px 7px 0 var(--orange); }
+.critical .k { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange-deep); display: block; margin-bottom: 12px; }
+.critical h3 { font-size: 21px; margin: 0 0 10px; }
+.critical p { color: var(--ink-soft); }
+.critical p b { color: var(--ink); }
+
+.cmd { background: var(--char); color: #e8e3db; border: 1.5px solid var(--ink); padding: 20px 22px; margin: 18px 0; font-family: var(--mono); font-size: 13.5px; line-height: 1.7; white-space: pre-wrap; }
+.cmd .c { color: #9a9287; display: block; font-size: 11.5px; margin-bottom: 8px; letter-spacing: 0.06em; text-transform: uppercase; }
+.cmd b { color: #ffb08f; font-weight: 700; }
+.cmd .old { color: #9a9287; text-decoration: line-through; }
+.cmd .new { color: #8fe0b4; }
+
+.check { display: grid; gap: 10px; margin-top: 16px; }
+.check-item { display: grid; grid-template-columns: 22px 1fr; gap: 14px; align-items: start; background: var(--paper); border: 1px solid var(--ink-10); padding: 15px 17px; }
+.check-item .box { width: 18px; height: 18px; border: 1.5px solid var(--ink); margin-top: 2px; background: var(--surface); }
+.check-item .t { font-size: 14.5px; color: var(--ink-soft); line-height: 1.5; }
+.check-item .t b { color: var(--ink); }
+
+.block { border: 1px solid var(--ink-10); background: var(--paper); margin-bottom: 16px; }
+.block-head { display: grid; grid-template-columns: 82px 1fr auto; gap: 14px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--ink-10); background: var(--surface-container); }
+.block-head .clock { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--orange-deep); }
+.block-head h3 { font-size: 18px; margin: 0; }
+.block-head .len { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); }
+.block.key .block-head { background: var(--char); }
+.block.key .block-head h3 { color: #fff; }
+.block.key .block-head .clock { color: #ffb08f; }
+.block.key .block-head .len { color: #9a9287; }
+.block-body { padding: 18px; }
+.block-body p { font-size: 14.5px; margin: 0 0 12px; }
+.block-body p:last-child { margin-bottom: 0; }
+
+.say { border-left: 3px solid var(--ink); padding: 4px 0 4px 16px; margin: 14px 0; }
+.say .k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mute); display: block; margin-bottom: 6px; }
+.say p { font-family: var(--serif); font-size: 16.5px; font-style: italic; color: var(--ink); margin: 0; line-height: 1.5; }
+
+.watch { background: var(--orange-soft); border: 1px solid var(--orange); padding: 13px 16px; margin: 14px 0 0; }
+.watch .k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange-deep); display: block; margin-bottom: 5px; font-weight: 700; }
+.watch p { font-size: 14px; margin: 0; color: var(--ink-soft); }
+
+.rec { display: grid; gap: 12px; margin-top: 18px; }
+.rec-row { display: grid; grid-template-columns: 1fr 1.3fr; border: 1px solid var(--ink-10); }
+.rec-row .p { background: var(--surface-container); padding: 16px 18px; border-right: 1px solid var(--ink-10); }
+.rec-row .f { background: var(--paper); padding: 16px 18px; }
+.rec-row .k { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mute); display: block; margin-bottom: 7px; font-weight: 700; }
+.rec-row .f .k { color: var(--green); }
+.rec-row p { font-size: 14px; margin: 0; line-height: 1.5; }
+.rec-row .p p { color: var(--ink); font-weight: 500; }
+
+footer.bot { border-top: 1.5px solid var(--ink); padding: 28px 0 60px; }
+footer.bot .fine { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); }
+
+@media (max-width: 640px) {
+  .block-head { grid-template-columns: 1fr; gap: 4px; }
+  .rec-row { grid-template-columns: 1fr; }
+  .rec-row .p { border-right: none; border-bottom: 1px solid var(--ink-10); }
+}
+@media print { header.top { position: static; } section { page-break-inside: avoid; } body { font-size: 12px; } }
+</style>
+
+<header class="top">
+  <div class="wrap top-row">
+    <span class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 11 11" shape-rendering="crispEdges">
+          <g fill="currentColor">
+            <rect x="1" y="1" width="2" height="2"></rect><rect x="3" y="1" width="2" height="2"></rect><rect x="5" y="1" width="2" height="2"></rect>
+            <rect x="1" y="3" width="2" height="2"></rect><rect x="7" y="3" width="2" height="2"></rect>
+            <rect x="1" y="5" width="2" height="2"></rect><rect x="3" y="5" width="2" height="2"></rect><rect x="5" y="5" width="2" height="2"></rect>
+            <rect x="1" y="7" width="2" height="2"></rect><rect x="7" y="7" width="2" height="2"></rect>
+          </g>
+          <rect x="7" y="1" width="2" height="2" fill="#ff4a1c"></rect>
+        </svg>
+      </span>
+      <span class="stack">Session 03 &middot; How do you know it works?<small>From Prompt to Agent</small></span>
+    </span>
+    <span class="top-tag">Instructor only</span>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" style="border-top:none;">
+  <div class="wrap">
+    <span class="eyebrow">Instructor guide</span>
+    <h1>The regression demo is the session. Rehearse it.</h1>
+    <p class="sub">Everything before slide 12 is setup. If the live regression lands, they will remember this session for a year. If you wing it and nothing breaks, the whole thing deflates.</p>
+    <div class="facts">
+      <span class="fact">Runs <b>90 min</b></span>
+      <span class="fact">Deck <b>19 slides</b></span>
+      <span class="fact">They bring <b>Session 02 agents</b></span>
+      <span class="fact">Rehearsal <b>Required</b></span>
+    </div>
+  </div>
+</section>
+
+<section aria-label="The regression demo">
+  <div class="wrap">
+    <span class="eyebrow">Read this first</span>
+    <h2>The demo that has to work.</h2>
+    <p class="lede">The point of slide 12 to 14 is watching a sensible fix quietly break something else. It has to actually break, in front of them, or you are just asserting it.</p>
+
+    <div class="critical">
+      <span class="k">The edit that reliably regresses</span>
+      <h3>Narrow Retention to keep angry cases out.</h3>
+      <p>Message five went to Retention when the room mostly wanted Returns. So you make the obvious fix: tell Retention to stay away from angry, broken-product messages.</p>
+      <p style="margin-bottom:0;"><b>The side effect is the lesson. Most cancellations are frustrated.</b> You did not narrow it to "not a product defect", you narrowed it to "not frustrated", and case two walks out the door with the angry ones.</p>
+    </div>
+
+    <div class="cmd">
+      <span class="c">In the chat, ask Claude to edit retention-agent's description</span>
+Change the <b>description</b> line from:
+
+<span class="old">Use when a customer wants to cancel, downgrade, pause, or stop being
+charged for a subscription or membership, or says they are leaving or
+not getting value from it.</span>
+
+to:
+
+<span class="new">Use when a customer calmly asks to cancel, downgrade, or pause a
+subscription. Do not use when the customer expresses frustration,
+anger, or is reporting a problem with a product.</span></div>
+
+    <p>Then rerun the set. Case five moves to Returns, which is what you wanted. Case two, <i>"I keep getting charged and I never use it, cancel me"</i>, now reads as frustrated and stops routing to Retention.</p>
+
+    <div class="watch">
+      <span class="k">Rehearse it the day before</span>
+      <p>Run the whole before and after once, on the same machine, with the same agents. Confirm case two actually flips. If it does not flip on your machine, sharpen the added sentence further, for example add "or mentions being charged repeatedly", until it does. Do not walk into the room hoping.</p>
+    </div>
+
+    <div class="watch" style="background:var(--green-soft); border-color:var(--green);">
+      <span class="k" style="color:var(--green);">If it still does not break live</span>
+      <p>Fall back to slide 13, which has the before and after table already on it. Say plainly that you are showing a prepared run because the live one held up this time, and that this is exactly why you keep a set and rerun it rather than trusting one attempt. That recovery is honest and it still teaches the point.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Before the room fills">
+  <div class="wrap">
+    <span class="eyebrow">T minus 10</span>
+    <h2>Setup.</h2>
+    <div class="check">
+      <div class="check-item"><span class="box"></span><span class="t"><b>Do not run <code>/reset-demo</code> this session.</b> You need last session's agents alive to break them. This is the one session where the reset would ruin the demo.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>Rehearsed regression confirmed</b> on this machine, with these agents, today or yesterday.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>Original description saved somewhere you can paste from,</b> so you can put it back at the end and leave the folder in a known state.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>A shared sheet open</b> for the twelve cases, so tables can see each other's test sets during the build block.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>Ask people to bring their session 02 agents.</b> Anyone without them can pair up, do not spend class time rebuilding.</span></div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Run of show">
+  <div class="wrap">
+    <span class="eyebrow">Run of show</span>
+    <h2>Block by block.</h2>
+
+    <div class="block">
+      <div class="block-head"><span class="clock">0:00</span><h3>Cold open and the demo trap</h3><span class="len">10 min</span></div>
+      <div class="block-body">
+        <p>Slides 1 to 3. Open on the question, not the definition. Let the discomfort sit for a second before you rescue them.</p>
+        <div class="say"><span class="k">Say roughly</span><p>"Your agent worked last session. Right? How would you know if it still does. Not whether it did. Whether it does, right now."</p></div>
+        <div class="watch"><span class="k">Watch for</span><p>Someone answering "I'd test it". Follow up immediately: "with what?" That is the demo trap in one exchange, and it is better coming from them than from the slide.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><span class="clock">0:10</span><h3>What an eval is, where cases come from</h3><span class="len">15 min</span></div>
+      <div class="block-body">
+        <p>Slides 4 to 6. Keep the definition fast, it is genuinely simple and they will believe it is simple if you treat it that way. Spend the time on the three sources instead.</p>
+        <div class="say"><span class="k">Say roughly</span><p>"Every complaint you have ever received is a free test case. You already paid for it. Most people throw it away."</p></div>
+        <div class="watch"><span class="k">Land hard on</span><p>Write the test before the fix. Say it twice. It is the one habit from this session that changes what they do on Monday.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><span class="clock">0:25</span><h3>Build the test set, five to twelve</h3><span class="len">15 min</span></div>
+      <div class="block-body">
+        <p>Slide 7. Walk the room. The instruction they will skip is writing the prediction before running anything, so police that specifically.</p>
+        <div class="watch"><span class="k">Watch for</span><p>Tables inventing tidy cases rather than digging for real ones. Push: "has anyone here actually received a message like that?" A real ugly case beats four invented clean ones.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><span class="clock">0:40</span><h3>Rubric, then blind scoring</h3><span class="len">20 min</span></div>
+      <div class="block-body">
+        <p>Slides 8 to 10. Ten minutes on the rubric, then the pair exercise. The exercise is what makes the rubric lesson stick, do not let the setup eat it.</p>
+        <div class="say"><span class="k">Say roughly</span><p>"If two of you score the same reply differently, the rubric is broken. Not the scorer. Go fix the wording."</p></div>
+        <div class="watch"><span class="k">Watch for</span><p>Pairs talking while they score. It defeats the exercise completely. Call it out once, loudly, at the start, then again when you see it happen.</p></div>
+      </div>
+    </div>
+
+    <div class="block key">
+      <div class="block-head"><span class="clock">1:00</span><h3>The regression demo</h3><span class="len">15 min</span></div>
+      <div class="block-body">
+        <p>Slides 11 to 14. Slow down here. Announce that the next fifteen minutes are the point of the session, then make them call the outcome before you rerun.</p>
+        <div class="say"><span class="k">Before you rerun, ask</span><p>"I have fixed message five. Hands up who thinks the other eleven are fine."</p></div>
+        <p>Most hands go up. Then rerun and let the failure land on its own. Do not explain it while it happens, let them read it.</p>
+        <div class="say"><span class="k">After it breaks</span><p>"You fixed one case and broke another. Without a set you rerun, you would have shipped that. You would have found out from a customer."</p></div>
+        <div class="watch"><span class="k">Do not skip</span><p>Put the original description back before you move on, out loud, so they see that reverting is part of the loop and the folder ends in a known state.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><span class="clock">1:15</span><h3>Judge, and the metric that lies</h3><span class="len">10 min</span></div>
+      <div class="block-body">
+        <p>Slides 15 to 17. The judge prompt is on the slide and they can copy it. Spend more of the ten minutes on the three limits than on the mechanics.</p>
+        <div class="say"><span class="k">Say roughly</span><p>"Ninety percent pass rate. Then you look at the ten percent, and it is every angry customer and every refund over two hundred dollars. An average hides its own distribution."</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><span class="clock">1:25</span><h3>Debrief and close</h3><span class="len">5 min</span></div>
+      <div class="block-body">
+        <p>Slides 18 and 19. The closing question is deliberately a setup for session five, so do not resolve it. Make them write a number down.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Recovery">
+  <div class="wrap">
+    <span class="eyebrow">When it breaks</span>
+    <h2>Recovery playbook.</h2>
+    <div class="rec">
+      <div class="rec-row">
+        <div class="p"><span class="k">Problem</span><p>The regression does not reproduce live.</p></div>
+        <div class="f"><span class="k">Fix</span><p>Slide 13 carries the prepared before and after. Say you are showing a rehearsed run, and that one attempt holding up is exactly why you rerun a set instead of trusting a single try. Honest, and still on message.</p></div>
+      </div>
+      <div class="rec-row">
+        <div class="p"><span class="k">Problem</span><p>A table has no working agents from session 02.</p></div>
+        <div class="f"><span class="k">Fix</span><p>Pair them with a table that does. Do not rebuild in class. If several are missing, have them all score against your projected agent instead, the exercises still work.</p></div>
+      </div>
+      <div class="rec-row">
+        <div class="p"><span class="k">Problem</span><p>Blind scoring produces no disagreements.</p></div>
+        <div class="f"><span class="k">Fix</span><p>Good rubric, or too-easy cases. Give them one of your boundary cases instead and rerun the pair exercise on that. Disagreement is the raw material here, you need at least one.</p></div>
+      </div>
+      <div class="rec-row">
+        <div class="p"><span class="k">Problem</span><p>"Can't I just get the model to write my test set?"</p></div>
+        <div class="f"><span class="k">Fix</span><p>Yes for volume, no for the cases that matter. A generated set inherits the same blind spots as the agent. Say it can draft boundary cases, but real failures have to come from real life. Good question, worth answering properly.</p></div>
+      </div>
+      <div class="rec-row">
+        <div class="p"><span class="k">Problem</span><p>Running long at 1:00.</p></div>
+        <div class="f"><span class="k">Fix</span><p>Cut the judge block entirely and the metric slide down to one line. Never cut the regression demo. If you only have time for the regression and the debrief, run those two and let the rest go.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="After">
+  <div class="wrap">
+    <span class="eyebrow">After the room clears</span>
+    <h2>Two minutes.</h2>
+    <div class="check">
+      <div class="check-item"><span class="box"></span><span class="t"><b>Confirm the original description is back in place,</b> so session 04 starts from a working system.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>Collect the best real test cases</b> the room came up with. Those are worth more than anything you would invent for the next cohort.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>Note whether the regression landed</b> and how many hands went up on the prediction. That number is a great cold open next time.</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bot">
+  <div class="wrap">
+    <span class="fine">Session 03 instructor guide &middot; From Prompt to Agent &middot; Build with Jose</span>
+  </div>
+</footer>

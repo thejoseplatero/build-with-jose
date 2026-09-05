@@ -1,0 +1,286 @@
+<title>Session 05 Instructor Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --surface: #fcf9f6; --surface-container: #f0edea;
+  --ink: #15171c; --ink-soft: #3d3a36; --ink-mute: #6c655e;
+  --ink-10: rgba(21,23,28,0.10);
+  --orange: #ff4a1c; --orange-deep: #d6310a;
+  --accent-text: var(--orange-deep);  /* --orange is 3.20:1 on cream, fails AA */ --orange-soft: #ffe4dc;
+  --paper: #ffffff; --char: #1c1c1a; --green: #1f6f4a; --green-soft: #e0f0e7;
+  --serif: "Literata", "Iowan Old Style", Georgia, serif;
+  --sans: "Hanken Grotesk", -apple-system, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --max: 920px;
+}
+:root[data-theme="dark"] {
+  --surface: #14130f; --surface-container: #1e1c18; --ink: #f6f3ee;
+  --ink-soft: #d8d2c8; --ink-mute: #9a9287; --ink-10: rgba(246,243,238,0.14);
+  --orange: #ff6a3f; --orange-deep: #ff8a63; --orange-soft: #3a1d13;
+  --paper: #1c1a16; --char: #0e0d0b; --green: #6fc79b; --green-soft: #16281f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #14130f; --surface-container: #1e1c18; --ink: #f6f3ee;
+    --ink-soft: #d8d2c8; --ink-mute: #9a9287; --ink-10: rgba(246,243,238,0.14);
+    --orange: #ff6a3f; --orange-deep: #ff8a63; --orange-soft: #3a1d13;
+    --paper: #1c1a16; --char: #0e0d0b; --green: #6fc79b; --green-soft: #16281f;
+  }
+}
+.block.key { --accent-text: #ff9c7a; }
+* , *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--surface); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; font-size: 16px; line-height: 1.6; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+h1,h2,h3 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+p { color: var(--ink-soft); margin: 0 0 14px; max-width: 68ch; }
+header.top { border-bottom: 1.5px solid var(--ink); background: var(--surface); position: sticky; top: 0; z-index: 20; }
+.top-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; gap: 16px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 10px; }
+.brand-mark { display: inline-flex; padding: 6px; border: 1.5px solid var(--ink); background: var(--paper); }
+.brand .stack { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.25; }
+.brand .stack small { display: block; font-weight: 400; color: var(--ink-mute); font-size: 10px; letter-spacing: 0.12em; }
+.top-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; background: var(--ink); color: var(--surface); padding: 5px 10px; }
+.eyebrow { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); display: inline-block; margin-bottom: 12px; }
+.hero { padding: 52px 0 40px; }
+.hero h1 { font-size: clamp(30px,4.6vw,44px); line-height: 1.08; margin: 0 0 16px; max-width: 20ch; }
+.hero p.sub { font-size: 17px; color: var(--ink-soft); max-width: 62ch; margin: 0 0 24px; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px; }
+.fact { font-family: var(--mono); font-size: 11.5px; color: var(--ink-soft); background: var(--paper); border: 1px solid var(--ink-10); padding: 8px 12px; }
+.fact b { color: var(--ink); }
+section { padding: 46px 0; border-top: 1px solid var(--ink-10); }
+h2 { font-size: clamp(24px,3.2vw,31px); margin: 0 0 12px; }
+p.lede { font-size: 15.5px; color: var(--ink-mute); max-width: 64ch; margin: 0 0 26px; }
+.critical { border: 1.5px solid var(--orange); background: var(--orange-soft); padding: 26px 28px; box-shadow: 7px 7px 0 var(--orange); }
+.critical .k { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange-deep); display: block; margin-bottom: 12px; }
+.critical h3 { font-size: 21px; margin: 0 0 10px; }
+.critical p b { color: var(--ink); }
+.check { display: grid; gap: 10px; margin-top: 16px; }
+.check-item { display: grid; grid-template-columns: 22px 1fr; gap: 14px; align-items: start; background: var(--paper); border: 1px solid var(--ink-10); padding: 15px 17px; }
+.check-item .box { width: 18px; height: 18px; border: 1.5px solid var(--ink); margin-top: 2px; background: var(--surface); }
+.check-item .t { font-size: 14.5px; color: var(--ink-soft); line-height: 1.5; }
+.check-item .t b { color: var(--ink); }
+.block { border: 1px solid var(--ink-10); background: var(--paper); margin-bottom: 16px; }
+.block-head { display: grid; grid-template-columns: 82px 1fr auto; gap: 14px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--ink-10); background: var(--surface-container); }
+.block-head .clock { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--orange-deep); }
+.block-head h3 { font-size: 18px; margin: 0; }
+.block-head .len { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); }
+.block.key .block-head { background: var(--char); }
+.block.key .block-head h3 { color: #fff; }
+.block.key .block-head .clock { color: #ffb08f; }
+.block.key .block-head .len { color: #9a9287; }
+.block-body { padding: 18px; }
+.block-body p { font-size: 14.5px; margin: 0 0 12px; }
+.block-body p:last-child { margin-bottom: 0; }
+.say { border-left: 3px solid var(--ink); padding: 4px 0 4px 16px; margin: 14px 0; }
+.say .k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mute); display: block; margin-bottom: 6px; }
+.say p { font-family: var(--serif); font-size: 16.5px; font-style: italic; color: var(--ink); margin: 0; line-height: 1.5; }
+.watch { background: var(--orange-soft); border: 1px solid var(--orange); padding: 13px 16px; margin: 14px 0 0; }
+.watch .k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange-deep); display: block; margin-bottom: 5px; font-weight: 700; }
+.watch p { font-size: 14px; margin: 0; color: var(--ink-soft); }
+.rec { display: grid; gap: 12px; margin-top: 18px; }
+.rec-row { display: grid; grid-template-columns: 1fr 1.3fr; border: 1px solid var(--ink-10); }
+.rec-row .p { background: var(--surface-container); padding: 16px 18px; border-right: 1px solid var(--ink-10); }
+.rec-row .f { background: var(--paper); padding: 16px 18px; }
+.rec-row .k { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mute); display: block; margin-bottom: 7px; font-weight: 700; }
+.rec-row .f .k { color: var(--green); }
+.rec-row p { font-size: 14px; margin: 0; line-height: 1.5; }
+.rec-row .p p { color: var(--ink); font-weight: 500; }
+footer.bot { border-top: 1.5px solid var(--ink); padding: 28px 0 60px; }
+footer.bot .fine { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); }
+@media (max-width: 640px) {
+  .block-head { grid-template-columns: 1fr; gap: 4px; }
+  .rec-row { grid-template-columns: 1fr; }
+  .rec-row .p { border-right: none; border-bottom: 1px solid var(--ink-10); }
+}
+@media print { header.top { position: static; } section { page-break-inside: avoid; } body { font-size: 12px; } }
+</style>
+
+<header class="top">
+  <div class="wrap top-row">
+    <span class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 11 11" shape-rendering="crispEdges">
+          <g fill="currentColor">
+            <rect x="1" y="1" width="2" height="2"></rect><rect x="3" y="1" width="2" height="2"></rect><rect x="5" y="1" width="2" height="2"></rect>
+            <rect x="1" y="3" width="2" height="2"></rect><rect x="7" y="3" width="2" height="2"></rect>
+            <rect x="1" y="5" width="2" height="2"></rect><rect x="3" y="5" width="2" height="2"></rect><rect x="5" y="5" width="2" height="2"></rect>
+            <rect x="1" y="7" width="2" height="2"></rect><rect x="7" y="7" width="2" height="2"></rect>
+          </g>
+          <rect x="7" y="1" width="2" height="2" fill="#ff4a1c"></rect>
+        </svg>
+      </span>
+      <span class="stack">Session 05 &middot; Make it run without you<small>From Prompt to Agent</small></span>
+    </span>
+    <span class="top-tag">Instructor only</span>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" style="border-top:none;">
+  <div class="wrap">
+    <span class="eyebrow">Instructor guide</span>
+    <h1>The hard part of this one is tonal, not technical.</h1>
+    <p class="sub">Slide 11 is you saying out loud that you do not have a clean answer. It either lands as credibility or as unpreparedness, and the difference is entirely in whether you mean it. Read that section before anything else.</p>
+    <div class="facts">
+      <span class="fact">Runs <b>90 min</b></span>
+      <span class="fact">Deck <b>15 slides</b></span>
+      <span class="fact">Last of <b>Five</b></span>
+      <span class="fact">Ends with <b>Their own list</b></span>
+    </div>
+  </div>
+</section>
+
+<section aria-label="The honest note">
+  <div class="wrap">
+    <span class="eyebrow">Read this first</span>
+    <h2>Slide 11, and how not to fumble it.</h2>
+    <p class="lede">You have spent four sessions being the person who knows. This slide is you stepping off that, on purpose, in front of the same room. It is the strongest moment in the course if you commit to it and the weakest if you hedge.</p>
+
+    <div class="critical">
+      <span class="k">What makes it work</span>
+      <h3>Say the specific thing you are unsure about, not a general disclaimer.</h3>
+      <p>"Nobody really knows yet" is a hedge and the room hears it as filler. "I have a list of what should never go in a loop, I keep changing it, and I am genuinely worried about teams shipping work nobody read" is a position with a soft edge, which is a different thing entirely.</p>
+      <p style="margin-bottom:0;"><b>Do not perform humility you do not have.</b> If you are actually confident about a part of this, say that part confidently. The credibility comes from the line between the two being real.</p>
+    </div>
+
+    <div class="watch">
+      <span class="k">Before class, decide two things</span>
+      <p>One: what is currently on your own never-automate list, and one item you removed from it recently and why. Two: the specific worry you will name. Have both ready in your own words, not read off the slide.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Setup">
+  <div class="wrap">
+    <span class="eyebrow">T minus 10</span>
+    <h2>Setup.</h2>
+    <div class="check">
+      <div class="check-item"><span class="box"></span><span class="t"><b>Your own never-automate list, written.</b> You will read one item from it. Writing it the morning of is fine. Not writing it is not.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>A real loop of your own to show,</b> even a small one. A weekly check, a triage pass. It does not need to be impressive, it needs to be real and to have failed at least once.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>Print the handout.</b> The never-automate page is the closing artifact of the whole course and it should exist on paper, not in a browser tab they close.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>Decide how you are ending the course.</b> There is no session six. Know what you are saying at the door.</span></div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Run of show">
+  <div class="wrap">
+    <span class="eyebrow">Run of show</span>
+    <h2>Block by block.</h2>
+
+    <div class="block">
+      <div class="block-head"><span class="clock">0:00</span><h3>What changes when nobody is watching</h3><span class="len">10 min</span></div>
+      <div class="block-body">
+        <p>Slides 1 to 3. Anchor it in the last four sessions, which they lived through. Every success they have had so far had them in the middle of it.</p>
+        <div class="say"><span class="k">Say roughly</span><p>"Every time it worked, you were watching. You read the reply, you caught the bad route, you checked the source. What breaks when you're not there?"</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><span class="clock">0:10</span><h3>The five primitives</h3><span class="len">18 min</span></div>
+      <div class="block-body">
+        <p>Slides 4 and 5. Credit Osmani on the slide and out loud. Go through all five, then land the point that most people build the trigger and nothing else.</p>
+        <div class="say"><span class="k">Say roughly</span><p>"A schedule alone is not a loop. Put a prompt on a timer with none of the other four and you haven't automated a job. You've automated repeating the same mistake faster, where nobody's looking."</p></div>
+        <div class="watch"><span class="k">Use your own example here</span><p>Show your real loop and name which of the five it has and which it is missing. Admitting your own loop is missing one is worth more than the slide.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><span class="clock">0:28</span><h3>Verification</h3><span class="len">12 min</span></div>
+      <div class="block-body">
+        <p>Slide 6. If there is time, demo it: ask an agent to review work it just produced, then ask a fresh one with no history. Compare. The first is almost always more generous.</p>
+        <div class="say"><span class="k">The line</span><p>"It's not being dishonest. The judgment that produced the work is the same judgment you're asking to check it."</p></div>
+        <div class="watch"><span class="k">Do not oversell the checker</span><p>Say plainly that a separate agent catches obvious failures and shares blind spots on the hard ones. If you present verification as solving the problem, session five's second half contradicts you ten minutes later.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><span class="clock">0:40</span><h3>Build a loop with a checker</h3><span class="len">22 min</span></div>
+      <div class="block-body">
+        <p>Slide 7. The instruction people skip is step four, building the checker as a genuinely separate agent rather than adding "and check your work" to the first one. Police that specifically.</p>
+        <div class="watch"><span class="k">Watch for</span><p>Loops scoped far too big. "Handle all support" is not a loop, it is a department. Push every table toward something smaller than they first pick. Small enough to read every run is the bar.</p></div>
+      </div>
+    </div>
+
+    <div class="block key">
+      <div class="block-head"><span class="clock">1:02</span><h3>Comprehension debt and the honest note</h3><span class="len">12 min</span></div>
+      <div class="block-body">
+        <p>Slides 8 to 11. Signal the turn explicitly at slide 8, then slow down. This is the part of the course people repeat to other people afterwards.</p>
+        <div class="say"><span class="k">On comprehension debt</span><p>"It produces work faster than anyone reads it. The better it gets, the wider that gap opens. Eventually your team owns a body of work nobody in the room has read and nobody can explain."</p></div>
+        <p>Then slide 11. Put the clicker down. Say your version, from your own list, in your own words.</p>
+        <div class="watch"><span class="k">Do not rush out of it</span><p>Let it be quiet for a second after. The instinct is to fill the silence with reassurance. Resist it, then move to the list exercise, which is what the silence is for.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><span class="clock">1:14</span><h3>The never-automate list</h3><span class="len">10 min</span></div>
+      <div class="block-body">
+        <p>Slide 12. On paper, on their own, quiet room. The fourth question is the sharp one and it is worth reading out loud yourself.</p>
+        <div class="say"><span class="k">Read this question out</span><p>"And the honest one. What are you tempted to automate mostly because you dislike doing it?"</p></div>
+        <div class="watch"><span class="k">Optional, if the room is warm</span><p>Ask two or three people to read one item out. Do not force it. A room that has just watched you admit uncertainty will usually volunteer, and their items are better than any example you have.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><span class="clock">1:24</span><h3>Close the course</h3><span class="len">6 min</span></div>
+      <div class="block-body">
+        <p>Slides 13 to 15. What good looks like, the five session arc, then the last slide. Point out that nobody wrote code across the whole course and every decision was a judgment call about their own work.</p>
+        <div class="say"><span class="k">Closing line</span><p>"Pick the narrowest loop on your list. Build it this month. Read every run for two weeks. If you can't make yourself read them, that's your answer about whether it should run at all."</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Recovery">
+  <div class="wrap">
+    <span class="eyebrow">When it breaks</span>
+    <h2>Recovery playbook.</h2>
+    <div class="rec">
+      <div class="rec-row">
+        <div class="p"><span class="k">Problem</span><p>Someone reads the second half as anti-AI.</p></div>
+        <div class="f"><span class="k">Fix</span><p>Point at the four sessions behind you. You spent the whole course building these things and telling them to build more. Restraint about unattended loops is not scepticism about agents, it is the difference between people who ship them and people who demo them.</p></div>
+      </div>
+      <div class="rec-row">
+        <div class="p"><span class="k">Problem</span><p>The room wants a clean rule for what to automate.</p></div>
+        <div class="f"><span class="k">Fix</span><p>Do not invent one to satisfy the room. Give them what you have: small, checked, legible, and read for the first two weeks. Then say the rest is judgment and that theirs is better than yours on their own job. That is true and they know it.</p></div>
+      </div>
+      <div class="rec-row">
+        <div class="p"><span class="k">Problem</span><p>Their loops are all scoped too big to build in 22 minutes.</p></div>
+        <div class="f"><span class="k">Fix</span><p>Stop the room at ten minutes and make everyone say their loop in one sentence. Anything that takes two sentences gets cut in half on the spot. This is faster than walking table to table.</p></div>
+      </div>
+      <div class="rec-row">
+        <div class="p"><span class="k">Problem</span><p>Slide 11 lands flat.</p></div>
+        <div class="f"><span class="k">Fix</span><p>Usually because it stayed abstract. Rescue it with one concrete thing: name an actual decision you refuse to automate and the actual reason. Specific beats sincere here, and specific usually reads as sincere anyway.</p></div>
+      </div>
+      <div class="rec-row">
+        <div class="p"><span class="k">Problem</span><p>Running long.</p></div>
+        <div class="f"><span class="k">Fix</span><p>Cut the build block to 15 minutes and cut the what-good-looks-like slide. Never cut the honest note or the list. Those two are why the course ends here rather than at session four.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="After">
+  <div class="wrap">
+    <span class="eyebrow">After the last room clears</span>
+    <h2>Five minutes, and then you are done.</h2>
+    <div class="check">
+      <div class="check-item"><span class="box"></span><span class="t"><b>Write down what went on their never-automate lists.</b> Across cohorts this becomes the most interesting data you have, and probably a talk.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>Note whether slide 11 landed,</b> and what you actually said. Your version will get better each time you run it.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>Run <code>/reset-demo</code></b> so session 02's folder is clean for the next cohort.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>Decide what you owe them after.</b> There is no session six by design, so if you are pointing them somewhere, say where at the door, not in a follow-up email nobody opens.</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bot">
+  <div class="wrap">
+    <span class="fine">Session 05 instructor guide &middot; From Prompt to Agent &middot; Build with Jose</span>
+  </div>
+</footer>

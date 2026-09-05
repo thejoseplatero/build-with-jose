@@ -1,0 +1,279 @@
+<title>Session 01 Instructor Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --surface: #fcf9f6; --surface-container: #f0edea;
+  --ink: #15171c; --ink-soft: #3d3a36; --ink-mute: #6c655e;
+  --ink-10: rgba(21,23,28,0.10);
+  --orange: #ff4a1c; --orange-deep: #d6310a;
+  --accent-text: var(--orange-deep);  /* --orange is 3.20:1 on cream, fails AA */ --orange-soft: #ffe4dc;
+  --paper: #ffffff; --char: #1c1c1a; --green: #1f6f4a; --green-soft: #e0f0e7;
+  --serif: "Literata", "Iowan Old Style", Georgia, serif;
+  --sans: "Hanken Grotesk", -apple-system, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --max: 920px;
+}
+:root[data-theme="dark"] {
+  --surface: #14130f; --surface-container: #1e1c18; --ink: #f6f3ee;
+  --ink-soft: #d8d2c8; --ink-mute: #9a9287; --ink-10: rgba(246,243,238,0.14);
+  --orange: #ff6a3f; --orange-deep: #ff8a63; --orange-soft: #3a1d13;
+  --paper: #1c1a16; --char: #0e0d0b; --green: #6fc79b; --green-soft: #16281f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #14130f; --surface-container: #1e1c18; --ink: #f6f3ee;
+    --ink-soft: #d8d2c8; --ink-mute: #9a9287; --ink-10: rgba(246,243,238,0.14);
+    --orange: #ff6a3f; --orange-deep: #ff8a63; --orange-soft: #3a1d13;
+    --paper: #1c1a16; --char: #0e0d0b; --green: #6fc79b; --green-soft: #16281f;
+  }
+}
+.block.key { --accent-text: #ff9c7a; }
+* , *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--surface); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; font-size: 16px; line-height: 1.6; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+h1,h2,h3 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+p { color: var(--ink-soft); margin: 0 0 14px; max-width: 68ch; }
+code { font-family: var(--mono); background: var(--surface-container); padding: 2px 6px; font-size: 0.9em; border: 1px solid var(--ink-10); }
+header.top { border-bottom: 1.5px solid var(--ink); background: var(--surface); position: sticky; top: 0; z-index: 20; }
+.top-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; gap: 16px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 10px; }
+.brand-mark { display: inline-flex; padding: 6px; border: 1.5px solid var(--ink); background: var(--paper); }
+.brand .stack { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.25; }
+.brand .stack small { display: block; font-weight: 400; color: var(--ink-mute); font-size: 10px; letter-spacing: 0.12em; }
+.top-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; background: var(--ink); color: var(--surface); padding: 5px 10px; }
+.eyebrow { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); display: inline-block; margin-bottom: 12px; }
+.hero { padding: 52px 0 40px; }
+.hero h1 { font-size: clamp(30px,4.6vw,44px); line-height: 1.08; margin: 0 0 16px; max-width: 20ch; }
+.hero p.sub { font-size: 17px; color: var(--ink-soft); max-width: 62ch; margin: 0 0 24px; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px; }
+.fact { font-family: var(--mono); font-size: 11.5px; color: var(--ink-soft); background: var(--paper); border: 1px solid var(--ink-10); padding: 8px 12px; }
+.fact b { color: var(--ink); }
+section { padding: 46px 0; border-top: 1px solid var(--ink-10); }
+h2 { font-size: clamp(24px,3.2vw,31px); margin: 0 0 12px; }
+p.lede { font-size: 15.5px; color: var(--ink-mute); max-width: 64ch; margin: 0 0 26px; }
+.check { display: grid; gap: 10px; margin-top: 16px; }
+.check-item { display: grid; grid-template-columns: 22px 1fr; gap: 14px; align-items: start; background: var(--paper); border: 1px solid var(--ink-10); padding: 15px 17px; }
+.check-item .box { width: 18px; height: 18px; border: 1.5px solid var(--ink); margin-top: 2px; background: var(--surface); }
+.check-item .t { font-size: 14.5px; color: var(--ink-soft); line-height: 1.5; }
+.check-item .t b { color: var(--ink); }
+.block { border: 1px solid var(--ink-10); background: var(--paper); margin-bottom: 16px; }
+.block-head { display: grid; grid-template-columns: 82px 1fr auto; gap: 14px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--ink-10); background: var(--surface-container); }
+.block-head .clock { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--orange-deep); }
+.block-head h3 { font-size: 18px; margin: 0; }
+.block-head .len { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); }
+.block.key .block-head { background: var(--char); }
+.block.key .block-head h3 { color: #fff; }
+.block.key .block-head .clock { color: #ffb08f; }
+.block.key .block-head .len { color: #9a9287; }
+.block-body { padding: 18px; }
+.block-body p { font-size: 14.5px; margin: 0 0 12px; }
+.block-body p:last-child { margin-bottom: 0; }
+.say { border-left: 3px solid var(--ink); padding: 4px 0 4px 16px; margin: 14px 0; }
+.say .k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mute); display: block; margin-bottom: 6px; }
+.say p { font-family: var(--serif); font-size: 16.5px; font-style: italic; color: var(--ink); margin: 0; line-height: 1.5; }
+.watch { background: var(--orange-soft); border: 1px solid var(--orange); padding: 13px 16px; margin: 14px 0 0; }
+.watch .k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange-deep); display: block; margin-bottom: 5px; font-weight: 700; }
+.watch p { font-size: 14px; margin: 0; color: var(--ink-soft); }
+.answers { border: 1.5px solid var(--green); background: var(--green-soft); padding: 22px 24px; margin-top: 18px; }
+.answers .k { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green); display: block; margin-bottom: 14px; }
+.arow { display: grid; grid-template-columns: 26px 1fr 96px; gap: 14px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid rgba(31,111,74,0.2); }
+.arow:last-child { border-bottom: none; }
+.arow .n { font-family: var(--mono); font-weight: 700; color: var(--green); font-size: 13px; }
+.arow .q { font-size: 14px; color: var(--ink-soft); }
+.arow .a { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-align: right; color: var(--ink); }
+.rec { display: grid; gap: 12px; margin-top: 18px; }
+.rec-row { display: grid; grid-template-columns: 1fr 1.3fr; border: 1px solid var(--ink-10); }
+.rec-row .p { background: var(--surface-container); padding: 16px 18px; border-right: 1px solid var(--ink-10); }
+.rec-row .f { background: var(--paper); padding: 16px 18px; }
+.rec-row .k { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mute); display: block; margin-bottom: 7px; font-weight: 700; }
+.rec-row .f .k { color: var(--green); }
+.rec-row p { font-size: 14px; margin: 0; line-height: 1.5; }
+.rec-row .p p { color: var(--ink); font-weight: 500; }
+footer.bot { border-top: 1.5px solid var(--ink); padding: 28px 0 60px; }
+footer.bot .fine { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); }
+@media (max-width: 640px) {
+  .block-head { grid-template-columns: 1fr; gap: 4px; }
+  .rec-row { grid-template-columns: 1fr; }
+  .rec-row .p { border-right: none; border-bottom: 1px solid var(--ink-10); }
+  .arow { grid-template-columns: 26px 1fr; }
+  .arow .a { grid-column: 2; text-align: left; }
+}
+@media print { header.top { position: static; } section { page-break-inside: avoid; } body { font-size: 12px; } }
+</style>
+
+<header class="top">
+  <div class="wrap top-row">
+    <span class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 11 11" shape-rendering="crispEdges">
+          <g fill="currentColor">
+            <rect x="1" y="1" width="2" height="2"></rect><rect x="3" y="1" width="2" height="2"></rect><rect x="5" y="1" width="2" height="2"></rect>
+            <rect x="1" y="3" width="2" height="2"></rect><rect x="7" y="3" width="2" height="2"></rect>
+            <rect x="1" y="5" width="2" height="2"></rect><rect x="3" y="5" width="2" height="2"></rect><rect x="5" y="5" width="2" height="2"></rect>
+            <rect x="1" y="7" width="2" height="2"></rect><rect x="7" y="7" width="2" height="2"></rect>
+          </g>
+          <rect x="7" y="1" width="2" height="2" fill="#ff4a1c"></rect>
+        </svg>
+      </span>
+      <span class="stack">Session 01 &middot; Workflow or agent?<small>From Prompt to Agent</small></span>
+    </span>
+    <span class="top-tag">Instructor only</span>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" style="border-top:none;">
+  <div class="wrap">
+    <span class="eyebrow">Instructor guide</span>
+    <h1>The session lands on one uncomfortable moment.</h1>
+    <p class="sub">At 0:55 they audit their own best work and find no decision in it. Everything before that is setup for that moment, and everything after is what to do about it. Protect it.</p>
+    <div class="facts">
+      <span class="fact">Runs <b>90 min</b></span>
+      <span class="fact">Deck <b>19 slides</b></span>
+      <span class="fact">They build <b>Nothing</b></span>
+      <span class="fact">Print <b>Transcript, per pair</b></span>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Before">
+  <div class="wrap">
+    <span class="eyebrow">T minus 10</span>
+    <h2>Setup.</h2>
+    <div class="check">
+      <div class="check-item"><span class="box"></span><span class="t"><b>Print the transcript, one per pair.</b> On paper, not on screens. They need to physically mark it up, and laptops open in this session means laptops open for the wrong reasons.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>Ask them to bring their best existing build.</b> A skill, a chain, a prompt system, whatever they are proudest of. The 0:55 exercise needs it and there is no substitute.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>No laptops until 0:55.</b> Say it at the top. The first hour is reading and arguing.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>Do not install anything.</b> If someone asks about the SDK, park it. Session 02 answers it by not needing it.</span></div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Run of show">
+  <div class="wrap">
+    <span class="eyebrow">Run of show</span>
+    <h2>Block by block.</h2>
+
+    <div class="block">
+      <div class="block-head"><span class="clock">0:00</span><h3>Cold open</h3><span class="len">10 min</span></div>
+      <div class="block-body">
+        <p>Slides 1 to 3. Ask the question and take three answers before you say anything. Someone will say "it just knows." That is the sentence you build the session on, so thank them for it and leave it standing for a moment.</p>
+        <div class="say"><span class="k">Say roughly</span><p>"It didn't know. Right? Nobody wrote a rule that says read before editing. It decided."</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><span class="clock">0:10</span><h3>The mechanism and the loop</h3><span class="len">15 min</span></div>
+      <div class="block-body">
+        <p>Slides 4 and 5. The line that does the work: a model can only write text. Everything else follows from that constraint, so land it before you show the diagram.</p>
+        <div class="watch"><span class="k">Watch for</span><p>"So it's calling itself?" No. It is an ordinary loop in ordinary software. Your program calls the model, then calls a function, then calls the model again. Say that distinction out loud even if nobody asks, it is the most common wrong mental model in the room.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><span class="clock">0:25</span><h3>Vocabulary and the code</h3><span class="len">10 min</span></div>
+      <div class="block-body">
+        <p>Slides 6 to 8. Three words, then the read-only code. Open the code slide by telling them they will never write it, which is exactly why they can relax and read it.</p>
+        <div class="say"><span class="k">Say roughly</span><p>"A loop, an exit condition, and one line that feeds the result back. That's the whole thing. Everything sold to you this year is that, with different tools plugged in."</p></div>
+        <div class="watch"><span class="k">For the technical third of the room</span><p>They will want more. Promise them the real thing exists and point at the code again. Do not let this become a coding tangent, you will lose the other two thirds and never get them back.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><span class="clock">0:35</span><h3>Label the transcript</h3><span class="len">20 min</span></div>
+      <div class="block-body">
+        <p>Slide 9, then paper. Walk the room. The step people skip is the last one, underlining a moment where it could have done something else, so ask each pair for theirs specifically.</p>
+        <div class="watch"><span class="k">Watch for</span><p>Pairs finishing in eight minutes. They labelled the mechanics and skipped the judgment. Send them back with one question: "where could it reasonably have done something else?"</p></div>
+      </div>
+    </div>
+
+    <div class="block key">
+      <div class="block-head"><span class="clock">0:55</span><h3>Audit your own build</h3><span class="len">15 min</span></div>
+      <div class="block-body">
+        <p>Slides 10 and 13. This is the session. Set it up honestly: this is not a trick and it is not a criticism of their work.</p>
+        <div class="say"><span class="k">Before they start</span><p>"Open the best thing you've built. Draw the steps. Then count how many decisions the model actually made, not how many steps there were."</p></div>
+        <p>Let it go quiet. Do not rescue anyone. When you call time, ask for a show of hands on how many wrote zero, and let people see the room.</p>
+        <div class="say"><span class="k">Then slide 14, immediately</span><p>"That's not a failure. It means you built a workflow, and you probably built it well. It just means you haven't built an agent yet. Now you know exactly what's missing."</p></div>
+        <div class="watch"><span class="k">Tone matters here</span><p>This lands as either a gift or an insult depending entirely on delivery. Own that you did the same thing, and for how long. Do not perform humility you do not have, but do not skip past their discomfort either.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><span class="clock">1:10</span><h3>Workflow is often right</h3><span class="len">12 min</span></div>
+      <div class="block-body">
+        <p>Slides 15 and 16. Necessary counterweight. Without it, half the room leaves trying to convert working workflows into agents for no reason.</p>
+        <p>The sorting round on slide 16 is fast and out loud. Answers below, but let them argue two and four first, those are the interesting ones.</p>
+        <div class="answers">
+          <span class="k">Sorting answers, for you</span>
+          <div class="arow"><span class="n">1</span><span class="q">Same onboarding email on signup</span><span class="a">workflow</span></div>
+          <div class="arow"><span class="n">2</span><span class="q">Reading a complaint, deciding who handles it</span><span class="a">agent</span></div>
+          <div class="arow"><span class="n">3</span><span class="q">Invoice PDFs into the same five columns</span><span class="a">workflow</span></div>
+          <div class="arow"><span class="n">4</span><span class="q">Researching a company, following what looks interesting</span><span class="a">agent</span></div>
+          <div class="arow"><span class="n">5</span><span class="q">Flagging expenses over five hundred dollars</span><span class="a">workflow</span></div>
+        </div>
+        <div class="watch"><span class="k">The good argument to let run</span><p>Number 5. Someone will say it should be an agent because judgment is involved in what counts as suspicious. Correct answer: flagging over a threshold is a rule, so it is a workflow. Deciding whether a flagged expense is actually a problem is the agent. Two different jobs, and separating them is the skill.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><span class="clock">1:22</span><h3>The market test and close</h3><span class="len">8 min</span></div>
+      <div class="block-body">
+        <p>Slides 17 to 19. Give them the question to take into their next vendor meeting. Then set the homework: laptop, Claude Code app, empty folder.</p>
+        <div class="say"><span class="k">Closing line</span><p>"Next time something is pitched to you as an agent, ask them to show you one decision the model makes that they didn't write a rule for. Most can't. That's fine. Just don't pay agent prices for a workflow."</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Recovery">
+  <div class="wrap">
+    <span class="eyebrow">When it breaks</span>
+    <h2>Recovery playbook.</h2>
+    <div class="rec">
+      <div class="rec-row">
+        <div class="p"><span class="k">Problem</span><p>Someone did build a real agent and is annoyed by the framing.</p></div>
+        <div class="f"><span class="k">Fix</span><p>Great, use them. Have them describe the decision their model makes out loud, to the room. That is a better example than anything on your slides, and it defuses the ego problem instantly.</p></div>
+      </div>
+      <div class="rec-row">
+        <div class="p"><span class="k">Problem</span><p>The room gets defensive at the audit.</p></div>
+        <div class="f"><span class="k">Fix</span><p>You went too fast into slide 14. Back up and say plainly that workflows are the right answer most of the time, and that you are not grading their work, you are naming a distinction the market blurs on purpose.</p></div>
+      </div>
+      <div class="rec-row">
+        <div class="p"><span class="k">Problem</span><p>The technical people want to go deep on the code.</p></div>
+        <div class="f"><span class="k">Fix</span><p>Offer them the real thing after class, by name, and move on within thirty seconds. Repeat as needed. The code slide exists to remove mystery, not to teach implementation.</p></div>
+      </div>
+      <div class="rec-row">
+        <div class="p"><span class="k">Problem</span><p>Nobody brought their own build.</p></div>
+        <div class="f"><span class="k">Fix</span><p>Use a shared one. Put a common workflow on screen, an approval chain or a reporting routine, and audit it together. Weaker than the personal version, but it still works.</p></div>
+      </div>
+      <div class="rec-row">
+        <div class="p"><span class="k">Problem</span><p>Running long.</p></div>
+        <div class="f"><span class="k">Fix</span><p>Cut the sorting round on slide 16 to two items, and cut the debrief. Never cut the audit or the workflow-is-often-right block. Losing the second one leaves the room with a bad idea.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="After">
+  <div class="wrap">
+    <span class="eyebrow">After the room clears</span>
+    <h2>Two minutes.</h2>
+    <div class="check">
+      <div class="check-item"><span class="box"></span><span class="t"><b>Note the show of hands on the audit.</b> How many found zero decisions. That number is the strongest possible cold open for the next cohort.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>Write down the best workflow-versus-agent argument</b> the room had. Those become sorting items for next time.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>Send the session 02 setup note that evening,</b> while they still care. App installed, empty folder made, before they arrive.</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bot">
+  <div class="wrap">
+    <span class="fine">Session 01 instructor guide &middot; From Prompt to Agent &middot; Build with Jose</span>
+  </div>
+</footer>

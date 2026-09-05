@@ -1,0 +1,481 @@
+<title>Workflow or Agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Single-theme by design: projection deck. */
+:root {
+  --surface: #fcf9f6; --surface-container: #f0edea;
+  --ink: #15171c; --ink-soft: #3d3a36; --ink-mute: #6c655e;
+  --ink-10: rgba(21,23,28,0.10); --ink-06: rgba(21,23,28,0.06);
+  --orange: #ff4a1c; --orange-deep: #d6310a;
+  --accent-text: var(--orange-deep);  /* --orange is 3.20:1 on cream, fails AA */ --orange-soft: #ffe4dc;
+  --paper: #ffffff; --char: #1c1c1a;
+  --good: #1f6f4a; --good-soft: #e0f0e7;
+  --serif: "Literata", "Iowan Old Style", Georgia, serif;
+  --sans: "Hanken Grotesk", -apple-system, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+.slide.dark, .code, .index { --accent-text: #ff9c7a; }
+* , *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body { background: var(--surface); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow: hidden; }
+.slide { display: none; position: absolute; inset: 0; padding: clamp(32px,5vw,76px) clamp(28px,6vw,92px) clamp(64px,7vw,96px); flex-direction: column; justify-content: center; background: var(--surface); color: var(--ink); overflow-y: auto; }
+.slide.active { display: flex; animation: fade .22s ease; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .slide.active { animation: none; } }
+.slide.dark { background: var(--char); color: #f6f3ee; }
+.slide.dark .eyebrow { color: #ff9c7a; }
+.slide.dark h1, .slide.dark h2 { color: #fff; }
+.slide.dark p.lede { color: #cfc9c1; }
+.slide.dark p.lede b { color: #fff; }
+.slide-inner { width: 100%; max-width: 1180px; margin: 0 auto; }
+.eyebrow { font-family: var(--mono); font-size: clamp(10px,1.05vw,13px); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-text); display: block; margin-bottom: clamp(12px,1.6vw,22px); }
+h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(38px,6.4vw,78px); line-height: 1.02; letter-spacing: -0.015em; margin: 0 0 18px; text-wrap: balance; }
+h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(28px,4.4vw,54px); line-height: 1.08; letter-spacing: -0.012em; margin: 0 0 18px; text-wrap: balance; }
+h3 { font-family: var(--serif); font-weight: 700; font-size: clamp(19px,2.1vw,25px); margin: 0 0 8px; }
+p.lede { font-size: clamp(16px,1.65vw,22px); line-height: 1.5; color: var(--ink-soft); max-width: 60ch; margin: 0 0 14px; }
+p.lede b { color: var(--ink); }
+
+.title-mark { display: inline-flex; padding: 8px; border: 1.5px solid #f6f3ee; margin-bottom: clamp(20px,3vw,34px); }
+.title-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(22px,3vw,36px); }
+.title-meta span { font-family: var(--mono); font-size: clamp(10px,1.05vw,13px); letter-spacing: 0.06em; border: 1px solid rgba(246,243,238,0.28); padding: 9px 14px; color: #cfc9c1; }
+.title-meta span b { color: #fff; }
+
+.cards { display: grid; grid-template-columns: repeat(3,1fr); gap: clamp(12px,1.5vw,20px); margin-top: clamp(14px,2vw,26px); }
+.card { background: var(--paper); border: 1.5px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); padding: clamp(16px,1.9vw,26px); }
+.card .n { font-family: var(--mono); font-size: clamp(10px,1vw,12px); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 10px; display: block; }
+.card p { font-size: clamp(13px,1.25vw,16.5px); line-height: 1.45; color: var(--ink-soft); margin: 0; }
+
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px,1.8vw,24px); margin-top: clamp(12px,1.8vw,22px); }
+.col { border: 1.5px solid var(--ink); padding: clamp(16px,2vw,28px); }
+.col.a { background: var(--surface-container); }
+.col.b { background: var(--orange-soft); border-color: var(--accent-text); box-shadow: 6px 6px 0 var(--orange); }
+.col .k { font-family: var(--mono); font-size: clamp(9.5px,1vw,12px); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 14px; display: block; color: var(--ink-mute); }
+.col.b .k { color: var(--orange-deep); }
+.col p.one { font-family: var(--serif); font-style: italic; font-size: clamp(15px,1.65vw,22px); color: var(--ink); margin: 0; line-height: 1.4; }
+.col ul { margin: 0; padding-left: 18px; }
+.col li { font-size: clamp(13px,1.3vw,17px); line-height: 1.5; color: var(--ink-soft); margin-bottom: 8px; }
+.col li:last-child { margin-bottom: 0; }
+
+.steps { display: grid; gap: clamp(10px,1.3vw,16px); margin-top: clamp(12px,1.8vw,22px); }
+.step { display: grid; grid-template-columns: auto 1fr; gap: clamp(14px,1.6vw,22px); align-items: start; background: var(--paper); border: 1px solid var(--ink-10); padding: clamp(14px,1.6vw,22px); }
+.step .sn { font-family: var(--mono); font-weight: 700; font-size: clamp(15px,1.7vw,22px); color: #fff; background: var(--orange-deep); border: 1.5px solid var(--ink); width: clamp(34px,3.4vw,44px); height: clamp(34px,3.4vw,44px); display: flex; align-items: center; justify-content: center; }
+.step .sd { font-size: clamp(13px,1.35vw,18px); line-height: 1.5; color: var(--ink-soft); }
+.step .sd b { color: var(--ink); }
+.step .sd code { font-family: var(--mono); background: var(--surface-container); padding: 2px 6px; font-size: 0.92em; }
+
+.vocab { display: grid; gap: clamp(10px,1.2vw,15px); margin-top: clamp(14px,1.8vw,24px); }
+.vt { display: grid; grid-template-columns: clamp(150px,17vw,240px) 1fr; gap: clamp(16px,2vw,28px); align-items: baseline; padding-bottom: clamp(10px,1.2vw,15px); border-bottom: 1px solid var(--ink-10); }
+.vt .t { font-family: var(--mono); font-weight: 700; font-size: clamp(13px,1.4vw,19px); color: var(--orange-deep); }
+.vt .d { font-size: clamp(13px,1.35vw,18px); line-height: 1.5; color: var(--ink-soft); }
+.slide.dark .vt { border-bottom-color: rgba(246,243,238,0.16); }
+.slide.dark .vt .t { color: #ff9c7a; }
+.slide.dark .vt .d { color: #cfc9c1; }
+
+.code { background: var(--char); color: #d8d2c8; border: 1.5px solid var(--ink); box-shadow: 6px 6px 0 var(--orange); padding: clamp(16px,1.9vw,26px); margin-top: clamp(12px,1.6vw,20px); font-family: var(--mono); font-size: clamp(11px,1.1vw,15px); line-height: 1.7; white-space: pre; overflow-x: auto; }
+.code .kw { color: #ffb08f; }
+.code .cm { color: #8a8378; font-style: italic; }
+.code .hl { background: rgba(255,74,28,0.22); display: inline-block; }
+
+.dia { margin-top: clamp(10px,1.5vw,20px); }
+.dia svg { display: block; width: 100%; height: auto; max-height: 44vh; }
+
+.activity { display: inline-flex; align-items: center; gap: 14px; margin-top: clamp(16px,2vw,26px); background: var(--orange-deep); color: #fff; border: 1.5px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); padding: clamp(12px,1.4vw,18px) clamp(16px,1.9vw,26px); font-family: var(--mono); font-weight: 700; font-size: clamp(12px,1.3vw,17px); letter-spacing: 0.08em; text-transform: uppercase; }
+.qs { list-style: none; margin: clamp(14px,1.8vw,22px) 0 0; padding: 0; display: grid; gap: clamp(8px,1vw,13px); max-width: 68ch; }
+.qs li { position: relative; padding-left: 26px; font-size: clamp(13px,1.35vw,18px); line-height: 1.5; color: var(--ink-soft); }
+.qs li::before { content: "?"; position: absolute; left: 0; font-family: var(--mono); font-weight: 700; color: var(--accent-text); font-size: 1.1em; }
+.slide.dark .qs li { color: #cfc9c1; }
+
+.sortgrid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px,1.5vw,20px); margin-top: clamp(14px,1.8vw,22px); }
+.sortcol { border: 1.5px solid var(--ink); padding: clamp(14px,1.7vw,22px); }
+.sortcol.w { background: var(--surface-container); }
+.sortcol.a { background: var(--good-soft); border-color: var(--good); }
+.sortcol .k { font-family: var(--mono); font-size: clamp(9.5px,1vw,12px); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px; display: block; color: var(--ink-mute); }
+.sortcol.a .k { color: var(--good); }
+.sortcol li { font-size: clamp(12.5px,1.25vw,16.5px); line-height: 1.45; color: var(--ink-soft); margin-bottom: 7px; }
+.sortcol ul { margin: 0; padding-left: 17px; }
+
+.bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--orange); z-index: 60; transition: width .2s ease; }
+.count { position: fixed; right: clamp(16px,2.2vw,30px); bottom: clamp(14px,2vw,24px); z-index: 60; font-family: var(--mono); font-size: clamp(10px,1.05vw,13px); color: var(--ink-mute); letter-spacing: 0.08em; background: rgba(252,249,246,0.9); padding: 5px 9px; }
+.hint { position: fixed; left: clamp(16px,2.2vw,30px); bottom: clamp(14px,2vw,24px); z-index: 60; font-family: var(--mono); font-size: clamp(9px,0.95vw,11.5px); color: var(--ink-mute); letter-spacing: 0.08em; background: rgba(252,249,246,0.9); padding: 5px 9px; }
+.nav-zone { position: fixed; top: 0; bottom: 0; width: 22%; z-index: 40; cursor: pointer; background: transparent; border: 0; }
+.nav-zone.prev { left: 0; } .nav-zone.next { right: 0; }
+.nav-zone:focus-visible { outline: 3px solid var(--orange); outline-offset: -6px; }
+.index { position: fixed; inset: 0; z-index: 80; background: var(--char); color: #f6f3ee; padding: clamp(28px,4vw,60px); overflow-y: auto; display: none; }
+.index.open { display: block; }
+.index h4 { font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #ff9c7a; margin: 0 0 24px; font-weight: 700; }
+.index ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 10px; }
+.index li button { width: 100%; text-align: left; background: transparent; color: #f6f3ee; border: 1px solid rgba(246,243,238,0.2); padding: 13px 16px; cursor: pointer; font-family: var(--sans); font-size: 15px; display: flex; gap: 12px; align-items: baseline; }
+.index li button:hover, .index li button:focus-visible { background: rgba(255,74,28,0.18); border-color: var(--accent-text); outline: none; }
+.index li button i { font-family: var(--mono); font-style: normal; color: #ff9c7a; font-size: 12px; }
+.index li.on button { border-color: var(--accent-text); background: rgba(255,74,28,0.12); }
+@media (max-width: 780px) { .cards, .compare, .sortgrid { grid-template-columns: 1fr; } .vt { grid-template-columns: 1fr; gap: 4px; } }
+</style>
+
+<div class="bar" id="bar"></div>
+
+<!-- 1 -->
+<section class="slide dark active" data-title="Title">
+  <div class="slide-inner">
+    <span class="title-mark" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 11 11" shape-rendering="crispEdges">
+        <g fill="#f6f3ee">
+          <rect x="1" y="1" width="2" height="2"></rect><rect x="3" y="1" width="2" height="2"></rect><rect x="5" y="1" width="2" height="2"></rect>
+          <rect x="1" y="3" width="2" height="2"></rect><rect x="7" y="3" width="2" height="2"></rect>
+          <rect x="1" y="5" width="2" height="2"></rect><rect x="3" y="5" width="2" height="2"></rect><rect x="5" y="5" width="2" height="2"></rect>
+          <rect x="1" y="7" width="2" height="2"></rect><rect x="7" y="7" width="2" height="2"></rect>
+        </g>
+        <rect x="7" y="1" width="2" height="2" fill="#ff4a1c"></rect>
+      </svg>
+    </span>
+    <span class="eyebrow">Session 01 &middot; From Prompt to Agent</span>
+    <h1>Workflow or agent?</h1>
+    <p class="lede">One question separates them, and almost everything sold as an agent this year fails it.</p>
+    <div class="title-meta">
+      <span>Time <b>90 min</b></span>
+      <span>Build <b>Nothing yet</b></span>
+      <span>Install <b>Nothing</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide dark" data-title="Cold open">
+  <div class="slide-inner">
+    <span class="eyebrow">Start here</span>
+    <h1>You ask an AI assistant<br>to fix a bug.</h1>
+    <p class="lede" style="font-size:clamp(17px,1.9vw,26px);">It opens a file first, before guessing at the fix. How did it know to do that?</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-title="It decided">
+  <div class="slide-inner">
+    <span class="eyebrow">The honest answer</span>
+    <h2>It did not know. It decided.</h2>
+    <p class="lede">Nobody wrote a rule saying "read before editing." It read the situation, judged that it needed information it did not have, and asked for it.</p>
+    <p class="lede"><b>That judgment is the only thing separating an agent from everything you have built so far.</b></p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="The mechanism">
+  <div class="slide-inner">
+    <span class="eyebrow">The mechanism</span>
+    <h2>A model can only write text.</h2>
+    <p class="lede">It cannot open a file, call an API, or run anything. So when it needs something it does not have, it writes a structured request asking your software to go get it. Then it waits.</p>
+    <p class="lede">Your software does the real thing and hands the result back as more text. The model reads that and decides what to do next.</p>
+    <p class="lede"><b>That back and forth, repeated until it has enough to answer, is the whole mechanism.</b></p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-title="The loop">
+  <div class="slide-inner">
+    <span class="eyebrow">One pass is called a turn</span>
+    <h2>The loop.</h2>
+    <div class="dia">
+      <svg viewBox="0 0 900 300" role="img" aria-label="The agent loop: send the conversation and tools, the model evaluates, then either finishes with no tool calls or requests a tool, which is executed and fed back before looping again.">
+        <defs>
+          <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#6c655e"></path>
+          </marker>
+        </defs>
+        <g>
+          <rect x="14" y="28" width="176" height="72" fill="#ffffff" stroke="#15171c" stroke-width="1.5"></rect>
+          <text x="102" y="58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#15171c">1 &middot; SEND</text>
+          <text x="102" y="79" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#6c655e">history + tools</text>
+        </g>
+        <g>
+          <rect x="272" y="28" width="228" height="72" fill="#ffe4dc" stroke="#ff4a1c" stroke-width="1.5"></rect>
+          <text x="386" y="58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#15171c">2 &middot; MODEL DECIDES</text>
+          <text x="386" y="79" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#6c655e">text, tool calls, or both</text>
+        </g>
+        <g>
+          <rect x="612" y="28" width="274" height="72" fill="#1c1c1a" stroke="#15171c" stroke-width="1.5"></rect>
+          <text x="749" y="52" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#ffffff">DONE</text>
+          <text x="749" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#cfc9c1">no tool calls left to make</text>
+        </g>
+        <g>
+          <rect x="272" y="200" width="228" height="72" fill="#ffffff" stroke="#15171c" stroke-width="1.5"></rect>
+          <text x="386" y="230" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#15171c">3 &middot; EXECUTE</text>
+          <text x="386" y="251" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#6c655e">your software does it</text>
+        </g>
+        <g>
+          <rect x="580" y="200" width="306" height="72" fill="#ffffff" stroke="#15171c" stroke-width="1.5"></rect>
+          <text x="733" y="230" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#15171c">4 &middot; RESULT GOES BACK IN</text>
+          <text x="733" y="251" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#6c655e">appended to the conversation</text>
+        </g>
+        <path d="M190,64 L266,64" fill="none" stroke="#6c655e" stroke-width="1.5" marker-end="url(#a1)"></path>
+        <path d="M500,64 L606,64" fill="none" stroke="#6c655e" stroke-width="1.5" marker-end="url(#a1)"></path>
+        <text x="553" y="52" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6c655e">finished</text>
+        <path d="M386,100 L386,196" fill="none" stroke="#6c655e" stroke-width="1.5" marker-end="url(#a1)"></path>
+        <text x="398" y="152" font-family="JetBrains Mono, monospace" font-size="10" fill="#6c655e">wants a tool</text>
+        <path d="M500,236 L574,236" fill="none" stroke="#6c655e" stroke-width="1.5" marker-end="url(#a1)"></path>
+        <path d="M733,272 C733,296 102,296 102,272 L102,104" fill="none" stroke="#6c655e" stroke-width="1.5" marker-end="url(#a1)"></path>
+        <text x="418" y="291" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6c655e">next turn</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide dark" data-title="Vocabulary">
+  <div class="slide-inner">
+    <span class="eyebrow">Three words</span>
+    <h2>The vocabulary.</h2>
+    <div class="vocab">
+      <div class="vt"><span class="t">tool call</span><span class="d">The model asking your software to go do one specific thing, with specific inputs.</span></div>
+      <div class="vt"><span class="t">turn</span><span class="d">One full round trip. The model responds, tools run, results come back.</span></div>
+      <div class="vt"><span class="t">the exit condition</span><span class="d">The model responds with no tool calls in it. That is how the loop knows it is finished. There is nothing else to it.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-title="The code, read only">
+  <div class="slide-inner">
+    <span class="eyebrow">You will never write this</span>
+    <h2>The whole mechanism, in three highlighted lines.</h2>
+    <div class="code"><span class="cm"># the conversation so far</span>
+messages = [ the user's question ]
+
+<span class="hl"><span class="kw">while True</span>:</span>
+    response = model(messages, tools)
+
+    <span class="hl"><span class="kw">if</span> no tool calls in response:</span>
+        <span class="kw">break</span>          <span class="cm"># finished</span>
+
+    results = run_the_tools(response)
+    <span class="hl">messages += [response, results]</span>   <span class="cm"># then loop</span></div>
+    <p class="lede" style="margin-top:16px;">A loop, an exit condition, and one line that feeds the result back. That is it.</p>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide dark" data-title="No magic left">
+  <div class="slide-inner">
+    <span class="eyebrow">Worth sitting with</span>
+    <h1>There is no other<br>machinery.</h1>
+    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Every coding assistant, research agent, and browsing agent you have used this year is that loop, with a different set of tools plugged into it.</p>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-title="Label a transcript">
+  <div class="slide-inner">
+    <span class="eyebrow">Exercise</span>
+    <h2>Label every step in a real transcript.</h2>
+    <div class="steps">
+      <div class="step"><span class="sn">1</span><span class="sd">Take the printed transcript. Mark each event <b>1, 2, 3 or 4</b> from the loop diagram.</span></div>
+      <div class="step"><span class="sn">2</span><span class="sd">Count the turns. Write the number at the top.</span></div>
+      <div class="step"><span class="sn">3</span><span class="sd">Circle the exact line where the loop ended, and write down how you can tell.</span></div>
+      <div class="step"><span class="sn">4</span><span class="sd">Underline one moment where it could reasonably have done something else. That is a decision.</span></div>
+    </div>
+    <div class="activity">20 minutes &middot; in pairs</div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide dark" data-title="The reframe">
+  <div class="slide-inner">
+    <span class="eyebrow">Now the uncomfortable part</span>
+    <h1>What you have built<br>so far is not this.</h1>
+    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Prompts, chains, skills. All useful. None of them have that decision in them.</p>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-title="Definition">
+  <div class="slide-inner">
+    <span class="eyebrow">The distinction</span>
+    <h2>Who chooses what happens next?</h2>
+    <div class="compare">
+      <div class="col a">
+        <span class="k">Workflow</span>
+        <p class="one">You wrote the order. The model fills in the steps.</p>
+        <ul style="margin-top:18px;">
+          <li>Same path every time</li>
+          <li>Predictable, cheap, easy to debug</li>
+          <li>Breaks on anything you did not anticipate</li>
+        </ul>
+      </div>
+      <div class="col b">
+        <span class="k">Agent</span>
+        <p class="one">The model reads the situation and picks the next step itself.</p>
+        <ul style="margin-top:18px;">
+          <li>Different path depending on what it finds</li>
+          <li>Handles cases you never listed</li>
+          <li>Harder to predict, harder to test</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide dark" data-title="The test">
+  <div class="slide-inner">
+    <span class="eyebrow">Memorise this one</span>
+    <h1>When the situation is<br>ambiguous, who chooses?</h1>
+    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">If you wrote the rule, it is a workflow. If the model reads the situation and picks, it is an agent.</p>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-title="Audit your own chain">
+  <div class="slide-inner">
+    <span class="eyebrow">Exercise</span>
+    <h2>Open the best thing you have built.</h2>
+    <ul class="qs">
+      <li>Draw the steps. Every one, in order.</li>
+      <li>At each step, ask: could it have reasonably done something else here?</li>
+      <li>If yes, who decided which way it went. You, in advance? Or the model, in the moment?</li>
+      <li>Count the decisions the model actually made. Write the number down.</li>
+    </ul>
+    <div class="activity">15 minutes &middot; on your own</div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide dark" data-title="Most of you found zero">
+  <div class="slide-inner">
+    <span class="eyebrow">Hands up</span>
+    <h1>Most of you wrote<br>down zero.</h1>
+    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">That is not a failure. It means you built a workflow, and you probably built it well.</p>
+    <p class="lede"><b>It just means you have not built an agent yet. Now you know exactly what is missing.</b></p>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-title="Workflow is often right">
+  <div class="slide-inner">
+    <span class="eyebrow">Before anyone over-corrects</span>
+    <h2>A workflow is often the better answer.</h2>
+    <div class="sortgrid">
+      <div class="sortcol w">
+        <span class="k">Keep it a workflow when</span>
+        <ul>
+          <li>The steps genuinely never change</li>
+          <li>You need the same result every time</li>
+          <li>Someone will audit how it got there</li>
+          <li>Being wrong is expensive and the rules are clear</li>
+          <li>Volume is high and margin per run is thin</li>
+        </ul>
+      </div>
+      <div class="sortcol a">
+        <span class="k">Reach for an agent when</span>
+        <ul>
+          <li>The input is messy and arrives in a hundred shapes</li>
+          <li>A reasonable person would need judgment</li>
+          <li>You cannot list the cases in advance</li>
+          <li>The right next step depends on what the last step found</li>
+        </ul>
+      </div>
+    </div>
+    <p class="lede" style="margin-top:20px;"><b>"Make it an agent" is not an upgrade.</b> It is a trade: flexibility bought with predictability.</p>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-title="Sort these">
+  <div class="slide-inner">
+    <span class="eyebrow">Quick round, whole room</span>
+    <h2>Workflow, or agent? Call it out.</h2>
+    <div class="steps">
+      <div class="step"><span class="sn">1</span><span class="sd">Sending the same onboarding email whenever someone signs up.</span></div>
+      <div class="step"><span class="sn">2</span><span class="sd">Reading an incoming complaint and deciding who in the company should handle it.</span></div>
+      <div class="step"><span class="sn">3</span><span class="sd">Converting every invoice PDF into the same five spreadsheet columns.</span></div>
+      <div class="step"><span class="sn">4</span><span class="sd">Researching a company before a meeting, following whatever looks interesting.</span></div>
+      <div class="step"><span class="sn">5</span><span class="sd">Flagging expenses over five hundred dollars for review.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-title="Use it on the market">
+  <div class="slide-inner">
+    <span class="eyebrow">The practical payoff</span>
+    <h2>Now use it on everything sold to you this year.</h2>
+    <p class="lede">Next time something is pitched as an AI agent, ask one question: <b>show me a decision the model makes that you did not write a rule for.</b></p>
+    <p class="lede">Plenty of good products cannot answer it. That is fine, most of them are workflows and workflows are useful.</p>
+    <p class="lede"><b>The problem is paying agent prices for a workflow, and expecting it to handle the case nobody listed.</b></p>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-title="Debrief">
+  <div class="slide-inner">
+    <span class="eyebrow">Debrief</span>
+    <h2>What you can do now that you could not this morning.</h2>
+    <div class="cards">
+      <div class="card"><span class="n">01</span><h3>Read a transcript</h3><p>You can look at any agent conversation and say what happened, turn by turn, and where it ended.</p></div>
+      <div class="card"><span class="n">02</span><h3>Apply the test</h3><p>You can tell a workflow from an agent in one question, including on your own work.</p></div>
+      <div class="card"><span class="n">03</span><h3>Choose deliberately</h3><p>You know when a workflow is the better answer, which is more often than the market suggests.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide dark" data-title="Close">
+  <div class="slide-inner">
+    <span class="eyebrow">Next session</span>
+    <h1>Next time you build one,<br>and you are not allowed<br>to write the rule.</h1>
+    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Bring a laptop with the Claude Code app on it, and an empty folder.</p>
+    <div class="title-meta">
+      <span>Next &middot; Session 02 <b>Build one</b></span>
+    </div>
+  </div>
+</section>
+
+<div class="count" id="count">1 / 19</div>
+<div class="hint">&larr; &rarr; move &middot; G index</div>
+<button class="nav-zone prev" id="zprev" aria-label="Previous slide"></button>
+<button class="nav-zone next" id="znext" aria-label="Next slide"></button>
+
+<div class="index" id="index" role="dialog" aria-label="Slide index">
+  <h4>Jump to a slide &middot; press G to close</h4>
+  <ol id="indexList"></ol>
+</div>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var bar = document.getElementById('bar'), count = document.getElementById('count');
+  var index = document.getElementById('index'), indexList = document.getElementById('indexList');
+  var i = 0;
+  slides.forEach(function (s, n) {
+    var li = document.createElement('li'), b = document.createElement('button');
+    b.innerHTML = '<i>' + String(n + 1).padStart(2, '0') + '</i><span>' + (s.dataset.title || 'Slide') + '</span>';
+    b.addEventListener('click', function () { go(n); toggleIndex(false); });
+    li.appendChild(b); indexList.appendChild(li);
+  });
+  var indexItems = Array.prototype.slice.call(indexList.children);
+  function go(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); });
+    indexItems.forEach(function (li, k) { li.classList.toggle('on', k === i); });
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    slides[i].scrollTop = 0;
+  }
+  function toggleIndex(open) {
+    var isOpen = typeof open === 'boolean' ? open : !index.classList.contains('open');
+    index.classList.toggle('open', isOpen);
+  }
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'g' || k === 'G') { e.preventDefault(); toggleIndex(); return; }
+    if (k === 'Escape') { toggleIndex(false); return; }
+    if (index.classList.contains('open')) return;
+    if (k === 'ArrowRight' || k === ' ' || k === 'PageDown') { e.preventDefault(); go(i + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(i - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(slides.length - 1); }
+  });
+  document.getElementById('znext').addEventListener('click', function () { go(i + 1); });
+  document.getElementById('zprev').addEventListener('click', function () { go(i - 1); });
+  go(0);
+})();
+</script>

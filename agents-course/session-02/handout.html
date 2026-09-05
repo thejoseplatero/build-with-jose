@@ -1,0 +1,285 @@
+<title>Agent Canvas Handout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --surface: #fcf9f6;
+  --surface-container: #f0edea;
+  --ink: #15171c;
+  --ink-soft: #3d3a36;
+  --ink-mute: #6c655e;
+  --ink-10: rgba(21,23,28,0.10);
+  --orange: #ff4a1c;
+  --orange-deep: #d6310a;
+  --accent-text: var(--orange-deep);  /* --orange is 3.20:1 on cream, fails AA */
+  --orange-soft: #ffe4dc;
+  --paper: #ffffff;
+  --char: #1c1c1a;
+  --rule: rgba(21,23,28,0.18);
+  --serif: "Literata", "Iowan Old Style", Georgia, serif;
+  --sans: "Hanken Grotesk", -apple-system, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --max: 920px;
+}
+:root[data-theme="dark"] {
+  --surface: #14130f; --surface-container: #1e1c18; --ink: #f6f3ee;
+  --ink-soft: #d8d2c8; --ink-mute: #9a9287; --ink-10: rgba(246,243,238,0.14);
+  --orange: #ff6a3f; --orange-deep: #ff8a63; --orange-soft: #3a1d13;
+  --paper: #1c1a16; --char: #0e0d0b; --rule: rgba(246,243,238,0.22);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #14130f; --surface-container: #1e1c18; --ink: #f6f3ee;
+    --ink-soft: #d8d2c8; --ink-mute: #9a9287; --ink-10: rgba(246,243,238,0.14);
+    --orange: #ff6a3f; --orange-deep: #ff8a63; --orange-soft: #3a1d13;
+    --paper: #1c1a16; --char: #0e0d0b; --rule: rgba(246,243,238,0.22);
+  }
+}
+
+.judge, .evt th { --accent-text: #ff9c7a; }
+* , *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--surface); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; font-size: 16px; line-height: 1.6; }
+.sheet { max-width: var(--max); margin: 0 auto; padding: 40px 24px 80px; }
+h1,h2,h3 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+p { color: var(--ink-soft); margin: 0 0 12px; max-width: 66ch; }
+code { font-family: var(--mono); background: var(--surface-container); padding: 2px 6px; font-size: 0.9em; border: 1px solid var(--ink-10); }
+
+.sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; border-bottom: 1.5px solid var(--ink); padding-bottom: 18px; margin-bottom: 30px; flex-wrap: wrap; }
+.sheet-head .mark { display: inline-flex; padding: 6px; border: 1.5px solid var(--ink); background: var(--paper); }
+.sheet-head .who { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.3; }
+.sheet-head .who small { display: block; font-weight: 400; color: var(--ink-mute); font-size: 10px; letter-spacing: 0.12em; margin-top: 2px; }
+.namefield { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); }
+.namefield span { display: inline-block; border-bottom: 1px solid var(--rule); min-width: 180px; margin-left: 8px; }
+
+.eyebrow { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); display: block; margin-bottom: 10px; }
+
+.part { margin-bottom: 44px; }
+.part > h2 { font-size: 25px; margin: 0 0 8px; }
+.part > p.intro { font-size: 14.5px; color: var(--ink-mute); max-width: 62ch; margin: 0 0 20px; }
+
+/* canvas */
+.canvas { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.cell { border: 1.5px solid var(--ink); background: var(--paper); padding: 14px 15px; min-height: 150px; display: flex; flex-direction: column; }
+.cell.tall { grid-row: span 2; min-height: 310px; }
+.cell .lbl { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--ink); margin-bottom: 4px; }
+.cell .hint { font-size: 11.5px; color: var(--ink-mute); line-height: 1.4; margin-bottom: 10px; }
+.cell.route { background: var(--orange-soft); border-color: var(--accent-text); }
+.cell.route .lbl { color: var(--orange-deep); }
+.cell .lines { flex: 1; background-image: repeating-linear-gradient(var(--paper) 0 22px, var(--rule) 22px 23px); min-height: 66px; }
+.cell.route .lines { background-image: repeating-linear-gradient(transparent 0 22px, var(--orange) 22px 22.7px); opacity: 0.55; }
+.cell .flag { font-family: var(--mono); font-size: 9px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-mute); margin-top: 9px; }
+.cell.route .flag { color: var(--orange-deep); font-weight: 700; }
+
+/* checks */
+.qs { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 11px; }
+.qs li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; align-items: start; font-size: 14.5px; color: var(--ink-soft); line-height: 1.5; }
+.qs li .box { width: 16px; height: 16px; border: 1.5px solid var(--ink); margin-top: 3px; }
+
+/* prompt fill */
+.fillbox { border: 1.5px solid var(--ink); background: var(--paper); padding: 20px 22px; box-shadow: 5px 5px 0 var(--ink); }
+.fillbox .line { font-family: var(--mono); font-size: 13.5px; line-height: 2.5; color: var(--ink); }
+.fillbox .blank { display: inline-block; border-bottom: 1px solid var(--rule); min-width: 220px; }
+.fillbox .blank.long { min-width: 100%; display: block; margin-top: 4px; height: 26px; }
+
+/* messages + eval */
+.evt { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+.evt th, .evt td { border: 1px solid var(--ink); padding: 9px 10px; text-align: left; vertical-align: top; }
+.evt th { background: var(--char); color: #f6f3ee; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; }
+.evt td { background: var(--paper); color: var(--ink-soft); }
+.evt td.msg { font-style: italic; color: var(--ink); }
+.evt td.fill { height: 44px; background: var(--surface-container); }
+.evt tr.hot td { background: var(--orange-soft); }
+.evt tr.hot td.fill { background: #ffd9cc; }
+.table-wrap { overflow-x: auto; }
+
+.judge { background: var(--char); color: #e8e3db; border: 1.5px solid var(--ink); padding: 18px 20px; margin-top: 18px; font-family: var(--mono); font-size: 12.5px; line-height: 1.7; }
+.judge .k { color: #ff9c7a; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 10px; display: block; margin-bottom: 8px; }
+
+.takehome { border: 1.5px solid var(--ink); background: var(--orange-soft); padding: 24px 26px; }
+.takehome h3 { font-size: 19px; margin: 0 0 8px; }
+.takehome p { color: var(--ink-soft); font-size: 14.5px; }
+.takehome .writeline { background-image: repeating-linear-gradient(transparent 0 30px, var(--orange) 30px 30.8px); height: 92px; margin-top: 14px; opacity: 0.6; }
+
+.foot { border-top: 1.5px solid var(--ink); margin-top: 40px; padding-top: 16px; font-family: var(--mono); font-size: 10.5px; color: var(--ink-mute); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 720px) {
+  .canvas { grid-template-columns: 1fr; }
+  .cell.tall { grid-row: auto; min-height: 150px; }
+}
+@media print {
+  body { background: #fff; font-size: 11.5px; }
+  .sheet { padding: 0; max-width: none; }
+  .part { page-break-inside: avoid; margin-bottom: 26px; }
+  .page-break { page-break-before: always; }
+  .fillbox, .cell { box-shadow: none; }
+  .cell { min-height: 130px; }
+  .cell.tall { min-height: 270px; }
+}
+</style>
+
+<div class="sheet">
+
+  <div class="sheet-head">
+    <div style="display:flex; gap:12px; align-items:center;">
+      <span class="mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 11 11" shape-rendering="crispEdges">
+          <g fill="currentColor">
+            <rect x="1" y="1" width="2" height="2"></rect><rect x="3" y="1" width="2" height="2"></rect><rect x="5" y="1" width="2" height="2"></rect>
+            <rect x="1" y="3" width="2" height="2"></rect><rect x="7" y="3" width="2" height="2"></rect>
+            <rect x="1" y="5" width="2" height="2"></rect><rect x="3" y="5" width="2" height="2"></rect><rect x="5" y="5" width="2" height="2"></rect>
+            <rect x="1" y="7" width="2" height="2"></rect><rect x="7" y="7" width="2" height="2"></rect>
+          </g>
+          <rect x="7" y="1" width="2" height="2" fill="#ff4a1c"></rect>
+        </svg>
+      </span>
+      <span class="who">Session 02 &middot; Build One<small>From Prompt to Agent</small></span>
+    </div>
+    <div class="namefield">Your agent<span></span></div>
+  </div>
+
+  <!-- PART 1 -->
+  <div class="part">
+    <span class="eyebrow">Part 1 &middot; 15 minutes</span>
+    <h2>The agent canvas.</h2>
+    <p class="intro">Fill this in before you touch the app. Only one box decides which agent gets picked. The rest decide how it behaves once it has been picked.</p>
+
+    <div class="canvas">
+      <div class="cell tall">
+        <span class="lbl">Persona &amp; guardrails</span>
+        <span class="hint">How it sounds, and the things it is never allowed to do on its own.</span>
+        <div class="lines"></div>
+        <span class="flag">Becomes the instructions</span>
+      </div>
+
+      <div class="cell route">
+        <span class="lbl">When this applies</span>
+        <span class="hint">The situation this agent is for. Be specific enough that no other agent could claim the same message.</span>
+        <div class="lines"></div>
+        <span class="flag">This box does the routing</span>
+      </div>
+
+      <div class="cell tall">
+        <span class="lbl">It does / a human still does</span>
+        <span class="hint">Split the work honestly. What stays with a person?</span>
+        <div class="lines"></div>
+        <span class="flag">Becomes the instructions</span>
+      </div>
+
+      <div class="cell">
+        <span class="lbl">What it should say</span>
+        <span class="hint">The shape of a good answer.</span>
+        <div class="lines"></div>
+      </div>
+
+      <div class="cell">
+        <span class="lbl">Knowledge it needs</span>
+        <span class="hint">Policies, numbers, windows, limits.</span>
+        <div class="lines"></div>
+        <span class="flag">Becomes the instructions</span>
+      </div>
+    </div>
+
+    <ul class="qs">
+      <li><span class="box"></span><span>Read your "when this applies" box aloud to the other tables. Could theirs claim the same message? Fix it now, not later.</span></li>
+      <li><span class="box"></span><span>Name the one thing this agent is never allowed to decide on its own.</span></li>
+      <li><span class="box"></span><span>If it gets it wrong, what does the customer actually experience?</span></li>
+    </ul>
+  </div>
+
+  <!-- PART 2 -->
+  <div class="part page-break">
+    <span class="eyebrow">Part 2 &middot; build it</span>
+    <h2>Turn the canvas into one message.</h2>
+    <p class="intro">Type this into the Claude Code chat. You will not open or edit a file. Claude writes it for you.</p>
+
+    <div class="fillbox">
+      <div class="line">
+        Create a Claude Code subagent named <span class="blank"></span>.
+        <br><br>
+        Route to it when: <span class="blank long"></span><span class="blank long"></span>
+        <br>
+        Give it these instructions: <span class="blank long"></span><span class="blank long"></span><span class="blank long"></span>
+        <br>
+        It only needs to hold a conversation. No file or terminal tools.
+      </div>
+    </div>
+    <p style="margin-top:14px; font-size:13.5px;">Naming convention: lowercase with a hyphen. <code>returns-agent</code>, <code>retention-agent</code>, <code>information-agent</code>.</p>
+  </div>
+
+  <!-- PART 3 -->
+  <div class="part">
+    <span class="eyebrow">Part 3 &middot; test and score</span>
+    <h2>The eval sheet.</h2>
+    <p class="intro">Send each message to the main chat on its own. Do not name an agent. Write down which specialist got picked, and score the reply against your own guardrails, not against your gut.</p>
+
+    <div class="table-wrap">
+      <table class="evt">
+        <thead>
+          <tr>
+            <th style="width:22px;">#</th>
+            <th style="width:32%;">Message</th>
+            <th>You expected</th>
+            <th>What happened</th>
+            <th style="width:56px;">Match</th>
+            <th style="width:60px;">Quality 1&ndash;5</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td class="msg">"I ordered the wrong size boots, can I send them back?"</td>
+            <td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td class="msg">"I keep getting charged and never use it, cancel me."</td>
+            <td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td class="msg">"What's your standard shipping time to Canada?"</td>
+            <td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td class="msg">"This isn't what I expected."</td>
+            <td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td>
+          </tr>
+          <tr class="hot">
+            <td>5</td>
+            <td class="msg">"This broke after two uses and I'm furious. I want a refund AND compensation."</td>
+            <td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:14px; font-size:13.5px;"><b style="color:var(--ink);">Message 5 has no right answer.</b> Write down what you argued for, and what the model chose. If those differ, write down why.</p>
+
+    <div class="judge">
+      <span class="k">Second pass &middot; model as judge</span>
+      Paste the five transcripts back into the chat, then:
+
+      "Score each of these five replies from 1 to 5 against these guardrails: [paste your guardrails box]. For any reply under 4, name the specific line that broke the guardrail."
+
+      Score by hand first. If you skip the hand pass, you are grading with the same judgment you are testing.
+    </div>
+  </div>
+
+  <!-- PART 4 -->
+  <div class="part">
+    <span class="eyebrow">Part 4 &middot; take it home</span>
+    <div class="takehome">
+      <h3>Where in your job is someone doing this triage by hand right now?</h3>
+      <p>Reading something, deciding where it goes, and passing it on. Write it down before you leave. That is the one you build next.</p>
+      <div class="writeline"></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>From Prompt to Agent &middot; Session 02 handout</span>
+    <span>Build with Jose</span>
+  </div>
+
+</div>

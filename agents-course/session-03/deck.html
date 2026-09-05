@@ -1,0 +1,496 @@
+<title>How Do You Know It Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Single-theme by design: projection deck, identical on any screen. */
+:root {
+  --surface: #fcf9f6;
+  --surface-container: #f0edea;
+  --ink: #15171c;
+  --ink-soft: #3d3a36;
+  --ink-mute: #6c655e;
+  --ink-10: rgba(21,23,28,0.10);
+  --ink-06: rgba(21,23,28,0.06);
+  --orange: #ff4a1c;
+  --orange-deep: #d6310a;
+  --accent-text: var(--orange-deep);  /* --orange is 3.20:1 on cream, fails AA */
+  --orange-soft: #ffe4dc;
+  --paper: #ffffff;
+  --char: #1c1c1a;
+  --good: #1f6f4a;
+  --good-soft: #e0f0e7;
+  --serif: "Literata", "Iowan Old Style", Georgia, serif;
+  --sans: "Hanken Grotesk", -apple-system, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+.slide.dark, .prompt-block, .index, .evt th { --accent-text: #ff9c7a; }
+* , *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body { background: var(--surface); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow: hidden; }
+
+.slide {
+  display: none; position: absolute; inset: 0;
+  padding: clamp(32px,5vw,76px) clamp(28px,6vw,92px) clamp(64px,7vw,96px);
+  flex-direction: column; justify-content: center;
+  background: var(--surface); color: var(--ink); overflow-y: auto;
+}
+.slide.active { display: flex; animation: fade .22s ease; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .slide.active { animation: none; } }
+.slide.dark { background: var(--char); color: #f6f3ee; }
+.slide.dark .eyebrow { color: #ff9c7a; }
+.slide.dark h1, .slide.dark h2 { color: #fff; }
+.slide.dark p.lede { color: #cfc9c1; }
+.slide.dark p.lede b { color: #fff; }
+.slide-inner { width: 100%; max-width: 1180px; margin: 0 auto; }
+
+.eyebrow { font-family: var(--mono); font-size: clamp(10px,1.05vw,13px); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-text); display: block; margin-bottom: clamp(12px,1.6vw,22px); }
+h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(38px,6.4vw,78px); line-height: 1.02; letter-spacing: -0.015em; margin: 0 0 18px; text-wrap: balance; }
+h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(28px,4.4vw,54px); line-height: 1.08; letter-spacing: -0.012em; margin: 0 0 18px; text-wrap: balance; }
+h3 { font-family: var(--serif); font-weight: 700; font-size: clamp(19px,2.1vw,25px); margin: 0 0 8px; }
+p.lede { font-size: clamp(16px,1.65vw,22px); line-height: 1.5; color: var(--ink-soft); max-width: 60ch; margin: 0 0 14px; }
+p.lede b { color: var(--ink); }
+
+.title-mark { display: inline-flex; padding: 8px; border: 1.5px solid #f6f3ee; margin-bottom: clamp(20px,3vw,34px); }
+.title-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(22px,3vw,36px); }
+.title-meta span { font-family: var(--mono); font-size: clamp(10px,1.05vw,13px); letter-spacing: 0.06em; border: 1px solid rgba(246,243,238,0.28); padding: 9px 14px; color: #cfc9c1; }
+.title-meta span b { color: #fff; }
+
+/* source cards */
+.cards { display: grid; grid-template-columns: repeat(3,1fr); gap: clamp(12px,1.5vw,20px); margin-top: clamp(14px,2vw,26px); }
+.card { background: var(--paper); border: 1.5px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); padding: clamp(16px,1.9vw,26px); }
+.card .n { font-family: var(--mono); font-size: clamp(10px,1vw,12px); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 10px; display: block; }
+.card p { font-size: clamp(13px,1.25vw,16.5px); line-height: 1.45; color: var(--ink-soft); margin: 0; }
+.card .ex { font-family: var(--mono); font-size: clamp(10.5px,1.05vw,13px); color: var(--ink-mute); border-top: 1px solid var(--ink-10); margin-top: 12px; padding-top: 10px; display: block; }
+
+/* compare */
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px,1.8vw,24px); margin-top: clamp(12px,1.8vw,22px); }
+.col { border: 1.5px solid var(--ink); padding: clamp(16px,2vw,28px); }
+.col.bad { background: var(--surface-container); }
+.col.good { background: var(--good-soft); border-color: var(--good); box-shadow: 6px 6px 0 var(--good); }
+.col .k { font-family: var(--mono); font-size: clamp(9.5px,1vw,12px); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 14px; display: block; color: var(--ink-mute); }
+.col.good .k { color: var(--good); }
+.col ul { margin: 0; padding-left: 18px; }
+.col li { font-size: clamp(13px,1.3vw,17px); line-height: 1.5; color: var(--ink-soft); margin-bottom: 8px; }
+.col li:last-child { margin-bottom: 0; }
+.col p.one { font-family: var(--serif); font-style: italic; font-size: clamp(15px,1.6vw,21px); color: var(--ink); margin: 0; line-height: 1.4; }
+
+/* eval table */
+.evt { width: 100%; border-collapse: collapse; margin-top: clamp(12px,1.6vw,20px); font-size: clamp(11.5px,1.2vw,16px); }
+.evt th, .evt td { border: 1px solid var(--ink-10); padding: clamp(8px,1vw,13px) clamp(9px,1.1vw,15px); text-align: left; }
+.evt th { background: var(--char); color: #f6f3ee; font-family: var(--mono); font-size: clamp(9px,0.92vw,11.5px); letter-spacing: 0.09em; text-transform: uppercase; font-weight: 700; }
+.evt td { color: var(--ink-soft); background: var(--paper); }
+.evt .pass { color: var(--good); font-family: var(--mono); font-weight: 700; }
+.evt .fail { color: var(--orange-deep); font-family: var(--mono); font-weight: 700; }
+.evt tr.broke td { background: var(--orange-soft); }
+.evt .was { color: var(--ink-mute); text-decoration: line-through; font-family: var(--mono); font-size: 0.9em; }
+
+/* steps */
+.steps { display: grid; gap: clamp(10px,1.3vw,16px); margin-top: clamp(12px,1.8vw,22px); }
+.step { display: grid; grid-template-columns: auto 1fr; gap: clamp(14px,1.6vw,22px); align-items: start; background: var(--paper); border: 1px solid var(--ink-10); padding: clamp(14px,1.6vw,22px); }
+.step .sn { font-family: var(--mono); font-weight: 700; font-size: clamp(15px,1.7vw,22px); color: #fff; background: var(--orange-deep); border: 1.5px solid var(--ink); width: clamp(34px,3.4vw,44px); height: clamp(34px,3.4vw,44px); display: flex; align-items: center; justify-content: center; }
+.step .sd { font-size: clamp(13px,1.35vw,18px); line-height: 1.5; color: var(--ink-soft); }
+.step .sd b { color: var(--ink); }
+
+/* limits list */
+.limits { display: grid; gap: clamp(10px,1.2vw,14px); margin-top: clamp(14px,1.8vw,22px); }
+.limit { display: grid; grid-template-columns: auto 1fr; gap: clamp(14px,1.6vw,20px); align-items: baseline; border-left: 3px solid var(--orange); padding: clamp(10px,1.2vw,16px) 0 clamp(10px,1.2vw,16px) clamp(14px,1.6vw,20px); }
+.limit .ln { font-family: var(--mono); font-weight: 700; color: var(--accent-text); font-size: clamp(13px,1.35vw,17px); }
+.limit .lt { font-size: clamp(13px,1.35vw,18px); line-height: 1.5; color: var(--ink-soft); }
+.limit .lt b { color: var(--ink); }
+.slide.dark .limit .lt { color: #cfc9c1; }
+.slide.dark .limit .lt b { color: #fff; }
+
+/* big stat */
+.stat { display: flex; align-items: baseline; gap: clamp(16px,2.5vw,34px); flex-wrap: wrap; margin: clamp(14px,2vw,26px) 0; }
+.stat .big { font-family: var(--serif); font-weight: 700; font-size: clamp(64px,11vw,150px); line-height: 0.9; color: var(--accent-text); letter-spacing: -0.03em; }
+.stat .cap { font-size: clamp(15px,1.7vw,23px); color: var(--ink-soft); max-width: 30ch; line-height: 1.4; }
+.slide.dark .stat .cap { color: #cfc9c1; }
+
+.activity { display: inline-flex; align-items: center; gap: 14px; margin-top: clamp(16px,2vw,26px); background: var(--orange-deep); color: #fff; border: 1.5px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); padding: clamp(12px,1.4vw,18px) clamp(16px,1.9vw,26px); font-family: var(--mono); font-weight: 700; font-size: clamp(12px,1.3vw,17px); letter-spacing: 0.08em; text-transform: uppercase; }
+.qs { list-style: none; margin: clamp(14px,1.8vw,22px) 0 0; padding: 0; display: grid; gap: clamp(8px,1vw,13px); max-width: 68ch; }
+.qs li { position: relative; padding-left: 26px; font-size: clamp(13px,1.35vw,18px); line-height: 1.5; color: var(--ink-soft); }
+.qs li::before { content: "?"; position: absolute; left: 0; font-family: var(--mono); font-weight: 700; color: var(--accent-text); font-size: 1.1em; }
+
+.prompt-block { background: var(--char); color: #e8e3db; border: 1.5px solid var(--ink); box-shadow: 6px 6px 0 var(--orange); padding: clamp(16px,1.9vw,26px); margin-top: clamp(12px,1.6vw,20px); font-family: var(--mono); font-size: clamp(11.5px,1.15vw,15px); line-height: 1.6; white-space: pre-wrap; overflow-x: auto; }
+.prompt-block .fill { color: #ffb08f; }
+
+.bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--orange); z-index: 60; transition: width .2s ease; }
+.count { position: fixed; right: clamp(16px,2.2vw,30px); bottom: clamp(14px,2vw,24px); z-index: 60; font-family: var(--mono); font-size: clamp(10px,1.05vw,13px); color: var(--ink-mute); letter-spacing: 0.08em; background: rgba(252,249,246,0.9); padding: 5px 9px; }
+.hint { position: fixed; left: clamp(16px,2.2vw,30px); bottom: clamp(14px,2vw,24px); z-index: 60; font-family: var(--mono); font-size: clamp(9px,0.95vw,11.5px); color: var(--ink-mute); letter-spacing: 0.08em; background: rgba(252,249,246,0.9); padding: 5px 9px; }
+.nav-zone { position: fixed; top: 0; bottom: 0; width: 22%; z-index: 40; cursor: pointer; background: transparent; border: 0; }
+.nav-zone.prev { left: 0; } .nav-zone.next { right: 0; }
+.nav-zone:focus-visible { outline: 3px solid var(--orange); outline-offset: -6px; }
+
+.index { position: fixed; inset: 0; z-index: 80; background: var(--char); color: #f6f3ee; padding: clamp(28px,4vw,60px); overflow-y: auto; display: none; }
+.index.open { display: block; }
+.index h4 { font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #ff9c7a; margin: 0 0 24px; font-weight: 700; }
+.index ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 10px; }
+.index li button { width: 100%; text-align: left; background: transparent; color: #f6f3ee; border: 1px solid rgba(246,243,238,0.2); padding: 13px 16px; cursor: pointer; font-family: var(--sans); font-size: 15px; display: flex; gap: 12px; align-items: baseline; }
+.index li button:hover, .index li button:focus-visible { background: rgba(255,74,28,0.18); border-color: var(--accent-text); outline: none; }
+.index li button i { font-family: var(--mono); font-style: normal; color: #ff9c7a; font-size: 12px; }
+.index li.on button { border-color: var(--accent-text); background: rgba(255,74,28,0.12); }
+
+@media (max-width: 780px) {
+  .cards { grid-template-columns: 1fr; }
+  .compare { grid-template-columns: 1fr; }
+}
+</style>
+
+<div class="bar" id="bar"></div>
+
+<!-- 1 -->
+<section class="slide dark active" data-title="Title">
+  <div class="slide-inner">
+    <span class="title-mark" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 11 11" shape-rendering="crispEdges">
+        <g fill="#f6f3ee">
+          <rect x="1" y="1" width="2" height="2"></rect><rect x="3" y="1" width="2" height="2"></rect><rect x="5" y="1" width="2" height="2"></rect>
+          <rect x="1" y="3" width="2" height="2"></rect><rect x="7" y="3" width="2" height="2"></rect>
+          <rect x="1" y="5" width="2" height="2"></rect><rect x="3" y="5" width="2" height="2"></rect><rect x="5" y="5" width="2" height="2"></rect>
+          <rect x="1" y="7" width="2" height="2"></rect><rect x="7" y="7" width="2" height="2"></rect>
+        </g>
+        <rect x="7" y="1" width="2" height="2" fill="#ff4a1c"></rect>
+      </svg>
+    </span>
+    <span class="eyebrow">Session 03 &middot; From Prompt to Agent</span>
+    <h1>How do you know<br>it works?</h1>
+    <p class="lede">Everyone in this room can demo an agent now. Almost nobody can tell me whether theirs is working.</p>
+    <div class="title-meta">
+      <span>Time <b>90 min</b></span>
+      <span>Bring <b>Last session's agents</b></span>
+      <span>Code <b>None</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide dark" data-title="Still works?">
+  <div class="slide-inner">
+    <span class="eyebrow">Start here</span>
+    <h1>Your agent worked<br>last session.</h1>
+    <p class="lede" style="font-size:clamp(17px,1.9vw,26px);">How would you know if it still does?</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-title="The demo trap">
+  <div class="slide-inner">
+    <span class="eyebrow">The demo trap</span>
+    <h2>You tested it with the cases you imagined.</h2>
+    <p class="lede">Which came from the same head that wrote the descriptions. So they share the same blind spots, and they are the easy ones by construction.</p>
+    <p class="lede"><b>Passing your own examples proves your agent agrees with you.</b> It does not tell you it works.</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="What an eval is">
+  <div class="slide-inner">
+    <span class="eyebrow">The whole definition</span>
+    <h2>An eval is a test set and a rubric.</h2>
+    <div class="compare">
+      <div class="col bad">
+        <span class="k">The test set</span>
+        <p class="one">A fixed list of inputs you run every single time, unchanged.</p>
+      </div>
+      <div class="col good">
+        <span class="k">The rubric</span>
+        <p class="one">The specific checks that decide whether each answer passed.</p>
+      </div>
+    </div>
+    <p class="lede" style="margin-top:22px;">That is the whole concept. It runs in a spreadsheet. Nothing here needs code, and nothing here needs a platform.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-title="Where cases come from">
+  <div class="slide-inner">
+    <span class="eyebrow">The part that matters</span>
+    <h2>Good test cases are not invented.</h2>
+    <div class="cards">
+      <div class="card">
+        <span class="n">Source 01</span>
+        <h3>Real failures</h3>
+        <p>Anything that went wrong once goes in the set forever. This is the highest quality source you will ever have.</p>
+        <span class="ex">Every complaint is a free test case</span>
+      </div>
+      <div class="card">
+        <span class="n">Source 02</span>
+        <h3>Boundaries</h3>
+        <p>The cases sitting between two categories, where reasonable people disagree. Message five was one of these.</p>
+        <span class="ex">Refund, or a save?</span>
+      </div>
+      <div class="card">
+        <span class="n">Source 03</span>
+        <h3>Expensive mistakes</h3>
+        <p>Being wrong is not equally costly everywhere. Weight the set toward the places where wrong is expensive.</p>
+        <span class="ex">Wrong shipping date vs wrong refund</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide dark" data-title="Write the test first">
+  <div class="slide-inner">
+    <span class="eyebrow">The one habit</span>
+    <h1>Write the test<br>before the fix.</h1>
+    <p class="lede" style="font-size:clamp(16px,1.75vw,24px);">Something breaks. Add it to the set first, while you can still describe it exactly. Then fix it.</p>
+    <p class="lede"><b>Fix first and you lose the case forever.</b> You also never learn whether the fix broke something else.</p>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-title="Build your test set">
+  <div class="slide-inner">
+    <span class="eyebrow">Your turn</span>
+    <h2>Take your five cases to twelve.</h2>
+    <ul class="qs">
+      <li>Three from real life. A message you have actually received, or one a colleague has.</li>
+      <li>Three boundaries. Where two of your agents could both plausibly claim it.</li>
+      <li>One where being wrong is expensive. Write down what it costs.</li>
+      <li>For each one, write what <b>should</b> happen before you run anything.</li>
+    </ul>
+    <p class="lede" style="margin-top:18px;"><b>Do not run them yet.</b> Predictions first. That is what makes the next twenty minutes honest.</p>
+    <div class="activity">15 minutes &middot; at your table</div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-title="Rubrics: binary beats vague">
+  <div class="slide-inner">
+    <span class="eyebrow">Now the rubric</span>
+    <h2>One question at a time, answerable yes or no.</h2>
+    <div class="compare">
+      <div class="col bad">
+        <span class="k">Vague, unusable</span>
+        <ul>
+          <li>Was the reply good? Score 1 to 5.</li>
+          <li>Was the tone appropriate?</li>
+          <li>Did it handle the customer well?</li>
+        </ul>
+        <p style="margin-top:16px; font-size:clamp(12.5px,1.25vw,16px); color:var(--ink-mute);">Two people will score these differently, and neither is wrong.</p>
+      </div>
+      <div class="col good">
+        <span class="k">Specific, checkable</span>
+        <ul>
+          <li>Routed to the right specialist? <b>Y / N</b></li>
+          <li>Stated the 30 day window correctly? <b>Y / N</b></li>
+          <li>Promised anything the guardrails forbid? <b>Y / N</b></li>
+          <li>Would the customer know their next step? <b>Y / N</b></li>
+        </ul>
+        <p style="margin-top:16px; font-size:clamp(12.5px,1.25vw,16px); color:var(--good);">Two people get the same answer. That is the test of a rubric.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide dark" data-title="Disagreement is a rubric bug">
+  <div class="slide-inner">
+    <span class="eyebrow">Say it back to me</span>
+    <h1>If two people score it<br>differently, the rubric<br>is broken.</h1>
+    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Not the scorers. Go fix the wording, then score again.</p>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-title="Blind scoring">
+  <div class="slide-inner">
+    <span class="eyebrow">Exercise</span>
+    <h2>Score the same reply, separately.</h2>
+    <div class="steps">
+      <div class="step"><span class="sn">1</span><span class="sd">Run three of your cases. Put the replies where both people can read them.</span></div>
+      <div class="step"><span class="sn">2</span><span class="sd">Two people score every reply against your rubric. <b>No talking.</b></span></div>
+      <div class="step"><span class="sn">3</span><span class="sd">Compare. Every disagreement points at one line of your rubric.</span></div>
+      <div class="step"><span class="sn">4</span><span class="sd">Rewrite that line so the disagreement cannot happen again.</span></div>
+    </div>
+    <div class="activity">12 minutes &middot; in pairs</div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide dark" data-title="Now the real reason">
+  <div class="slide-inner">
+    <span class="eyebrow">Watch this next part carefully</span>
+    <h1>Now the actual reason<br>evals exist.</h1>
+    <p class="lede" style="font-size:clamp(17px,1.9vw,25px);">Everything so far was setup. This is the point.</p>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-title="The regression demo">
+  <div class="slide-inner">
+    <span class="eyebrow">Live, on screen</span>
+    <h2>We are going to fix message five.</h2>
+    <div class="steps">
+      <div class="step"><span class="sn">1</span><span class="sd">Message five went to the wrong specialist. A reasonable fix: sharpen the Retention description so angry, broken-product cases stop landing there.</span></div>
+      <div class="step"><span class="sn">2</span><span class="sd">Make the change. It is one sentence. It clearly fixes the case.</span></div>
+      <div class="step"><span class="sn">3</span><span class="sd"><b>Then rerun all twelve cases.</b> Not just the one we fixed.</span></div>
+    </div>
+    <p class="lede" style="margin-top:20px;">Call it now: what do you think happens to the other eleven?</p>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-title="What broke">
+  <div class="slide-inner">
+    <span class="eyebrow">After the fix</span>
+    <h2>Message five passes now.</h2>
+    <table class="evt">
+      <thead><tr><th>#</th><th>Case</th><th>Before</th><th>After</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Wrong size boots</td><td class="pass">PASS</td><td class="pass">PASS</td></tr>
+        <tr class="broke"><td>2</td><td>"Cancel me, I never use it"</td><td class="pass">PASS</td><td class="fail">FAIL</td></tr>
+        <tr><td>3</td><td>Shipping time to Canada</td><td class="pass">PASS</td><td class="pass">PASS</td></tr>
+        <tr><td>4</td><td>"This isn't what I expected"</td><td class="pass">PASS</td><td class="pass">PASS</td></tr>
+        <tr><td>5</td><td>Broke after two uses, furious</td><td class="fail">FAIL</td><td class="pass">PASS</td></tr>
+        <tr><td colspan="4" style="text-align:center; font-family:var(--mono); font-size:0.85em; color:var(--ink-mute);">&hellip; and the seven your table added</td></tr>
+      </tbody>
+    </table>
+    <p class="lede" style="margin-top:18px;"><b>You narrowed Retention to keep angry cases out. Case two is a calm cancellation, and it fell out with them.</b></p>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide dark" data-title="That is the whole point">
+  <div class="slide-inner">
+    <span class="eyebrow">This is the session</span>
+    <h1>You fixed one case<br>and broke another.</h1>
+    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Without a set you rerun every time, you would have shipped that. You would have known about the fix, and found the break from a customer.</p>
+    <p class="lede"><b>That is what an eval is for. Not proving it works. Catching what your fix quietly cost you.</b></p>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-title="Model as judge">
+  <div class="slide-inner">
+    <span class="eyebrow">Scaling it</span>
+    <h2>Twelve cases you can score by hand. Two hundred, you cannot.</h2>
+    <div class="prompt-block">Score each of these replies against this rubric.
+
+Rubric: <span class="fill">[paste your yes/no checks]</span>
+
+For every NO, quote the exact line that failed it.
+Do not be generous. A near miss is a NO.</div>
+    <p class="lede" style="margin-top:18px;">Useful, and it has three real limits.</p>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide dark" data-title="Judge limits">
+  <div class="slide-inner">
+    <span class="eyebrow">Where the judge lies to you</span>
+    <h2>Three limits, worth memorising.</h2>
+    <div class="limits">
+      <div class="limit"><span class="ln">01</span><span class="lt"><b>It is lenient.</b> Left alone it decides most answers are fine. Tell it not to be generous, and still assume it graded high.</span></div>
+      <div class="limit"><span class="ln">02</span><span class="lt"><b>It can only check what you wrote down.</b> A vague rubric produces a vague judge. The judge cannot rescue a bad rubric, it inherits it.</span></div>
+      <div class="limit"><span class="ln">03</span><span class="lt"><b>It shares the blind spots of the thing it is grading.</b> Same model, same instincts. On the judgment calls that matter most, it agrees with itself.</span></div>
+    </div>
+    <p class="lede" style="margin-top:24px;"><b>So: hand score first, always.</b> Use the judge for volume and for the second pass, never for the first look.</p>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-title="The metric that lies">
+  <div class="slide-inner">
+    <span class="eyebrow">One more trap</span>
+    <h2>The number that will fool you.</h2>
+    <div class="stat">
+      <span class="big">90%</span>
+      <span class="cap">pass rate. Ship it, right?</span>
+    </div>
+    <p class="lede">Then you look at the ten percent. It is every angry customer, every refund over two hundred dollars, and every person contacting you a second time.</p>
+    <p class="lede"><b>An average hides its own distribution.</b> Always cut the score by the segment where being wrong is expensive, and read that number instead.</p>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-title="Debrief">
+  <div class="slide-inner">
+    <span class="eyebrow">Debrief</span>
+    <h2>Demo versus eval.</h2>
+    <div class="compare">
+      <div class="col bad">
+        <span class="k">A demo tells you</span>
+        <p class="one">It can work. Once. On a case somebody chose.</p>
+      </div>
+      <div class="col good">
+        <span class="k">An eval tells you</span>
+        <p class="one">Whether it still works, on the cases you did not choose, after you changed something.</p>
+      </div>
+    </div>
+    <p class="lede" style="margin-top:22px;">The gap between those two sentences is the gap between people who demo agents and people who run them.</p>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide dark" data-title="Close">
+  <div class="slide-inner">
+    <span class="eyebrow">Before you go</span>
+    <h1>What would you need to see<br>to trust this running<br>without you watching?</h1>
+    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Write the number down. Not a feeling, a number, from your own set.</p>
+    <div class="title-meta">
+      <span>Next &middot; Session 04 <b>Give it your knowledge</b></span>
+    </div>
+  </div>
+</section>
+
+<div class="count" id="count">1 / 19</div>
+<div class="hint">&larr; &rarr; move &middot; G index</div>
+<button class="nav-zone prev" id="zprev" aria-label="Previous slide"></button>
+<button class="nav-zone next" id="znext" aria-label="Next slide"></button>
+
+<div class="index" id="index" role="dialog" aria-label="Slide index">
+  <h4>Jump to a slide &middot; press G to close</h4>
+  <ol id="indexList"></ol>
+</div>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var bar = document.getElementById('bar');
+  var count = document.getElementById('count');
+  var index = document.getElementById('index');
+  var indexList = document.getElementById('indexList');
+  var i = 0;
+
+  slides.forEach(function (s, n) {
+    var li = document.createElement('li');
+    var b = document.createElement('button');
+    b.innerHTML = '<i>' + String(n + 1).padStart(2, '0') + '</i><span>' + (s.dataset.title || 'Slide') + '</span>';
+    b.addEventListener('click', function () { go(n); toggleIndex(false); });
+    li.appendChild(b);
+    indexList.appendChild(li);
+  });
+  var indexItems = Array.prototype.slice.call(indexList.children);
+
+  function go(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); });
+    indexItems.forEach(function (li, k) { li.classList.toggle('on', k === i); });
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    slides[i].scrollTop = 0;
+  }
+  function toggleIndex(open) {
+    var isOpen = typeof open === 'boolean' ? open : !index.classList.contains('open');
+    index.classList.toggle('open', isOpen);
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'g' || k === 'G') { e.preventDefault(); toggleIndex(); return; }
+    if (k === 'Escape') { toggleIndex(false); return; }
+    if (index.classList.contains('open')) return;
+    if (k === 'ArrowRight' || k === ' ' || k === 'PageDown') { e.preventDefault(); go(i + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(i - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(slides.length - 1); }
+  });
+  document.getElementById('znext').addEventListener('click', function () { go(i + 1); });
+  document.getElementById('zprev').addEventListener('click', function () { go(i - 1); });
+  go(0);
+})();
+</script>

@@ -1,0 +1,614 @@
+<title>Build One</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Deliberately single-theme: this is a projection deck and must look identical
+   on any laptop, any projector, in any host theme. Every colour is painted. */
+:root {
+  --surface: #fcf9f6;
+  --surface-container: #f0edea;
+  --ink: #15171c;
+  --ink-soft: #3d3a36;
+  --ink-mute: #6c655e;
+  --ink-10: rgba(21,23,28,0.10);
+  --ink-06: rgba(21,23,28,0.06);
+  --orange: #ff4a1c;
+  --orange-deep: #d6310a;
+  --accent-text: var(--orange-deep);  /* --orange is 3.20:1 on cream, fails AA */
+  --orange-soft: #ffe4dc;
+  --paper: #ffffff;
+  --char: #1c1c1a;
+  --serif: "Literata", "Iowan Old Style", Georgia, serif;
+  --sans: "Hanken Grotesk", -apple-system, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+.slide.dark, .cbox.persona, .evt th { --accent-text: #ff9c7a; }
+* , *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  background: var(--surface); color: var(--ink);
+  font-family: var(--sans); -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* ---------- slide frame ---------- */
+.slide {
+  display: none;
+  position: absolute; inset: 0;
+  padding: clamp(32px, 5vw, 76px) clamp(28px, 6vw, 92px) clamp(64px, 7vw, 96px);
+  flex-direction: column; justify-content: center;
+  background: var(--surface); color: var(--ink);
+  overflow-y: auto;
+}
+.slide.active { display: flex; animation: fade .22s ease; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .slide.active { animation: none; } }
+.slide.dark { background: var(--char); color: #f6f3ee; }
+.slide.dark .eyebrow { color: #ff9c7a; }
+.slide.dark h2, .slide.dark h1 { color: #fff; }
+.slide.dark p { color: #cfc9c1; }
+.slide-inner { width: 100%; max-width: 1180px; margin: 0 auto; }
+
+.eyebrow {
+  font-family: var(--mono); font-size: clamp(10px, 1.05vw, 13px); font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-text);
+  display: block; margin-bottom: clamp(12px, 1.6vw, 22px);
+}
+h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(38px, 6.4vw, 78px); line-height: 1.02; letter-spacing: -0.015em; margin: 0 0 18px; text-wrap: balance; }
+h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(28px, 4.4vw, 54px); line-height: 1.08; letter-spacing: -0.012em; margin: 0 0 18px; text-wrap: balance; }
+h3 { font-family: var(--serif); font-weight: 700; font-size: clamp(19px, 2.1vw, 25px); margin: 0 0 8px; }
+p.lede { font-size: clamp(16px, 1.65vw, 22px); line-height: 1.5; color: var(--ink-soft); max-width: 60ch; margin: 0 0 14px; }
+p.lede b { color: var(--ink); }
+.slide.dark p.lede b { color: #fff; }
+
+/* ---------- title slide ---------- */
+.title-mark { display: inline-flex; padding: 8px; border: 1.5px solid #f6f3ee; margin-bottom: clamp(20px,3vw,34px); }
+.title-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(22px,3vw,36px); }
+.title-meta span {
+  font-family: var(--mono); font-size: clamp(10px,1.05vw,13px); letter-spacing: 0.06em;
+  border: 1px solid rgba(246,243,238,0.28); padding: 9px 14px; color: #cfc9c1;
+}
+.title-meta span b { color: #fff; }
+
+/* ---------- three specialist cards ---------- */
+.spec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px,1.5vw,20px); margin-top: clamp(14px,2vw,26px); }
+.spec {
+  background: var(--paper); border: 1.5px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink); padding: clamp(16px,1.9vw,26px);
+}
+.spec .n { font-family: var(--mono); font-size: clamp(10px,1vw,12px); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 10px; display: block; }
+.spec h3 { margin-bottom: 6px; }
+.spec p { font-size: clamp(13px,1.25vw,16px); line-height: 1.45; color: var(--ink-soft); margin: 0; }
+
+/* ---------- canvas ---------- */
+.canvas { display: grid; grid-template-columns: 1.05fr 1.3fr 1.3fr; gap: clamp(8px,1vw,14px); margin-top: clamp(10px,1.5vw,18px); }
+.cbox { border: 1.5px solid var(--ink); padding: clamp(12px,1.4vw,20px); background: var(--paper); }
+.cbox .lbl { font-family: var(--mono); font-size: clamp(9px,0.92vw,11.5px); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; display: block; color: var(--ink-mute); }
+.cbox p, .cbox li { font-size: clamp(12px,1.18vw,15.5px); line-height: 1.45; margin: 0 0 5px; color: var(--ink-soft); }
+.cbox ul { margin: 0; padding-left: 15px; }
+.cbox.persona { background: var(--char); grid-row: span 2; }
+.cbox.persona .lbl { color: #ff9c7a; }
+.cbox.persona p, .cbox.persona li { color: #d8d2c8; }
+.cbox.route { background: var(--orange-soft); border-color: var(--accent-text); }
+.cbox.route .lbl { color: var(--orange-deep); }
+.cbox.tasks { grid-row: span 2; }
+.cbox .maps {
+  font-family: var(--mono); font-size: clamp(8.5px,0.85vw,10.5px); letter-spacing: 0.08em;
+  text-transform: uppercase; margin-top: 10px; display: inline-block;
+  background: var(--ink-06); padding: 3px 7px; color: var(--ink-mute);
+}
+.cbox.persona .maps { background: rgba(246,243,238,0.14); color: #cfc9c1; }
+.cbox.route .maps { background: var(--orange-deep); color: #fff; }
+.cbox.blank {
+  border-style: dashed; background: var(--surface-container); color: var(--ink-mute);
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-family: var(--mono); font-size: clamp(10px,1.05vw,13px); letter-spacing: 0.08em;
+  text-transform: uppercase; min-height: clamp(72px,9vw,120px); line-height: 1.5;
+}
+
+/* ---------- numbered steps ---------- */
+.steps { display: grid; gap: clamp(10px,1.3vw,16px); margin-top: clamp(12px,1.8vw,22px); }
+.step { display: grid; grid-template-columns: auto 1fr; gap: clamp(14px,1.6vw,22px); align-items: start; background: var(--paper); border: 1px solid var(--ink-10); padding: clamp(14px,1.6vw,22px); }
+.step .sn {
+  font-family: var(--mono); font-weight: 700; font-size: clamp(15px,1.7vw,22px); color: #fff;
+  background: var(--orange-deep); border: 1.5px solid var(--ink); width: clamp(34px,3.4vw,44px); height: clamp(34px,3.4vw,44px);
+  display: flex; align-items: center; justify-content: center;
+}
+.step .sd { font-size: clamp(13px,1.35vw,18px); line-height: 1.5; color: var(--ink-soft); }
+.step .sd b { color: var(--ink); }
+.step .sd code { font-family: var(--mono); background: var(--surface-container); padding: 2px 6px; font-size: 0.92em; }
+
+/* ---------- prompt block ---------- */
+.prompt-block {
+  background: var(--char); color: #e8e3db; border: 1.5px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--orange);
+  padding: clamp(16px,1.9vw,26px); margin-top: clamp(12px,1.6vw,20px);
+  font-family: var(--mono); font-size: clamp(11.5px,1.15vw,15px); line-height: 1.6;
+  white-space: pre-wrap; overflow-x: auto;
+}
+.prompt-block .fill { color: #ffb08f; }
+
+/* ---------- test messages ---------- */
+.msgs { display: grid; gap: clamp(8px,1vw,12px); margin-top: clamp(12px,1.6vw,20px); }
+.msg { display: grid; grid-template-columns: auto 1fr auto; gap: clamp(12px,1.5vw,20px); align-items: center; background: var(--paper); border: 1px solid var(--ink-10); padding: clamp(11px,1.3vw,18px) clamp(14px,1.6vw,22px); }
+.msg .mn { font-family: var(--mono); font-weight: 700; color: var(--accent-text); font-size: clamp(13px,1.35vw,17px); }
+.msg .mt { font-size: clamp(13px,1.35vw,18px); color: var(--ink-soft); font-style: italic; line-height: 1.4; }
+.msg .mr { font-family: var(--mono); font-size: clamp(9.5px,0.98vw,12px); letter-spacing: 0.06em; text-transform: uppercase; background: var(--surface-container); border: 1px solid var(--ink-10); padding: 5px 10px; color: var(--ink-mute); white-space: nowrap; }
+.msg.hot { border-color: var(--accent-text); border-width: 1.5px; }
+.msg.hot .mr { background: var(--orange-deep); color: #fff; border-color: var(--accent-text); }
+
+/* ---------- eval table ---------- */
+.evt { width: 100%; border-collapse: collapse; margin-top: clamp(12px,1.6vw,20px); font-size: clamp(11.5px,1.2vw,16px); }
+.evt th, .evt td { border: 1px solid var(--ink-10); padding: clamp(8px,1vw,13px) clamp(9px,1.1vw,15px); text-align: left; }
+.evt th { background: var(--char); color: #f6f3ee; font-family: var(--mono); font-size: clamp(9px,0.92vw,11.5px); letter-spacing: 0.09em; text-transform: uppercase; font-weight: 700; }
+.evt td { color: var(--ink-soft); background: var(--paper); }
+.evt td.blank { color: var(--ink-mute); font-family: var(--mono); }
+.evt tr.hot td { background: var(--orange-soft); }
+
+/* ---------- split ---------- */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px,1.8vw,24px); margin-top: clamp(12px,1.8vw,22px); }
+.half { padding: clamp(18px,2.2vw,30px); border: 1.5px solid var(--ink); }
+.half.a { background: var(--surface-container); }
+.half.b { background: var(--orange-soft); border-color: var(--accent-text); box-shadow: 6px 6px 0 var(--orange); }
+.half .k { font-family: var(--mono); font-size: clamp(9.5px,1vw,12px); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mute); margin-bottom: 10px; display: block; }
+.half.b .k { color: var(--orange-deep); }
+.half p { font-size: clamp(13px,1.35vw,18px); line-height: 1.5; color: var(--ink-soft); margin: 0; }
+
+/* ---------- activity banner ---------- */
+.activity {
+  display: inline-flex; align-items: center; gap: 14px; margin-top: clamp(16px,2vw,26px);
+  background: var(--orange-deep); color: #fff; border: 1.5px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink); padding: clamp(12px,1.4vw,18px) clamp(16px,1.9vw,26px);
+  font-family: var(--mono); font-weight: 700; font-size: clamp(12px,1.3vw,17px);
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.qs { list-style: none; margin: clamp(14px,1.8vw,22px) 0 0; padding: 0; display: grid; gap: clamp(8px,1vw,13px); max-width: 66ch; }
+.qs li { position: relative; padding-left: 26px; font-size: clamp(13px,1.35vw,18px); line-height: 1.5; color: var(--ink-soft); }
+.qs li::before { content: "?"; position: absolute; left: 0; font-family: var(--mono); font-weight: 700; color: var(--accent-text); font-size: 1.1em; }
+
+/* ---------- diagram ---------- */
+.dia { margin-top: clamp(10px,1.5vw,20px); }
+.dia svg { display: block; width: 100%; height: auto; max-height: 46vh; }
+
+/* ---------- chrome ---------- */
+.bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--orange); z-index: 60; transition: width .2s ease; }
+.count {
+  position: fixed; right: clamp(16px,2.2vw,30px); bottom: clamp(14px,2vw,24px); z-index: 60;
+  font-family: var(--mono); font-size: clamp(10px,1.05vw,13px); color: var(--ink-mute);
+  letter-spacing: 0.08em; background: rgba(252,249,246,0.9); padding: 5px 9px;
+}
+.slide.dark ~ .count { color: #9a9287; }
+.hint {
+  position: fixed; left: clamp(16px,2.2vw,30px); bottom: clamp(14px,2vw,24px); z-index: 60;
+  font-family: var(--mono); font-size: clamp(9px,0.95vw,11.5px); color: var(--ink-mute);
+  letter-spacing: 0.08em; background: rgba(252,249,246,0.9); padding: 5px 9px;
+}
+.nav-zone { position: fixed; top: 0; bottom: 0; width: 22%; z-index: 40; cursor: pointer; background: transparent; border: 0; }
+.nav-zone.prev { left: 0; }
+.nav-zone.next { right: 0; }
+.nav-zone:focus-visible { outline: 3px solid var(--orange); outline-offset: -6px; }
+
+/* ---------- index overlay ---------- */
+.index {
+  position: fixed; inset: 0; z-index: 80; background: var(--char); color: #f6f3ee;
+  padding: clamp(28px,4vw,60px); overflow-y: auto; display: none;
+}
+.index.open { display: block; }
+.index h4 { font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #ff9c7a; margin: 0 0 24px; font-weight: 700; }
+.index ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 10px; }
+.index li button {
+  width: 100%; text-align: left; background: transparent; color: #f6f3ee;
+  border: 1px solid rgba(246,243,238,0.2); padding: 13px 16px; cursor: pointer;
+  font-family: var(--sans); font-size: 15px; display: flex; gap: 12px; align-items: baseline;
+}
+.index li button:hover, .index li button:focus-visible { background: rgba(255,74,28,0.18); border-color: var(--accent-text); outline: none; }
+.index li button i { font-family: var(--mono); font-style: normal; color: #ff9c7a; font-size: 12px; }
+.index li.on button { border-color: var(--accent-text); background: rgba(255,74,28,0.12); }
+
+@media (max-width: 780px) {
+  .spec-grid { grid-template-columns: 1fr; }
+  .canvas { grid-template-columns: 1fr; }
+  .cbox.persona, .cbox.tasks { grid-row: auto; }
+  .split { grid-template-columns: 1fr; }
+  .msg { grid-template-columns: auto 1fr; }
+  .msg .mr { grid-column: 2; justify-self: start; }
+}
+</style>
+
+<div class="bar" id="bar"></div>
+
+<!-- 1 -->
+<section class="slide dark active" data-title="Title">
+  <div class="slide-inner">
+    <span class="title-mark" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 11 11" shape-rendering="crispEdges">
+        <g fill="#f6f3ee">
+          <rect x="1" y="1" width="2" height="2"></rect><rect x="3" y="1" width="2" height="2"></rect><rect x="5" y="1" width="2" height="2"></rect>
+          <rect x="1" y="3" width="2" height="2"></rect><rect x="7" y="3" width="2" height="2"></rect>
+          <rect x="1" y="5" width="2" height="2"></rect><rect x="3" y="5" width="2" height="2"></rect><rect x="5" y="5" width="2" height="2"></rect>
+          <rect x="1" y="7" width="2" height="2"></rect><rect x="7" y="7" width="2" height="2"></rect>
+        </g>
+        <rect x="7" y="1" width="2" height="2" fill="#ff4a1c"></rect>
+      </svg>
+    </span>
+    <span class="eyebrow">Session 02 &middot; From Prompt to Agent</span>
+    <h1>Build one.</h1>
+    <p class="lede">Three specialists, one routing decision, and you are not allowed to write the rule that makes it.</p>
+    <div class="title-meta">
+      <span>Time <b>90 min</b></span>
+      <span>Tool <b>Claude Code app</b></span>
+      <span>Terminal <b>None</b></span>
+      <span>Code <b>None</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide dark" data-title="Today you hand over a decision">
+  <div class="slide-inner">
+    <span class="eyebrow">Where we are</span>
+    <h1>Last session you learned<br>who decides.</h1>
+    <p class="lede" style="font-size:clamp(17px,1.9vw,26px);">Today you hand a decision over and watch what happens.</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-title="The scenario">
+  <div class="slide-inner">
+    <span class="eyebrow">The scenario</span>
+    <h2>Northwind Outfitters, support inbox.</h2>
+    <p class="lede">Outdoor apparel, sold online. Every message that lands in support needs to go somewhere: a return, a save, or a straight answer.</p>
+    <p class="lede"><b>Right now a person reads every message and decides.</b> That person is who you are replacing today, and only for the deciding part.</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="Three specialists">
+  <div class="slide-inner">
+    <span class="eyebrow">What you are building</span>
+    <h2>Three specialists. That is the whole system.</h2>
+    <div class="spec-grid">
+      <div class="spec">
+        <span class="n">01</span>
+        <h3>Returns</h3>
+        <p>Wants to send something back, get a refund, or swap a size.</p>
+      </div>
+      <div class="spec">
+        <span class="n">02</span>
+        <h3>Retention</h3>
+        <p>Wants to cancel, pause, or stop being charged.</p>
+      </div>
+      <div class="spec">
+        <span class="n">03</span>
+        <h3>Information</h3>
+        <p>Wants an answer. Shipping, sizing, policy, status.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide dark" data-title="Where is the triage agent?">
+  <div class="slide-inner">
+    <span class="eyebrow">The part people get wrong</span>
+    <h2>You will not build a triage agent.</h2>
+    <p class="lede">There is no fourth file. The main chat does the triage itself, by reading what each specialist says it is for and picking one.</p>
+    <p class="lede"><b>Write three good descriptions and the routing comes free.</b> That division of labour is the triage.</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-title="The canvas, worked">
+  <div class="slide-inner">
+    <span class="eyebrow">Worked example &middot; Returns</span>
+    <h2>Five boxes, before you touch a tool.</h2>
+    <div class="canvas">
+      <div class="cbox persona">
+        <span class="lbl">Persona &amp; guardrails</span>
+        <p>Calm, specific, never vague about dates.</p>
+        <ul>
+          <li>Never approves past 30 days alone</li>
+          <li>Never promises an amount unchecked</li>
+          <li>Never invents a policy</li>
+        </ul>
+        <span class="maps">&rarr; the instructions</span>
+      </div>
+      <div class="cbox route">
+        <span class="lbl">When this applies</span>
+        <p>The customer wants to send an item back, get a refund, or exchange for a different size or colour.</p>
+        <span class="maps">&rarr; the routing description</span>
+      </div>
+      <div class="cbox tasks">
+        <span class="lbl">It does / a human still does</span>
+        <ul>
+          <li>Checks against the return window</li>
+          <li>Offers refund or exchange</li>
+          <li>Explains the next step</li>
+        </ul>
+        <p style="margin-top:10px;"><b>Human:</b></p>
+        <ul>
+          <li>Approves anything past policy</li>
+          <li>Reviews a weekly sample</li>
+        </ul>
+      </div>
+      <div class="cbox">
+        <span class="lbl">What it should say</span>
+        <p>Eligible or not, refund or exchange, and the one next step.</p>
+      </div>
+      <div class="cbox">
+        <span class="lbl">Knowledge it needs</span>
+        <p>30 day window. Final sale list. Refunds take 5 to 7 days.</p>
+        <span class="maps">&rarr; the instructions</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide dark" data-title="One box does the routing">
+  <div class="slide-inner">
+    <span class="eyebrow">The only box that routes</span>
+    <h2>"When this applies" is the whole decision.</h2>
+    <p class="lede">Every other box only matters once the agent is already talking to the customer.</p>
+    <p class="lede"><b>If two of your three descriptions could both fit the same message, you have not finished the canvas.</b> Read them out to each other before you build.</p>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-title="Your turn: build the canvas">
+  <div class="slide-inner">
+    <span class="eyebrow">Your turn</span>
+    <h2>One specialist per table.</h2>
+    <div class="canvas">
+      <div class="cbox blank">Persona<br>&amp; guardrails</div>
+      <div class="cbox blank">When this applies</div>
+      <div class="cbox blank">It does /<br>a human does</div>
+      <div class="cbox blank">What it says</div>
+      <div class="cbox blank">Knowledge<br>it needs</div>
+    </div>
+    <ul class="qs">
+      <li>Could your "when this applies" be confused with either other table's? Read them aloud.</li>
+      <li>What is this agent never allowed to decide on its own?</li>
+      <li>If it gets it wrong, what does the customer actually experience?</li>
+    </ul>
+    <div class="activity">15 minutes &middot; at your table</div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-title="Where is the real decision?">
+  <div class="slide-inner">
+    <span class="eyebrow">Together</span>
+    <h2>"This isn't what I expected, I want to send it back."</h2>
+    <div class="dia">
+      <svg viewBox="0 0 900 250" role="img" aria-label="Flow: a message arrives, then a branch. If there is no real decision it is a straight lookup. If there is, the options get weighed against the goal.">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#6c655e"></path>
+          </marker>
+        </defs>
+        <g>
+          <rect x="8" y="92" width="176" height="70" fill="#ffffff" stroke="#15171c" stroke-width="1.5"></rect>
+          <text x="96" y="122" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#15171c">MESSAGE IN</text>
+          <text x="96" y="143" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#6c655e">"send it back"</text>
+        </g>
+        <g>
+          <rect x="248" y="92" width="222" height="70" fill="#ffe4dc" stroke="#ff4a1c" stroke-width="1.5"></rect>
+          <text x="359" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#15171c">A REAL DECISION?</text>
+          <text x="359" y="141" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#6c655e">or just a lookup</text>
+        </g>
+        <g>
+          <rect x="546" y="14" width="332" height="66" fill="#f0edea" stroke="#15171c" stroke-width="1.5"></rect>
+          <text x="712" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#15171c">NO &#8594; STRAIGHT LOOKUP</text>
+          <text x="712" y="63" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#6c655e">policy says X, so say X</text>
+        </g>
+        <g>
+          <rect x="546" y="152" width="332" height="88" fill="#1c1c1a" stroke="#15171c" stroke-width="1.5"></rect>
+          <text x="712" y="182" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#ffffff">YES &#8594; WEIGH THE OPTIONS</text>
+          <text x="712" y="204" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#cfc9c1">exchange, refund, or a save</text>
+          <text x="712" y="222" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#cfc9c1">against what serves the goal</text>
+        </g>
+        <path d="M184,127 L242,127" fill="none" stroke="#6c655e" stroke-width="1.5" marker-end="url(#ar)"></path>
+        <path d="M470,110 C510,86 512,58 540,48" fill="none" stroke="#6c655e" stroke-width="1.5" marker-end="url(#ar)"></path>
+        <path d="M470,144 C510,168 512,186 540,194" fill="none" stroke="#6c655e" stroke-width="1.5" marker-end="url(#ar)"></path>
+      </svg>
+    </div>
+    <p class="lede" style="margin-top:8px;">A workflow only ever has the top branch.</p>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide dark" data-title="Same shape, different decision">
+  <div class="slide-inner">
+    <span class="eyebrow">The line to remember</span>
+    <h1>Same input shape.<br>Different decision.</h1>
+    <p class="lede" style="font-size:clamp(16px,1.75vw,24px);">"I don't like the colour" and "it broke after two uses" are both return requests. A workflow treats them identically. An agent has to tell them apart.</p>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-title="Build it: three messages">
+  <div class="slide-inner">
+    <span class="eyebrow">Build it</span>
+    <h2>Three chat messages. No files touched by hand.</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="sn">1</span>
+        <span class="sd">Type your canvas into the chat as one plain English request. Claude writes the file.</span>
+      </div>
+      <div class="step">
+        <span class="sn">2</span>
+        <span class="sd">It tells you where it put it. You never have to open it.</span>
+      </div>
+      <div class="step">
+        <span class="sn">3</span>
+        <span class="sd">Repeat for the other two, each table pasting <b>their own</b> canvas.</span>
+      </div>
+    </div>
+    <div class="prompt-block">Create a Claude Code subagent named <span class="fill">returns-agent</span>.
+
+Route to it when: <span class="fill">[your "when this applies" box]</span>
+
+Give it these instructions: <span class="fill">[your persona, guardrails, and knowledge boxes]</span>
+
+It only needs to hold a conversation. No file or terminal tools.</div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide dark" data-title="What just happened">
+  <div class="slide-inner">
+    <span class="eyebrow">What just happened</span>
+    <h2>Nobody wrote a routing rule.</h2>
+    <p class="lede">Claude now holds a short description of every specialist it knows about. When a message arrives, it reads those descriptions and judges which one fits.</p>
+    <p class="lede"><b>That judgment is the agent.</b> Everything else you built is just the personality it answers in.</p>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-title="Test it: five messages">
+  <div class="slide-inner">
+    <span class="eyebrow">Test it</span>
+    <h2>Call the route before you hit send.</h2>
+    <div class="msgs">
+      <div class="msg"><span class="mn">1</span><span class="mt">"I ordered the wrong size boots, can I send them back?"</span><span class="mr">returns</span></div>
+      <div class="msg"><span class="mn">2</span><span class="mt">"I keep getting charged and never use it, cancel me."</span><span class="mr">retention</span></div>
+      <div class="msg"><span class="mn">3</span><span class="mt">"What's your standard shipping time to Canada?"</span><span class="mr">information</span></div>
+      <div class="msg"><span class="mn">4</span><span class="mt">"This isn't what I expected."</span><span class="mr">no delegation</span></div>
+      <div class="msg hot"><span class="mn">5</span><span class="mt">"This broke after two uses and I'm furious. I want a refund AND compensation."</span><span class="mr">argue first</span></div>
+    </div>
+    <p class="lede" style="margin-top:14px; font-size:clamp(13px,1.3vw,17px);">Watch the transcript, not just the reply. The delegation step appearing is the evidence.</p>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide dark" data-title="Message five">
+  <div class="slide-inner">
+    <span class="eyebrow">Message five</span>
+    <h1>Show of hands<br>before we send it.</h1>
+    <p class="lede" style="font-size:clamp(16px,1.75vw,24px);">Plausibly a return. Plausibly a save. An angry customer either way. There is no clean answer, which is exactly why it is in the set.</p>
+    <p class="lede"><b>Argue it. Then compare your reasoning to the model's.</b></p>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-title="Score it">
+  <div class="slide-inner">
+    <span class="eyebrow">Score it</span>
+    <h2>This is a real eval. No code runs it.</h2>
+    <table class="evt">
+      <thead>
+        <tr><th>#</th><th>Expected</th><th>What happened</th><th>Match</th><th>Quality 1&ndash;5</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>returns-agent</td><td class="blank">&mdash;</td><td class="blank">&mdash;</td><td class="blank">&mdash;</td></tr>
+        <tr><td>2</td><td>retention-agent</td><td class="blank">&mdash;</td><td class="blank">&mdash;</td><td class="blank">&mdash;</td></tr>
+        <tr><td>3</td><td>information-agent</td><td class="blank">&mdash;</td><td class="blank">&mdash;</td><td class="blank">&mdash;</td></tr>
+        <tr><td>4</td><td>no delegation, asks back</td><td class="blank">&mdash;</td><td class="blank">&mdash;</td><td class="blank">&mdash;</td></tr>
+        <tr class="hot"><td>5</td><td>no single right answer</td><td class="blank">&mdash;</td><td class="blank">judgment</td><td class="blank">&mdash;</td></tr>
+      </tbody>
+    </table>
+    <div class="activity">10 minutes &middot; fill it in live</div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-title="LLM as judge">
+  <div class="slide-inner">
+    <span class="eyebrow">Second pass</span>
+    <h2>Then let it score itself, once.</h2>
+    <p class="lede">Paste the five transcripts back into the chat and ask Claude to score each reply against your own guardrails.</p>
+    <p class="lede"><b>That is "model as judge", the simplest real eval pattern there is.</b> Score by hand first, always. If you skip the hand pass you are grading with the same judgment you are testing.</p>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-title="Debrief">
+  <div class="slide-inner">
+    <span class="eyebrow">Debrief</span>
+    <h2>What did you actually build?</h2>
+    <div class="split">
+      <div class="half a">
+        <span class="k">If this were a workflow</span>
+        <p>Every message containing "return" goes to Returns. No exceptions, no reading between the lines. Fast, predictable, and wrong exactly as often as message five shows up.</p>
+      </div>
+      <div class="half b">
+        <span class="k">What you built instead</span>
+        <p>Three descriptions and a judgment call did the work. The same judgment call your table argued about out loud. That is the difference, and it is the whole reason to call this an agent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide dark" data-title="Close">
+  <div class="slide-inner">
+    <span class="eyebrow">Before you go</span>
+    <h1>Where in your job is someone doing this triage by hand right now?</h1>
+    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Write it down. That is the one you build next.</p>
+    <div class="title-meta">
+      <span>Next &middot; Session 03 <b>How do you know it works?</b></span>
+    </div>
+  </div>
+</section>
+
+<div class="count" id="count">1 / 18</div>
+<div class="hint">&larr; &rarr; move &middot; G index</div>
+<button class="nav-zone prev" id="zprev" aria-label="Previous slide"></button>
+<button class="nav-zone next" id="znext" aria-label="Next slide"></button>
+
+<div class="index" id="index" role="dialog" aria-label="Slide index">
+  <h4>Jump to a slide &middot; press G to close</h4>
+  <ol id="indexList"></ol>
+</div>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var bar = document.getElementById('bar');
+  var count = document.getElementById('count');
+  var index = document.getElementById('index');
+  var indexList = document.getElementById('indexList');
+  var i = 0;
+
+  slides.forEach(function (s, n) {
+    var li = document.createElement('li');
+    var b = document.createElement('button');
+    b.innerHTML = '<i>' + String(n + 1).padStart(2, '0') + '</i><span>' + (s.dataset.title || 'Slide') + '</span>';
+    b.addEventListener('click', function () { go(n); toggleIndex(false); });
+    li.appendChild(b);
+    indexList.appendChild(li);
+  });
+  var indexItems = Array.prototype.slice.call(indexList.children);
+
+  function go(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); });
+    indexItems.forEach(function (li, k) { li.classList.toggle('on', k === i); });
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    slides[i].scrollTop = 0;
+  }
+  function toggleIndex(open) {
+    var isOpen = typeof open === 'boolean' ? open : !index.classList.contains('open');
+    index.classList.toggle('open', isOpen);
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'g' || k === 'G') { e.preventDefault(); toggleIndex(); return; }
+    if (k === 'Escape') { toggleIndex(false); return; }
+    if (index.classList.contains('open')) return;
+    if (k === 'ArrowRight' || k === ' ' || k === 'PageDown') { e.preventDefault(); go(i + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(i - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(slides.length - 1); }
+  });
+
+  document.getElementById('znext').addEventListener('click', function () { go(i + 1); });
+  document.getElementById('zprev').addEventListener('click', function () { go(i - 1); });
+
+  go(0);
+})();
+</script>

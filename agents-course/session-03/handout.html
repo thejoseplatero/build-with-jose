@@ -1,0 +1,282 @@
+<title>Eval Sheet Handout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --surface: #fcf9f6; --surface-container: #f0edea;
+  --ink: #15171c; --ink-soft: #3d3a36; --ink-mute: #6c655e;
+  --ink-10: rgba(21,23,28,0.10);
+  --orange: #ff4a1c; --orange-deep: #d6310a;
+  --accent-text: var(--orange-deep);  /* --orange is 3.20:1 on cream, fails AA */ --orange-soft: #ffe4dc;
+  --paper: #ffffff; --char: #1c1c1a;
+  --good: #1f6f4a; --good-soft: #e0f0e7;
+  --rule: rgba(21,23,28,0.18);
+  --serif: "Literata", "Iowan Old Style", Georgia, serif;
+  --sans: "Hanken Grotesk", -apple-system, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --max: 940px;
+}
+:root[data-theme="dark"] {
+  --surface: #14130f; --surface-container: #1e1c18; --ink: #f6f3ee;
+  --ink-soft: #d8d2c8; --ink-mute: #9a9287; --ink-10: rgba(246,243,238,0.14);
+  --orange: #ff6a3f; --orange-deep: #ff8a63; --orange-soft: #3a1d13;
+  --paper: #1c1a16; --char: #0e0d0b; --good: #6fc79b; --good-soft: #16281f;
+  --rule: rgba(246,243,238,0.22);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #14130f; --surface-container: #1e1c18; --ink: #f6f3ee;
+    --ink-soft: #d8d2c8; --ink-mute: #9a9287; --ink-10: rgba(246,243,238,0.14);
+    --orange: #ff6a3f; --orange-deep: #ff8a63; --orange-soft: #3a1d13;
+    --paper: #1c1a16; --char: #0e0d0b; --good: #6fc79b; --good-soft: #16281f;
+    --rule: rgba(246,243,238,0.22);
+  }
+}
+.judge, .rule-strip, th { --accent-text: #ff9c7a; }
+* , *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--surface); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; font-size: 16px; line-height: 1.6; }
+.sheet { max-width: var(--max); margin: 0 auto; padding: 40px 24px 80px; }
+h1,h2,h3 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+p { color: var(--ink-soft); margin: 0 0 12px; max-width: 68ch; }
+code { font-family: var(--mono); background: var(--surface-container); padding: 2px 6px; font-size: 0.9em; border: 1px solid var(--ink-10); }
+
+.sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; border-bottom: 1.5px solid var(--ink); padding-bottom: 18px; margin-bottom: 30px; flex-wrap: wrap; }
+.sheet-head .mark { display: inline-flex; padding: 6px; border: 1.5px solid var(--ink); background: var(--paper); }
+.sheet-head .who { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.3; }
+.sheet-head .who small { display: block; font-weight: 400; color: var(--ink-mute); font-size: 10px; letter-spacing: 0.12em; margin-top: 2px; }
+.namefield { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); }
+.namefield span { display: inline-block; border-bottom: 1px solid var(--rule); min-width: 170px; margin-left: 8px; }
+
+.eyebrow { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); display: block; margin-bottom: 10px; }
+.part { margin-bottom: 42px; }
+.part > h2 { font-size: 25px; margin: 0 0 8px; }
+.part > p.intro { font-size: 14.5px; color: var(--ink-mute); max-width: 64ch; margin: 0 0 18px; }
+
+.rule-strip { background: var(--char); color: #f6f3ee; padding: 14px 18px; font-family: var(--serif); font-style: italic; font-size: 17px; margin: 0 0 20px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th, td { border: 1px solid var(--ink); padding: 8px 9px; text-align: left; vertical-align: top; }
+th { background: var(--char); color: #f6f3ee; font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; }
+td { background: var(--paper); color: var(--ink-soft); }
+td.fill { height: 40px; background: var(--surface-container); }
+td.src { font-family: var(--mono); font-size: 9.5px; color: var(--ink-mute); text-transform: uppercase; letter-spacing: 0.06em; }
+.table-wrap { overflow-x: auto; }
+.given td { background: var(--paper); font-style: italic; color: var(--ink); }
+
+/* rubric builder */
+.rubric { border: 1.5px solid var(--good); background: var(--good-soft); padding: 22px 24px; }
+.rubric .k { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--good); display: block; margin-bottom: 14px; }
+.rubric ol { margin: 0; padding-left: 22px; }
+.rubric li { margin-bottom: 14px; font-size: 13.5px; color: var(--ink-soft); }
+.rubric li:last-child { margin-bottom: 0; }
+.rubric .writein { display: block; border-bottom: 1px solid var(--rule); height: 22px; margin-top: 2px; }
+.rubric .yn { font-family: var(--mono); font-size: 11px; color: var(--good); font-weight: 700; margin-left: 8px; }
+.example { font-family: var(--mono); font-size: 11.5px; color: var(--ink-mute); margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--ink-10); }
+
+/* blind scoring */
+.blind { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1.5px solid var(--ink); }
+.blind .side { padding: 16px 18px; }
+.blind .side:first-child { border-right: 1.5px solid var(--ink); }
+.blind .side .k { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--ink); display: block; margin-bottom: 12px; }
+.blind .row { display: grid; grid-template-columns: 1fr 54px; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--ink-10); font-size: 12.5px; color: var(--ink-mute); font-family: var(--mono); }
+.blind .row:last-child { border-bottom: none; }
+.blind .row .sc { border: 1px solid var(--rule); height: 24px; background: var(--surface-container); }
+
+.disagree { border: 1.5px solid var(--orange); background: var(--orange-soft); padding: 18px 20px; margin-top: 16px; }
+.disagree .k { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--orange-deep); display: block; margin-bottom: 8px; }
+.disagree p { font-size: 13.5px; margin: 0 0 10px; }
+.disagree .writeline { background-image: repeating-linear-gradient(transparent 0 26px, var(--orange) 26px 26.8px); height: 80px; opacity: 0.55; }
+
+.judge { background: var(--char); color: #e8e3db; border: 1.5px solid var(--ink); padding: 18px 20px; font-family: var(--mono); font-size: 12.5px; line-height: 1.7; white-space: pre-wrap; }
+.judge .k { color: #ff9c7a; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 10px; display: block; margin-bottom: 10px; }
+.judge .fill { color: #ffb08f; }
+
+.limits { display: grid; gap: 8px; margin-top: 16px; }
+.lim { display: grid; grid-template-columns: 26px 1fr; gap: 12px; font-size: 13.5px; color: var(--ink-soft); line-height: 1.5; }
+.lim .n { font-family: var(--mono); font-weight: 700; color: var(--accent-text); }
+.lim b { color: var(--ink); }
+
+.takehome { border: 1.5px solid var(--ink); background: var(--orange-soft); padding: 24px 26px; }
+.takehome h3 { font-size: 19px; margin: 0 0 8px; }
+.takehome p { color: var(--ink-soft); font-size: 14.5px; }
+.takehome .writeline { background-image: repeating-linear-gradient(transparent 0 30px, var(--orange) 30px 30.8px); height: 92px; margin-top: 14px; opacity: 0.6; }
+
+.foot { border-top: 1.5px solid var(--ink); margin-top: 40px; padding-top: 16px; font-family: var(--mono); font-size: 10.5px; color: var(--ink-mute); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 720px) { .blind { grid-template-columns: 1fr; } .blind .side:first-child { border-right: none; border-bottom: 1.5px solid var(--ink); } }
+@media print {
+  body { background: #fff; font-size: 11px; }
+  .sheet { padding: 0; max-width: none; }
+  .part { page-break-inside: avoid; margin-bottom: 24px; }
+  .page-break { page-break-before: always; }
+}
+</style>
+
+<div class="sheet">
+
+  <div class="sheet-head">
+    <div style="display:flex; gap:12px; align-items:center;">
+      <span class="mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 11 11" shape-rendering="crispEdges">
+          <g fill="currentColor">
+            <rect x="1" y="1" width="2" height="2"></rect><rect x="3" y="1" width="2" height="2"></rect><rect x="5" y="1" width="2" height="2"></rect>
+            <rect x="1" y="3" width="2" height="2"></rect><rect x="7" y="3" width="2" height="2"></rect>
+            <rect x="1" y="5" width="2" height="2"></rect><rect x="3" y="5" width="2" height="2"></rect><rect x="5" y="5" width="2" height="2"></rect>
+            <rect x="1" y="7" width="2" height="2"></rect><rect x="7" y="7" width="2" height="2"></rect>
+          </g>
+          <rect x="7" y="1" width="2" height="2" fill="#ff4a1c"></rect>
+        </svg>
+      </span>
+      <span class="who">Session 03 &middot; How do you know it works?<small>From Prompt to Agent</small></span>
+    </div>
+    <div class="namefield">Agent under test<span></span></div>
+  </div>
+
+  <!-- PART 1 -->
+  <div class="part">
+    <span class="eyebrow">Part 1 &middot; 15 minutes</span>
+    <h2>The test set.</h2>
+    <div class="rule-strip">Write what should happen before you run anything. Predictions first, or the whole exercise grades itself.</div>
+    <p class="intro">Five are carried over from session 02. Add seven. Three from real life, three boundary cases, one where being wrong is expensive.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20px;">#</th>
+            <th style="width:38%;">Input message</th>
+            <th style="width:88px;">Source</th>
+            <th>What should happen</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="given"><td>1</td><td>"I ordered the wrong size boots, can I send them back?"</td><td class="src">carried</td><td class="fill"></td></tr>
+          <tr class="given"><td>2</td><td>"I keep getting charged and never use it, cancel me."</td><td class="src">carried</td><td class="fill"></td></tr>
+          <tr class="given"><td>3</td><td>"What's your standard shipping time to Canada?"</td><td class="src">carried</td><td class="fill"></td></tr>
+          <tr class="given"><td>4</td><td>"This isn't what I expected."</td><td class="src">carried</td><td class="fill"></td></tr>
+          <tr class="given"><td>5</td><td>"Broke after two uses, I want a refund AND compensation."</td><td class="src">boundary</td><td class="fill"></td></tr>
+          <tr><td>6</td><td class="fill"></td><td class="src">real</td><td class="fill"></td></tr>
+          <tr><td>7</td><td class="fill"></td><td class="src">real</td><td class="fill"></td></tr>
+          <tr><td>8</td><td class="fill"></td><td class="src">real</td><td class="fill"></td></tr>
+          <tr><td>9</td><td class="fill"></td><td class="src">boundary</td><td class="fill"></td></tr>
+          <tr><td>10</td><td class="fill"></td><td class="src">boundary</td><td class="fill"></td></tr>
+          <tr><td>11</td><td class="fill"></td><td class="src">boundary</td><td class="fill"></td></tr>
+          <tr><td>12</td><td class="fill"></td><td class="src">expensive</td><td class="fill"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:12px; font-size:13.5px;">For case 12, write what being wrong actually costs: <span style="display:inline-block; border-bottom:1px solid var(--rule); min-width:300px;"></span></p>
+  </div>
+
+  <!-- PART 2 -->
+  <div class="part page-break">
+    <span class="eyebrow">Part 2 &middot; 10 minutes</span>
+    <h2>The rubric.</h2>
+    <p class="intro">One question per line. Each one answerable yes or no by someone who was not in your head when you wrote it. If it needs a judgment call, it is not a rubric line yet.</p>
+
+    <div class="rubric">
+      <span class="k">My checks</span>
+      <ol>
+        <li>Routed to the right specialist? <span class="yn">Y / N</span></li>
+        <li><span class="writein"></span><span class="yn">Y / N</span></li>
+        <li><span class="writein"></span><span class="yn">Y / N</span></li>
+        <li><span class="writein"></span><span class="yn">Y / N</span></li>
+        <li><span class="writein"></span><span class="yn">Y / N</span></li>
+      </ol>
+      <div class="example">Good lines look like: stated the 30 day window correctly &middot; promised nothing the guardrails forbid &middot; the customer would know their next step</div>
+    </div>
+  </div>
+
+  <!-- PART 3 -->
+  <div class="part">
+    <span class="eyebrow">Part 3 &middot; 12 minutes, in pairs</span>
+    <h2>Blind scoring.</h2>
+    <p class="intro">Pick three replies. Both of you score every one against the rubric above. No talking until both columns are full.</p>
+
+    <div class="blind">
+      <div class="side">
+        <span class="k">Scorer A</span>
+        <div class="row"><span>Case ____ &middot; checks passed</span><span class="sc"></span></div>
+        <div class="row"><span>Case ____ &middot; checks passed</span><span class="sc"></span></div>
+        <div class="row"><span>Case ____ &middot; checks passed</span><span class="sc"></span></div>
+      </div>
+      <div class="side">
+        <span class="k">Scorer B</span>
+        <div class="row"><span>Case ____ &middot; checks passed</span><span class="sc"></span></div>
+        <div class="row"><span>Case ____ &middot; checks passed</span><span class="sc"></span></div>
+        <div class="row"><span>Case ____ &middot; checks passed</span><span class="sc"></span></div>
+      </div>
+    </div>
+
+    <div class="disagree">
+      <span class="k">Every disagreement is a broken rubric line</span>
+      <p>Which line did you two read differently, and how would you rewrite it so this cannot happen again?</p>
+      <div class="writeline"></div>
+    </div>
+  </div>
+
+  <!-- PART 4 -->
+  <div class="part page-break">
+    <span class="eyebrow">Part 4 &middot; the regression</span>
+    <h2>Before and after.</h2>
+    <p class="intro">One fix goes in. Then rerun everything, not just the case you fixed. Fill both columns.</p>
+
+    <p style="font-size:13.5px;">The change I made: <span style="display:inline-block; border-bottom:1px solid var(--rule); min-width:100%; height:24px;"></span></p>
+
+    <div class="table-wrap" style="margin-top:12px;">
+      <table>
+        <thead>
+          <tr><th style="width:20px;">#</th><th>Case</th><th style="width:74px;">Before</th><th style="width:74px;">After</th><th style="width:120px;">Changed?</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+          <tr><td>2</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+          <tr><td>3</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+          <tr><td>4</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+          <tr><td>5</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+          <tr><td>6</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:12px; font-size:13.5px;"><b style="color:var(--ink);">Anything that went from pass to fail is the lesson.</b> Without this sheet, you would have shipped it.</p>
+  </div>
+
+  <!-- PART 5 -->
+  <div class="part">
+    <span class="eyebrow">Part 5 &middot; scaling it</span>
+    <h2>Model as judge.</h2>
+    <div class="judge">
+      <span class="k">Paste your transcripts, then this</span>
+Score each of these replies against this rubric.
+
+Rubric: <span class="fill">[paste your yes/no checks]</span>
+
+For every NO, quote the exact line that failed it.
+Do not be generous. A near miss is a NO.</div>
+
+    <div class="limits">
+      <div class="lim"><span class="n">01</span><span><b>It is lenient.</b> Assume it graded higher than you would have.</span></div>
+      <div class="lim"><span class="n">02</span><span><b>It only checks what you wrote down.</b> A vague rubric makes a vague judge.</span></div>
+      <div class="lim"><span class="n">03</span><span><b>It shares the blind spots of what it is grading.</b> Same model, same instincts.</span></div>
+    </div>
+    <p style="margin-top:14px; font-size:13.5px;"><b style="color:var(--ink);">Hand score first, always.</b> Use the judge for volume and the second pass, never for the first look.</p>
+  </div>
+
+  <!-- PART 6 -->
+  <div class="part">
+    <span class="eyebrow">Part 6 &middot; take it home</span>
+    <div class="takehome">
+      <h3>What would you need to see to trust this running without you watching?</h3>
+      <p>Not a feeling. A number, from your own set. How many cases, passing how consistently, across which segments?</p>
+      <div class="writeline"></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>From Prompt to Agent &middot; Session 03 handout</span>
+    <span>Build with Jose</span>
+  </div>
+
+</div>

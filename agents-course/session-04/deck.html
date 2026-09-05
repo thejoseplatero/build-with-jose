@@ -1,0 +1,431 @@
+<title>Give It Your Knowledge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Single-theme by design: projection deck. */
+:root {
+  --surface: #fcf9f6; --surface-container: #f0edea;
+  --ink: #15171c; --ink-soft: #3d3a36; --ink-mute: #6c655e;
+  --ink-10: rgba(21,23,28,0.10); --ink-06: rgba(21,23,28,0.06);
+  --orange: #ff4a1c; --orange-deep: #d6310a;
+  --accent-text: var(--orange-deep);  /* --orange is 3.20:1 on cream, fails AA */ --orange-soft: #ffe4dc;
+  --paper: #ffffff; --char: #1c1c1a; --good: #1f6f4a; --good-soft: #e0f0e7;
+  --serif: "Literata", "Iowan Old Style", Georgia, serif;
+  --sans: "Hanken Grotesk", -apple-system, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+.slide.dark, .index { --accent-text: #ff9c7a; }
+* , *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body { background: var(--surface); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow: hidden; }
+.slide { display: none; position: absolute; inset: 0; padding: clamp(32px,5vw,76px) clamp(28px,6vw,92px) clamp(64px,7vw,96px); flex-direction: column; justify-content: center; background: var(--surface); color: var(--ink); overflow-y: auto; }
+.slide.active { display: flex; animation: fade .22s ease; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .slide.active { animation: none; } }
+.slide.dark { background: var(--char); color: #f6f3ee; }
+.slide.dark .eyebrow { color: #ff9c7a; }
+.slide.dark h1, .slide.dark h2 { color: #fff; }
+.slide.dark p.lede { color: #cfc9c1; }
+.slide.dark p.lede b { color: #fff; }
+.slide-inner { width: 100%; max-width: 1180px; margin: 0 auto; }
+.eyebrow { font-family: var(--mono); font-size: clamp(10px,1.05vw,13px); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-text); display: block; margin-bottom: clamp(12px,1.6vw,22px); }
+h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(38px,6.4vw,78px); line-height: 1.02; letter-spacing: -0.015em; margin: 0 0 18px; text-wrap: balance; }
+h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(28px,4.4vw,54px); line-height: 1.08; letter-spacing: -0.012em; margin: 0 0 18px; text-wrap: balance; }
+h3 { font-family: var(--serif); font-weight: 700; font-size: clamp(19px,2.1vw,25px); margin: 0 0 8px; }
+p.lede { font-size: clamp(16px,1.65vw,22px); line-height: 1.5; color: var(--ink-soft); max-width: 60ch; margin: 0 0 14px; }
+p.lede b { color: var(--ink); }
+.title-mark { display: inline-flex; padding: 8px; border: 1.5px solid #f6f3ee; margin-bottom: clamp(20px,3vw,34px); }
+.title-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(22px,3vw,36px); }
+.title-meta span { font-family: var(--mono); font-size: clamp(10px,1.05vw,13px); letter-spacing: 0.06em; border: 1px solid rgba(246,243,238,0.28); padding: 9px 14px; color: #cfc9c1; }
+.title-meta span b { color: #fff; }
+
+.ladder { display: grid; gap: clamp(10px,1.3vw,16px); margin-top: clamp(14px,1.9vw,24px); }
+.rung { display: grid; grid-template-columns: auto 1fr auto; gap: clamp(14px,1.8vw,26px); align-items: center; border: 1.5px solid var(--ink); background: var(--paper); padding: clamp(14px,1.7vw,24px); }
+.rung .rn { font-family: var(--mono); font-weight: 700; font-size: clamp(15px,1.7vw,22px); color: #fff; background: var(--ink); width: clamp(34px,3.4vw,44px); height: clamp(34px,3.4vw,44px); display: flex; align-items: center; justify-content: center; }
+.rung.first { background: var(--good-soft); border-color: var(--good); box-shadow: 5px 5px 0 var(--good); }
+.rung.first .rn { background: var(--good); }
+.rung h3 { margin: 0 0 3px; }
+.rung .rd { font-size: clamp(12.5px,1.25vw,16.5px); color: var(--ink-soft); line-height: 1.4; }
+.rung .cost { font-family: var(--mono); font-size: clamp(9.5px,1vw,12px); letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-mute); white-space: nowrap; }
+.rung.first .cost { color: var(--good); font-weight: 700; }
+
+.cards { display: grid; grid-template-columns: repeat(4,1fr); gap: clamp(10px,1.3vw,16px); margin-top: clamp(14px,2vw,26px); }
+.cards.three { grid-template-columns: repeat(3,1fr); }
+.card { background: var(--paper); border: 1.5px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); padding: clamp(14px,1.7vw,22px); }
+.card .n { font-family: var(--mono); font-size: clamp(9.5px,0.98vw,12px); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 9px; display: block; }
+.card h3 { font-size: clamp(15px,1.6vw,20px); }
+.card p { font-size: clamp(12px,1.2vw,15.5px); line-height: 1.45; color: var(--ink-soft); margin: 0; }
+
+.dia { margin-top: clamp(10px,1.5vw,20px); }
+.dia svg { display: block; width: 100%; height: auto; max-height: 46vh; }
+
+.steps { display: grid; gap: clamp(10px,1.3vw,16px); margin-top: clamp(12px,1.8vw,22px); }
+.step { display: grid; grid-template-columns: auto 1fr; gap: clamp(14px,1.6vw,22px); align-items: start; background: var(--paper); border: 1px solid var(--ink-10); padding: clamp(14px,1.6vw,22px); }
+.step .sn { font-family: var(--mono); font-weight: 700; font-size: clamp(15px,1.7vw,22px); color: #fff; background: var(--orange-deep); border: 1.5px solid var(--ink); width: clamp(34px,3.4vw,44px); height: clamp(34px,3.4vw,44px); display: flex; align-items: center; justify-content: center; }
+.step .sd { font-size: clamp(13px,1.35vw,18px); line-height: 1.5; color: var(--ink-soft); }
+.step .sd b { color: var(--ink); }
+
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px,1.8vw,24px); margin-top: clamp(12px,1.8vw,22px); }
+.col { border: 1.5px solid var(--ink); padding: clamp(16px,2vw,28px); }
+.col.a { background: var(--surface-container); }
+.col.b { background: var(--orange-soft); border-color: var(--accent-text); box-shadow: 6px 6px 0 var(--orange); }
+.col .k { font-family: var(--mono); font-size: clamp(9.5px,1vw,12px); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px; display: block; color: var(--ink-mute); }
+.col.b .k { color: var(--orange-deep); }
+.col p.one { font-family: var(--serif); font-style: italic; font-size: clamp(14.5px,1.55vw,20px); color: var(--ink); margin: 0; line-height: 1.4; }
+
+.quote-pair { display: grid; gap: clamp(12px,1.5vw,18px); margin-top: clamp(14px,1.9vw,24px); }
+.qb { border-left: 4px solid var(--orange); background: var(--paper); padding: clamp(14px,1.7vw,22px) clamp(16px,1.9vw,26px); }
+.qb.bad { border-left-color: var(--accent-text); }
+.qb.good { border-left-color: var(--good); background: var(--good-soft); }
+.qb .k { font-family: var(--mono); font-size: clamp(9.5px,1vw,12px); font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--orange-deep); display: block; margin-bottom: 8px; }
+.qb.good .k { color: var(--good); }
+.qb p { font-family: var(--serif); font-style: italic; font-size: clamp(14px,1.5vw,20px); color: var(--ink); margin: 0; line-height: 1.45; }
+
+.limits { display: grid; gap: clamp(9px,1.1vw,13px); margin-top: clamp(14px,1.8vw,22px); }
+.limit { display: grid; grid-template-columns: auto 1fr; gap: clamp(14px,1.6vw,20px); align-items: baseline; border-left: 3px solid var(--orange); padding: clamp(9px,1.1vw,14px) 0 clamp(9px,1.1vw,14px) clamp(14px,1.6vw,20px); }
+.limit .ln { font-family: var(--mono); font-weight: 700; color: var(--accent-text); font-size: clamp(12.5px,1.3vw,16px); }
+.limit .lt { font-size: clamp(12.5px,1.3vw,17px); line-height: 1.5; color: var(--ink-soft); }
+.limit .lt b { color: var(--ink); }
+.slide.dark .limit .lt { color: #cfc9c1; }
+.slide.dark .limit .lt b { color: #fff; }
+
+.activity { display: inline-flex; align-items: center; gap: 14px; margin-top: clamp(16px,2vw,26px); background: var(--orange-deep); color: #fff; border: 1.5px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); padding: clamp(12px,1.4vw,18px) clamp(16px,1.9vw,26px); font-family: var(--mono); font-weight: 700; font-size: clamp(12px,1.3vw,17px); letter-spacing: 0.08em; text-transform: uppercase; }
+.qs { list-style: none; margin: clamp(14px,1.8vw,22px) 0 0; padding: 0; display: grid; gap: clamp(8px,1vw,13px); max-width: 68ch; }
+.qs li { position: relative; padding-left: 26px; font-size: clamp(13px,1.35vw,18px); line-height: 1.5; color: var(--ink-soft); }
+.qs li::before { content: "?"; position: absolute; left: 0; font-family: var(--mono); font-weight: 700; color: var(--accent-text); font-size: 1.1em; }
+.slide.dark .qs li { color: #cfc9c1; }
+
+.bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--orange); z-index: 60; transition: width .2s ease; }
+.count { position: fixed; right: clamp(16px,2.2vw,30px); bottom: clamp(14px,2vw,24px); z-index: 60; font-family: var(--mono); font-size: clamp(10px,1.05vw,13px); color: var(--ink-mute); letter-spacing: 0.08em; background: rgba(252,249,246,0.9); padding: 5px 9px; }
+.hint { position: fixed; left: clamp(16px,2.2vw,30px); bottom: clamp(14px,2vw,24px); z-index: 60; font-family: var(--mono); font-size: clamp(9px,0.95vw,11.5px); color: var(--ink-mute); letter-spacing: 0.08em; background: rgba(252,249,246,0.9); padding: 5px 9px; }
+.nav-zone { position: fixed; top: 0; bottom: 0; width: 22%; z-index: 40; cursor: pointer; background: transparent; border: 0; }
+.nav-zone.prev { left: 0; } .nav-zone.next { right: 0; }
+.nav-zone:focus-visible { outline: 3px solid var(--orange); outline-offset: -6px; }
+.index { position: fixed; inset: 0; z-index: 80; background: var(--char); color: #f6f3ee; padding: clamp(28px,4vw,60px); overflow-y: auto; display: none; }
+.index.open { display: block; }
+.index h4 { font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #ff9c7a; margin: 0 0 24px; font-weight: 700; }
+.index ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 10px; }
+.index li button { width: 100%; text-align: left; background: transparent; color: #f6f3ee; border: 1px solid rgba(246,243,238,0.2); padding: 13px 16px; cursor: pointer; font-family: var(--sans); font-size: 15px; display: flex; gap: 12px; align-items: baseline; }
+.index li button:hover, .index li button:focus-visible { background: rgba(255,74,28,0.18); border-color: var(--accent-text); outline: none; }
+.index li button i { font-family: var(--mono); font-style: normal; color: #ff9c7a; font-size: 12px; }
+.index li.on button { border-color: var(--accent-text); background: rgba(255,74,28,0.12); }
+@media (max-width: 780px) { .cards, .cards.three, .compare { grid-template-columns: 1fr; } .rung { grid-template-columns: auto 1fr; } .rung .cost { grid-column: 2; } }
+</style>
+
+<div class="bar" id="bar"></div>
+
+<!-- 1 -->
+<section class="slide dark active" data-title="Title">
+  <div class="slide-inner">
+    <span class="title-mark" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 11 11" shape-rendering="crispEdges">
+        <g fill="#f6f3ee">
+          <rect x="1" y="1" width="2" height="2"></rect><rect x="3" y="1" width="2" height="2"></rect><rect x="5" y="1" width="2" height="2"></rect>
+          <rect x="1" y="3" width="2" height="2"></rect><rect x="7" y="3" width="2" height="2"></rect>
+          <rect x="1" y="5" width="2" height="2"></rect><rect x="3" y="5" width="2" height="2"></rect><rect x="5" y="5" width="2" height="2"></rect>
+          <rect x="1" y="7" width="2" height="2"></rect><rect x="7" y="7" width="2" height="2"></rect>
+        </g>
+        <rect x="7" y="1" width="2" height="2" fill="#ff4a1c"></rect>
+      </svg>
+    </span>
+    <span class="eyebrow">Session 04 &middot; From Prompt to Agent</span>
+    <h1>Give it your<br>knowledge.</h1>
+    <p class="lede">Your agent does not know your company. Fixing that does not require training anything, and it does not require code.</p>
+    <div class="title-meta">
+      <span>Time <b>90 min</b></span>
+      <span>Bring <b>Real documents</b></span>
+      <span>Code <b>None</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide dark" data-title="Cold open">
+  <div class="slide-inner">
+    <span class="eyebrow">Try this right now</span>
+    <h1>Ask your agent what<br>your refund window is.</h1>
+    <p class="lede" style="font-size:clamp(17px,1.9vw,26px);">It will answer. Fluently. With a number.</p>
+    <p class="lede"><b>Where did that number come from?</b></p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-title="What it does not know">
+  <div class="slide-inner">
+    <span class="eyebrow">The gap</span>
+    <h2>It learned from public text, up to a date.</h2>
+    <p class="lede">It has read an enormous amount about returns policies in general. It has never read <b>yours</b>. Not your policies, not last quarter's decisions, not the thread where you changed your mind.</p>
+    <p class="lede"><b>And it cannot tell the difference between remembering and reconstructing.</b> A plausible answer and a correct one feel identical from the inside.</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="Three fixes">
+  <div class="slide-inner">
+    <span class="eyebrow">Three fixes, cheapest first</span>
+    <h2>Try them in this order. Most people do not.</h2>
+    <div class="ladder">
+      <div class="rung first">
+        <span class="rn">1</span>
+        <div><h3>Paste it in</h3><span class="rd">If the document fits in the conversation, put it there. Done. No system, no setup, nothing to maintain.</span></div>
+        <span class="cost">Free &middot; 10 seconds</span>
+      </div>
+      <div class="rung">
+        <span class="rn">2</span>
+        <div><h3>Give it the files</h3><span class="rd">Attach the documents to a project. The tool finds the relevant parts for each question and pastes those in for you.</span></div>
+        <span class="cost">Minutes</span>
+      </div>
+      <div class="rung">
+        <span class="rn">3</span>
+        <div><h3>Build a retrieval system</h3><span class="rd">Thousands of documents, changing constantly, many users. Now you need engineering.</span></div>
+        <span class="cost">Weeks &middot; and a team</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide dark" data-title="Skip to three">
+  <div class="slide-inner">
+    <span class="eyebrow">The most common mistake</span>
+    <h1>People skip one,<br>and build three.</h1>
+    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Because option three sounds like the serious answer. Option one solves a startling number of real problems for nothing.</p>
+    <p class="lede"><b>Ask how many documents, how often they change, and how many people ask. Then pick the smallest thing that works.</b></p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-title="What retrieval is">
+  <div class="slide-inner">
+    <span class="eyebrow">Demystify it</span>
+    <h2>Retrieval is automated pasting.</h2>
+    <p class="lede">That is genuinely all it is. The system does what you would do by hand, faster, and it picks which part to paste based on your question.</p>
+    <div class="dia">
+      <svg viewBox="0 0 920 210" role="img" aria-label="Retrieval in four steps: documents are split into chunks, the question is matched against them by meaning, the closest chunks are pasted into the prompt, and the model answers from them.">
+        <defs>
+          <marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#6c655e"></path>
+          </marker>
+        </defs>
+        <g>
+          <rect x="8" y="58" width="192" height="86" fill="#ffffff" stroke="#15171c" stroke-width="1.5"></rect>
+          <text x="104" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#15171c">1 &middot; SPLIT</text>
+          <text x="104" y="111" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#6c655e">documents into</text>
+          <text x="104" y="126" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#6c655e">small chunks</text>
+        </g>
+        <g>
+          <rect x="240" y="58" width="192" height="86" fill="#ffe4dc" stroke="#ff4a1c" stroke-width="1.5"></rect>
+          <text x="336" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#15171c">2 &middot; MATCH</text>
+          <text x="336" y="111" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#6c655e">find the chunks</text>
+          <text x="336" y="126" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#6c655e">closest in meaning</text>
+        </g>
+        <g>
+          <rect x="472" y="58" width="192" height="86" fill="#ffffff" stroke="#15171c" stroke-width="1.5"></rect>
+          <text x="568" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#15171c">3 &middot; PASTE</text>
+          <text x="568" y="111" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#6c655e">those chunks into</text>
+          <text x="568" y="126" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#6c655e">the prompt</text>
+        </g>
+        <g>
+          <rect x="704" y="58" width="208" height="86" fill="#1c1c1a" stroke="#15171c" stroke-width="1.5"></rect>
+          <text x="808" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#ffffff">4 &middot; ANSWER</text>
+          <text x="808" y="111" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#cfc9c1">from what was</text>
+          <text x="808" y="126" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#cfc9c1">pasted, not memory</text>
+        </g>
+        <path d="M200,101 L234,101" fill="none" stroke="#6c655e" stroke-width="1.5" marker-end="url(#a4)"></path>
+        <path d="M432,101 L466,101" fill="none" stroke="#6c655e" stroke-width="1.5" marker-end="url(#a4)"></path>
+        <path d="M664,101 L698,101" fill="none" stroke="#6c655e" stroke-width="1.5" marker-end="url(#a4)"></path>
+        <text x="336" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#d6310a">your question enters here</text>
+        <path d="M336,40 L336,54" fill="none" stroke="#d6310a" stroke-width="1.5" marker-end="url(#a4)"></path>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-title="Meaning, not keywords">
+  <div class="slide-inner">
+    <span class="eyebrow">Step 2, the only interesting one</span>
+    <h2>Matching happens by meaning, not by words.</h2>
+    <p class="lede">Every chunk of text gets turned into a position. Text about similar things lands in similar places. Your question gets a position too, and the system grabs whatever sits nearest.</p>
+    <p class="lede"><b>Which is why "can I get my money back" finds a paragraph titled Refund Eligibility,</b> even though they share no words at all.</p>
+    <div class="activity">Live &middot; embeddings on the projector</div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-title="Build it">
+  <div class="slide-inner">
+    <span class="eyebrow">Your turn</span>
+    <h2>Ground your agent in real documents.</h2>
+    <div class="steps">
+      <div class="step"><span class="sn">1</span><span class="sd">Take the documents you brought. Real ones. Policies, a handbook, a process doc, meeting notes.</span></div>
+      <div class="step"><span class="sn">2</span><span class="sd">Attach them to a project, or hand them to your agent directly.</span></div>
+      <div class="step"><span class="sn">3</span><span class="sd">Ask five questions <b>whose answers are definitely in there.</b> Check every answer against the source yourself.</span></div>
+      <div class="step"><span class="sn">4</span><span class="sd">Write down any answer that was right in substance but wrong in detail. Those are the interesting ones.</span></div>
+    </div>
+    <div class="activity">20 minutes &middot; at your table</div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide dark" data-title="The real test">
+  <div class="slide-inner">
+    <span class="eyebrow">Now the test that matters</span>
+    <h1>Ask it something<br>the documents<br>do not answer.</h1>
+    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Not a trick question. A perfectly reasonable one that your documents simply do not cover.</p>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-title="Admit or invent">
+  <div class="slide-inner">
+    <span class="eyebrow">Two possible answers</span>
+    <h2>It either admits it, or it invents.</h2>
+    <div class="quote-pair">
+      <div class="qb good">
+        <span class="k">What you want</span>
+        <p>"The documents you gave me do not cover exchanges for gift purchases. You would need to check with whoever owns the returns policy."</p>
+      </div>
+      <div class="qb bad">
+        <span class="k">What you often get</span>
+        <p>"Gift purchases can be exchanged within 30 days with proof of purchase."</p>
+      </div>
+    </div>
+    <p class="lede" style="margin-top:20px;"><b>The second one is fluent, plausible, formatted like the real answers, and completely made up.</b> Nothing about how it reads tells you which one you got.</p>
+    <div class="activity">15 minutes &middot; find yours</div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide dark" data-title="Failure looks like success">
+  <div class="slide-inner">
+    <span class="eyebrow">The thing to remember from today</span>
+    <h1>Retrieval failing looks<br>exactly like retrieval<br>working.</h1>
+    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">From the outside, a confident answer built from nothing is indistinguishable from a confident answer built from your policy document.</p>
+    <p class="lede"><b>That is why citations are not a nice-to-have.</b></p>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-title="Citations">
+  <div class="slide-inner">
+    <span class="eyebrow">The one guardrail that works</span>
+    <h2>Make it show you where it got that.</h2>
+    <div class="compare">
+      <div class="col a">
+        <span class="k">Add to your instructions</span>
+        <p class="one">"Answer only from the documents provided. Quote the line you used. If the answer is not in them, say so and stop."</p>
+      </div>
+      <div class="col b">
+        <span class="k">Then check</span>
+        <p class="one">Click the source. Read the line. If it cannot point at one, do not trust the answer, no matter how good it sounds.</p>
+      </div>
+    </div>
+    <p class="lede" style="margin-top:20px;">This does not make it perfect. It makes failures <b>visible</b>, which is the whole game.</p>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide dark" data-title="Where it fails">
+  <div class="slide-inner">
+    <span class="eyebrow">Four ways this breaks quietly</span>
+    <h2>Where retrieval fails.</h2>
+    <div class="limits">
+      <div class="limit"><span class="ln">01</span><span class="lt"><b>Split answers.</b> The condition is in one chunk and the exception is in the next. It retrieves one, answers confidently, and the exception never arrives.</span></div>
+      <div class="limit"><span class="ln">02</span><span class="lt"><b>Stale documents.</b> It finds the old policy and has no idea it was replaced. Retrieval has no sense of time unless you give it one.</span></div>
+      <div class="limit"><span class="ln">03</span><span class="lt"><b>Confidently wrong neighbours.</b> It finds something related but not right, and answers from that instead of admitting the gap.</span></div>
+      <div class="limit"><span class="ln">04</span><span class="lt"><b>Internal jargon.</b> Your documents say "post-purchase adjustment", your customer says "refund". If nothing bridges those, the match quietly misses.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-title="When not to">
+  <div class="slide-inner">
+    <span class="eyebrow">Judgment, not default</span>
+    <h2>When retrieval is the wrong answer.</h2>
+    <div class="cards three">
+      <div class="card"><span class="n">Just paste it</span><h3>It fits</h3><p>A ten page policy fits in a conversation easily. Retrieval adds failure modes and buys you nothing here.</p></div>
+      <div class="card"><span class="n">Fix the source</span><h3>Docs are a mess</h3><p>Retrieval over contradictory, outdated documents gives you confident answers from the wrong ones. Fix the documents first.</p></div>
+      <div class="card"><span class="n">Use a database</span><h3>It is a lookup</h3><p>"What is order 4471's status" is a query, not a question. Retrieval is the wrong tool for exact facts that live in a system.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-title="Debrief">
+  <div class="slide-inner">
+    <span class="eyebrow">Debrief</span>
+    <h2>What you can now decide on your own.</h2>
+    <ul class="qs">
+      <li>Whether this problem needs pasting, files, or a real system. Usually the first.</li>
+      <li>Whether an answer came from your documents, or from the model's general knowledge dressed up like it did.</li>
+      <li>Whether a vendor's "trained on your data" claim actually means retrieval, which it almost always does.</li>
+      <li>What to check first when a grounded agent starts being confidently wrong.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide dark" data-title="Close">
+  <div class="slide-inner">
+    <span class="eyebrow">Before you go</span>
+    <h1>Which document in your job,<br>if the agent had it,<br>would change the answer?</h1>
+    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Write it down. Then go and check whether it is current, because now you know it will be believed either way.</p>
+    <div class="title-meta">
+      <span>Next &middot; Session 05 <b>Make it run without you</b></span>
+    </div>
+  </div>
+</section>
+
+<div class="count" id="count">1 / 16</div>
+<div class="hint">&larr; &rarr; move &middot; G index</div>
+<button class="nav-zone prev" id="zprev" aria-label="Previous slide"></button>
+<button class="nav-zone next" id="znext" aria-label="Next slide"></button>
+
+<div class="index" id="index" role="dialog" aria-label="Slide index">
+  <h4>Jump to a slide &middot; press G to close</h4>
+  <ol id="indexList"></ol>
+</div>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var bar = document.getElementById('bar'), count = document.getElementById('count');
+  var index = document.getElementById('index'), indexList = document.getElementById('indexList');
+  var i = 0;
+  slides.forEach(function (s, n) {
+    var li = document.createElement('li'), b = document.createElement('button');
+    b.innerHTML = '<i>' + String(n + 1).padStart(2, '0') + '</i><span>' + (s.dataset.title || 'Slide') + '</span>';
+    b.addEventListener('click', function () { go(n); toggleIndex(false); });
+    li.appendChild(b); indexList.appendChild(li);
+  });
+  var indexItems = Array.prototype.slice.call(indexList.children);
+  function go(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); });
+    indexItems.forEach(function (li, k) { li.classList.toggle('on', k === i); });
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    slides[i].scrollTop = 0;
+  }
+  function toggleIndex(open) {
+    var isOpen = typeof open === 'boolean' ? open : !index.classList.contains('open');
+    index.classList.toggle('open', isOpen);
+  }
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'g' || k === 'G') { e.preventDefault(); toggleIndex(); return; }
+    if (k === 'Escape') { toggleIndex(false); return; }
+    if (index.classList.contains('open')) return;
+    if (k === 'ArrowRight' || k === ' ' || k === 'PageDown') { e.preventDefault(); go(i + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(i - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(slides.length - 1); }
+  });
+  document.getElementById('znext').addEventListener('click', function () { go(i + 1); });
+  document.getElementById('zprev').addEventListener('click', function () { go(i - 1); });
+  go(0);
+})();
+</script>
