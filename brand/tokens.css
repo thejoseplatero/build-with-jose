@@ -1,0 +1,147 @@
+/* ============================================================
+   Build with Jose — design tokens
+   Single source of truth. Import this; do not retype values.
+
+   <link rel="stylesheet" href="/brand/tokens.css">
+
+   Last reconciled: 2026-09-05
+   ============================================================ */
+
+/* @sync:start */
+:root {
+
+  /* ---- LIGHT GROUND (site + decks default) ---- */
+  --surface:            #fcf9f6;  /* page background, the warm cream */
+  --surface-low:        #f6f3f0;  /* barely-there recess */
+  --surface-container:  #f0edea;  /* filled blocks, table headers, inactive states */
+  --surface-high:       #eae8e5;  /* the deepest light step */
+  --paper:              #ffffff;  /* cards and anything that must read as "on top" */
+
+  /* ---- INK ON LIGHT ---- */
+  --ink:                #15171c;  /* body text, borders, the near-black */
+  --ink-soft:           #3d3a36;  /* secondary text, long-form paragraphs */
+  --ink-mute:           #6c655e;  /* labels, captions, the quiet tier */
+  --ink-10:  rgba(21,23,28,0.10); /* hairline dividers */
+  --ink-06:  rgba(21,23,28,0.06); /* ghost-button hover fill */
+  --ink-20:            #d8d2ca;  /* heavier hairline, was a magic fallback */
+
+  /* ---- DARK GROUND ---- */
+  --char:               #1c1c1a;  /* dark sections, deck slides, code blocks */
+  --char-2:             #26251f;  /* a raised block on top of --char */
+  --char-line: rgba(255,255,255,0.10);
+  --char-video:         #1a1b19;  /* social VIDEO exports only, see design-system.md */
+
+  /* ---- INK ON DARK ----
+     These were used ~35 times as raw hex across the site with no names,
+     which is why dark sections drift. Use the tokens. */
+  --ink-inverse:        #f6f3ee;  /* headings and body on a dark ground */
+  --ink-inverse-soft:   #cfc9c1;  /* paragraphs on dark */
+  --ink-inverse-mute:   #9a9287;  /* captions and labels on dark */
+
+  /* ---- ACCENT ----
+     One accent. There is no second brand color. */
+  --orange:             #ff4a1c;  /* the accent. buttons, eyebrows, rules */
+  --orange-deep:        #d6310a;  /* accent text on light, for contrast */
+  --orange-soft:        #ffe4dc;  /* accent fill behind text */
+  --orange-on-dark:     #ff9c7a;  /* the accent, legible on --char */
+
+  /* Accent used as TEXT. Measured: --orange on --surface is 3.20:1, which
+     fails WCAG AA for anything under 24px. This token carries the passing
+     value and flips automatically on dark grounds (see the scope block
+     below). Use it for any orange text. Keep --orange for fills, rules,
+     borders and shadows, where contrast rules do not apply. */
+  --accent-text:        var(--orange-deep);  /* 4.65:1 on --surface */
+
+  /* ---- SEMANTIC ----
+     Separate from the accent, and only for meaning. Never decoration. */
+  --good:               #1f6f4a;
+  --good-soft:          #e0f0e7;
+  --good-on-dark:       #6fc79b;
+
+  /* ---- TYPE ---- */
+  --serif: "Literata", "Iowan Old Style", Georgia, serif;         /* display */
+  --sans:  "Hanken Grotesk", -apple-system, system-ui, sans-serif; /* body */
+  --mono:  "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace; /* labels, data */
+
+  /* ---- SIGNATURE ----
+     This is what makes it look like Build with Jose. Not the colors. */
+  --border:        1.5px solid var(--ink);  /* hard, dark, unapologetic */
+  --shadow:        4px 4px 0 var(--ink);    /* solid offset. never blurred */
+  --shadow-hover:  6px 6px 0 var(--ink);
+  --shadow-accent: 8px 8px 0 var(--orange); /* for the one thing on the page */
+  --radius:        0;                        /* square. always. */
+
+  /* ---- RUNTIME SLOTS ----
+     Deliberately NOT defined here. Each is read with a fallback and set at
+     runtime, so defining them would break the thing that sets them.
+       --brandc   per-client brand color in the Target Employer mockups,
+                  read as var(--brandc, #2743d0)
+       --dwell    animation dwell time, set by JS, read as var(--dwell, 3200ms)
+     ---- */
+
+  /* ---- LAYOUT ---- */
+  --max:      1180px;  /* site */
+  --max-read: 68ch;    /* anything long-form */
+}
+
+/* Any container painted with a dark ground flips the text accent.
+   --orange-deep on --char is only 3.50:1; --orange-on-dark is 8.36:1. */
+.dark, section.dark, .slide.dark,
+.dark-section, .dark-grid, .dark-head,
+.xin, .egg-card, .void-band, .loop-kit {
+  --accent-text: var(--orange-on-dark);
+}
+/* @sync:end */
+
+/* ============================================================
+   MEDIUM: SITE
+   Light ground, scrolls, has hover states and links.
+   ============================================================ */
+
+/* ============================================================
+   MEDIUM: DECK
+   Committed single-theme so projection is identical everywhere.
+   Do NOT add a dark-mode block to a deck.
+   ============================================================ */
+.is-deck {
+  --deck-h1: clamp(38px, 6.4vw, 78px);
+  --deck-h2: clamp(28px, 4.4vw, 54px);
+  --deck-body: clamp(16px, 1.65vw, 22px);
+  --deck-eyebrow: clamp(10px, 1.05vw, 13px);
+}
+
+/* ============================================================
+   MEDIUM: SOCIAL
+   Fixed canvas, no interaction, must survive a thumbnail.
+   Type floor is much higher: nothing below 28px on a 1080 canvas.
+   ============================================================ */
+.is-social {
+  --social-w: 1080px;
+  --social-h-feed: 1350px;   /* 4:5, LinkedIn + IG feed */
+  --social-h-reel: 1920px;   /* 9:16, IG Reels, built native not cropped */
+  --social-safe: 96px;       /* keep all text inside this margin */
+  --social-min-type: 28px;   /* absolute floor at 1080 wide */
+}
+
+/* ============================================================
+   OPTIONAL DARK MODE — site only, never decks.
+   ============================================================ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]).allows-dark {
+    --surface: #14130f;
+    --surface-low: #191712;
+    --surface-container: #1e1c18;
+    --surface-high: #232019;
+    --paper: #1c1a16;
+    --ink: #f6f3ee;
+    --ink-soft: #d8d2c8;
+    --ink-mute: #9a9287;
+    --ink-10: rgba(246,243,238,0.14);
+    --ink-06: rgba(246,243,238,0.07);
+    --orange: #ff6a3f;
+    --orange-deep: #ff8a63;
+    --orange-soft: #3a1d13;
+    --good: #6fc79b;
+    --good-soft: #16281f;
+  }
+}

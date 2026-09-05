@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Adobe Campaign v7 to v8</title>
+<style>
+/* @tokens:start — generated from brand/tokens.css. Do not edit by hand. */
+:root {
+
+  /* ---- LIGHT GROUND (site + decks default) ---- */
+  --surface:            #fcf9f6;  /* page background, the warm cream */
+  --surface-low:        #f6f3f0;  /* barely-there recess */
+  --surface-container:  #f0edea;  /* filled blocks, table headers, inactive states */
+  --surface-high:       #eae8e5;  /* the deepest light step */
+  --paper:              #ffffff;  /* cards and anything that must read as "on top" */
+
+  /* ---- INK ON LIGHT ---- */
+  --ink:                #15171c;  /* body text, borders, the near-black */
+  --ink-soft:           #3d3a36;  /* secondary text, long-form paragraphs */
+  --ink-mute:           #6c655e;  /* labels, captions, the quiet tier */
+  --ink-10:  rgba(21,23,28,0.10); /* hairline dividers */
+  --ink-06:  rgba(21,23,28,0.06); /* ghost-button hover fill */
+  --ink-20:            #d8d2ca;  /* heavier hairline, was a magic fallback */
+
+  /* ---- DARK GROUND ---- */
+  --char:               #1c1c1a;  /* dark sections, deck slides, code blocks */
+  --char-2:             #26251f;  /* a raised block on top of --char */
+  --char-line: rgba(255,255,255,0.10);
+  --char-video:         #1a1b19;  /* social VIDEO exports only, see design-system.md */
+
+  /* ---- INK ON DARK ----
+     These were used ~35 times as raw hex across the site with no names,
+     which is why dark sections drift. Use the tokens. */
+  --ink-inverse:        #f6f3ee;  /* headings and body on a dark ground */
+  --ink-inverse-soft:   #cfc9c1;  /* paragraphs on dark */
+  --ink-inverse-mute:   #9a9287;  /* captions and labels on dark */
+
+  /* ---- ACCENT ----
+     One accent. There is no second brand color. */
+  --orange:             #ff4a1c;  /* the accent. buttons, eyebrows, rules */
+  --orange-deep:        #d6310a;  /* accent text on light, for contrast */
+  --orange-soft:        #ffe4dc;  /* accent fill behind text */
+  --orange-on-dark:     #ff9c7a;  /* the accent, legible on --char */
+
+  /* Accent used as TEXT. Measured: --orange on --surface is 3.20:1, which
+     fails WCAG AA for anything under 24px. This token carries the passing
+     value and flips automatically on dark grounds (see the scope block
+     below). Use it for any orange text. Keep --orange for fills, rules,
+     borders and shadows, where contrast rules do not apply. */
+  --accent-text:        var(--orange-deep);  /* 4.65:1 on --surface */
+
+  /* ---- SEMANTIC ----
+     Separate from the accent, and only for meaning. Never decoration. */
+  --good:               #1f6f4a;
+  --good-soft:          #e0f0e7;
+  --good-on-dark:       #6fc79b;
+
+  /* ---- TYPE ---- */
+  --serif: "Literata", "Iowan Old Style", Georgia, serif;         /* display */
+  --sans:  "Hanken Grotesk", -apple-system, system-ui, sans-serif; /* body */
+  --mono:  "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace; /* labels, data */
+
+  /* ---- SIGNATURE ----
+     This is what makes it look like Build with Jose. Not the colors. */
+  --border:        1.5px solid var(--ink);  /* hard, dark, unapologetic */
+  --shadow:        4px 4px 0 var(--ink);    /* solid offset. never blurred */
+  --shadow-hover:  6px 6px 0 var(--ink);
+  --shadow-accent: 8px 8px 0 var(--orange); /* for the one thing on the page */
+  --radius:        0;                        /* square. always. */
+
+  /* ---- RUNTIME SLOTS ----
+     Deliberately NOT defined here. Each is read with a fallback and set at
+     runtime, so defining them would break the thing that sets them.
+       --brandc   per-client brand color in the Target Employer mockups,
+                  read as var(--brandc, #2743d0)
+       --dwell    animation dwell time, set by JS, read as var(--dwell, 3200ms)
+     ---- */
+
+  /* ---- LAYOUT ---- */
+  --max:      1180px;  /* site */
+  --max-read: 68ch;    /* anything long-form */
+}
+
+/* Any container painted with a dark ground flips the text accent.
+   --orange-deep on --char is only 3.50:1; --orange-on-dark is 8.36:1. */
+.dark, section.dark, .slide.dark,
+.dark-section, .dark-grid, .dark-head,
+.xin, .egg-card, .void-band, .loop-kit {
+  --accent-text: var(--orange-on-dark);
+}
+/* @tokens:end */
+
+/* page-specific. hand-edited, kept across syncs. */
+:root {
+    --red: #b31217;
+}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#f4f4f4;font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+  .stage{padding:24px}
+  .slide{width:1600px;height:900px;margin:0 auto;background:#fff;
+         box-shadow:0 6px 30px rgba(0,0,0,.15);padding:60px 72px}
+  .kicker{font-family:"Courier New",monospace;font-weight:700;font-size:15px;letter-spacing:.3em;
+          color:var(--red);margin:0 0 20px 0}
+  .kicker mark{background:#ffec3d;color:var(--red);padding:0 2px}
+  h1{font-size:46px;line-height:1.1;margin:0 0 44px 0;letter-spacing:-.5px}
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:37px}
+  .card{border:3px solid var(--ink);border-top:16px solid var(--red);padding:30px 32px 34px 32px;
+        box-shadow:7px 7px 0 rgba(179,18,23,.18)}
+  .card h2{font-size:23px;line-height:1.25;margin:0 0 26px 0}
+  .card ul{list-style:none;margin:0;padding:0}
+  .card li{font-size:17px;line-height:1.4;margin:0 0 15px 0;padding-left:26px;position:relative}
+  .card li:last-child{margin-bottom:0}
+  .card li:before{content:"";position:absolute;left:0;top:6px;width:10px;height:10px;background:var(--red)}
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="slide">
+  <p class="kicker">ADOBE CAMPAIGN CLASSIC <mark>V7 TO V8</mark></p>
+  <h1>Adobe ends support for v7 in March 2027</h1>
+  <div class="cols">
+    <div class="card">
+      <h2>Covered by the Deloitte SOW, co-delivered</h2>
+      <ul>
+        <li>Objective 1: align on migration outcomes, priorities, decision criteria and success metrics</li>
+        <li>Objective 2: assess the v7 environment, migration dependencies, campaign processes, data readiness and governance</li>
+        <li>Output is a gap list that sizes the build</li>
+        <li>Co-delivery, so martech and ops teams build v8 knowledge instead of receiving a handover</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>The migration itself, goes to RFP</h2>
+      <ul>
+        <li>Database cleanup to stay under 30 million active profiles, cost risk being assessed</li>
+        <li>Remediate workflows, data schemas, email templates and integrations</li>
+        <li>Move v7 Postgres to v8 Postgres, Classic tier retained</li>
+        <li>Test and cut over with Campaign Operations: regression, side by side, deliverability, performance, UAT, rehearsal with rollback</li>
+        <li>Unlocks: real time and triggered campaigns that v7 makes slow or manual</li>
+        <li>Unlocks: browser based campaign building, richer push and SMS, native Real-Time CDP integration</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>What it costs us to wait</h2>
+      <ul>
+        <li>After March 2027 Adobe stops fixes, security updates and support tickets</li>
+        <li>v7 keeps running and keeps sending, but unpatched and unsupported</li>
+        <li>We stop building new campaign types and email template features on v7</li>
+        <li>Database cleanup still required, or Adobe bills the overage</li>
+        <li>Cover past March 2027 means paying Adobe for extended support</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+</body>
+</html>

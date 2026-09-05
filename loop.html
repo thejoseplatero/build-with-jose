@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A room for product and design leaders who want to see how Jose actually thinks, not a polished version of it. 1-2 live calls a month, everything else async. Capped at 50 members.">
+<title>The Practitioner Loop, by Jose Platero</title>
+<link rel="canonical" href="https://joseplatero.com/loop/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joseplatero.com/loop/">
+<meta property="og:title" content="The Practitioner Loop">
+<meta property="og:description" content="A room for product and design leaders who want to see how Jose actually thinks, not a polished version of it.">
+<meta property="og:site_name" content="The Practitioner Loop">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* @tokens:start — generated from brand/tokens.css. Do not edit by hand. */
+:root {
+
+  /* ---- LIGHT GROUND (site + decks default) ---- */
+  --surface:            #fcf9f6;  /* page background, the warm cream */
+  --surface-low:        #f6f3f0;  /* barely-there recess */
+  --surface-container:  #f0edea;  /* filled blocks, table headers, inactive states */
+  --surface-high:       #eae8e5;  /* the deepest light step */
+  --paper:              #ffffff;  /* cards and anything that must read as "on top" */
+
+  /* ---- INK ON LIGHT ---- */
+  --ink:                #15171c;  /* body text, borders, the near-black */
+  --ink-soft:           #3d3a36;  /* secondary text, long-form paragraphs */
+  --ink-mute:           #6c655e;  /* labels, captions, the quiet tier */
+  --ink-10:  rgba(21,23,28,0.10); /* hairline dividers */
+  --ink-06:  rgba(21,23,28,0.06); /* ghost-button hover fill */
+  --ink-20:            #d8d2ca;  /* heavier hairline, was a magic fallback */
+
+  /* ---- DARK GROUND ---- */
+  --char:               #1c1c1a;  /* dark sections, deck slides, code blocks */
+  --char-2:             #26251f;  /* a raised block on top of --char */
+  --char-line: rgba(255,255,255,0.10);
+  --char-video:         #1a1b19;  /* social VIDEO exports only, see design-system.md */
+
+  /* ---- INK ON DARK ----
+     These were used ~35 times as raw hex across the site with no names,
+     which is why dark sections drift. Use the tokens. */
+  --ink-inverse:        #f6f3ee;  /* headings and body on a dark ground */
+  --ink-inverse-soft:   #cfc9c1;  /* paragraphs on dark */
+  --ink-inverse-mute:   #9a9287;  /* captions and labels on dark */
+
+  /* ---- ACCENT ----
+     One accent. There is no second brand color. */
+  --orange:             #ff4a1c;  /* the accent. buttons, eyebrows, rules */
+  --orange-deep:        #d6310a;  /* accent text on light, for contrast */
+  --orange-soft:        #ffe4dc;  /* accent fill behind text */
+  --orange-on-dark:     #ff9c7a;  /* the accent, legible on --char */
+
+  /* Accent used as TEXT. Measured: --orange on --surface is 3.20:1, which
+     fails WCAG AA for anything under 24px. This token carries the passing
+     value and flips automatically on dark grounds (see the scope block
+     below). Use it for any orange text. Keep --orange for fills, rules,
+     borders and shadows, where contrast rules do not apply. */
+  --accent-text:        var(--orange-deep);  /* 4.65:1 on --surface */
+
+  /* ---- SEMANTIC ----
+     Separate from the accent, and only for meaning. Never decoration. */
+  --good:               #1f6f4a;
+  --good-soft:          #e0f0e7;
+  --good-on-dark:       #6fc79b;
+
+  /* ---- TYPE ---- */
+  --serif: "Literata", "Iowan Old Style", Georgia, serif;         /* display */
+  --sans:  "Hanken Grotesk", -apple-system, system-ui, sans-serif; /* body */
+  --mono:  "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace; /* labels, data */
+
+  /* ---- SIGNATURE ----
+     This is what makes it look like Build with Jose. Not the colors. */
+  --border:        1.5px solid var(--ink);  /* hard, dark, unapologetic */
+  --shadow:        4px 4px 0 var(--ink);    /* solid offset. never blurred */
+  --shadow-hover:  6px 6px 0 var(--ink);
+  --shadow-accent: 8px 8px 0 var(--orange); /* for the one thing on the page */
+  --radius:        0;                        /* square. always. */
+
+  /* ---- RUNTIME SLOTS ----
+     Deliberately NOT defined here. Each is read with a fallback and set at
+     runtime, so defining them would break the thing that sets them.
+       --brandc   per-client brand color in the Target Employer mockups,
+                  read as var(--brandc, #2743d0)
+       --dwell    animation dwell time, set by JS, read as var(--dwell, 3200ms)
+     ---- */
+
+  /* ---- LAYOUT ---- */
+  --max:      1180px;  /* site */
+  --max-read: 68ch;    /* anything long-form */
+}
+
+/* Any container painted with a dark ground flips the text accent.
+   --orange-deep on --char is only 3.50:1; --orange-on-dark is 8.36:1. */
+.dark, section.dark, .slide.dark,
+.dark-section, .dark-grid, .dark-head,
+.xin, .egg-card, .void-band, .loop-kit {
+  --accent-text: var(--orange-on-dark);
+}
+/* @tokens:end */
+
+/* page-specific. hand-edited, kept across syncs. */
+:root {
+    --max: 900px;
+}
+* , *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+
+/* header */
+header.top { border-bottom: 1.5px solid var(--ink); background: var(--surface); position: sticky; top: 0; z-index: 20; }
+.top-row { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.brand-mark { display: inline-flex; padding: 6px; border: 1.5px solid var(--ink); background: var(--paper); }
+.brand .stack { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.25; }
+.brand .stack small { display: block; font-weight: 400; color: var(--ink-mute); font-size: 10px; letter-spacing: 0.12em; }
+.back-link { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); text-decoration: none; }
+.back-link:hover { color: var(--accent-text); }
+
+/* buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 15px 26px;
+  background: var(--orange-deep); color: #fff;
+  border: 1.5px solid var(--ink);
+  font-family: var(--mono); font-size: 12.5px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  cursor: pointer; text-decoration: none;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); }
+.btn.block { display: flex; text-align: center; }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: none; }
+.btn.ghost:hover { transform: none; box-shadow: none; background: var(--ink-06); }
+
+/* eyebrow / pill */
+.eyebrow {
+  font-family: var(--mono); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text);
+  display: inline-block; margin-bottom: 14px;
+}
+
+/* hero */
+.hero { padding: 72px 0 56px; }
+.hero h1 {
+  font-family: var(--serif); font-weight: 700;
+  font-size: clamp(34px, 5.5vw, 56px);
+  line-height: 1.06; letter-spacing: -0.01em;
+  margin: 0 0 20px;
+}
+.hero .sub {
+  font-size: clamp(17px, 2vw, 20px); color: var(--ink-soft);
+  max-width: 62ch; line-height: 1.5; margin: 0 0 32px;
+}
+.hero-cta { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.hero-note { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); letter-spacing: 0.04em; margin-top: 14px; }
+
+/* sections */
+section { padding: 56px 0; border-top: 1px solid var(--ink-10); }
+section.dark {
+  background: var(--char); color: #f6f3ee; border-top: none;
+}
+section.dark .ink-title { color: #fff; }
+section.dark p { color: #cfc9c1; }
+h2 {
+  font-family: var(--serif); font-weight: 700;
+  font-size: clamp(26px, 3.5vw, 36px);
+  letter-spacing: -0.01em; line-height: 1.15;
+  margin: 0 0 18px;
+}
+section p { font-size: 16px; line-height: 1.65; color: var(--ink-soft); margin: 0 0 16px; max-width: 68ch; }
+section p:last-child { margin-bottom: 0; }
+section p b { color: var(--ink); }
+section.dark p b { color: #fff; }
+
+/* included list */
+.included { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 14px; max-width: 640px; }
+.included li {
+  display: flex; gap: 14px; align-items: flex-start;
+  font-size: 15.5px; color: var(--ink-soft); line-height: 1.5;
+  padding: 16px 18px; background: var(--paper); border: 1px solid var(--ink-10);
+}
+.included li i {
+  flex: 0 0 auto; width: 8px; height: 8px; margin-top: 7px;
+  background: var(--orange); display: inline-block;
+}
+.included li b { color: var(--ink); display: block; margin-bottom: 2px; }
+.not-included { font-family: var(--mono); font-size: 12.5px; color: var(--ink-mute); margin-top: 18px; letter-spacing: 0.02em; }
+
+/* pricing */
+.price-box {
+  max-width: 480px; margin: 24px 0 0;
+  background: var(--paper); border: 1.5px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--orange);
+  padding: 36px 32px;
+}
+.price-box .amt { font-family: var(--serif); font-size: 52px; font-weight: 700; color: var(--accent-text); line-height: 1; }
+.price-box .amt small { font-size: 18px; color: var(--ink-mute); font-family: var(--sans); font-weight: 400; }
+.price-box .cap { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-mute); margin: 10px 0 22px; }
+.price-box p { font-size: 14.5px; margin-bottom: 20px; }
+
+/* faq */
+details.qa { border-bottom: 1px solid var(--ink-10); padding: 18px 0; }
+details.qa summary { font-family: var(--serif); font-weight: 700; font-size: 18px; cursor: pointer; list-style: none; }
+details.qa summary::-webkit-details-marker { display: none; }
+details.qa summary::before { content: "+"; color: var(--accent-text); font-weight: 700; margin-right: 10px; }
+details.qa[open] summary::before { content: "\2212"; }
+details.qa .ans { margin-top: 12px; font-size: 15px; color: var(--ink-soft); line-height: 1.6; max-width: 68ch; }
+
+/* honest note */
+.honest {
+  background: var(--orange-soft); border: 1px solid var(--orange);
+  padding: 24px 26px; max-width: 640px; margin-top: 8px;
+}
+.honest p { color: var(--ink-soft); }
+.honest p:first-child { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange-deep); margin-bottom: 10px; }
+
+/* closing */
+.closing { text-align: center; padding: 72px 0 88px; }
+.closing h2 { max-width: 720px; margin: 0 auto 26px; }
+.closing .btn { margin: 0 auto; }
+.closing .seats { font-family: var(--mono); font-size: 12px; color: var(--ink-mute); margin-top: 16px; letter-spacing: 0.04em; }
+
+/* footer */
+footer.bot { border-top: 1.5px solid var(--ink); padding: 32px 0; }
+footer.bot .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+footer.bot .fine { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); }
+
+@media (max-width: 640px) {
+  .hero { padding: 48px 0 40px; }
+  section { padding: 44px 0; }
+  .price-box { padding: 28px 22px; }
+}
+
+/* Accessibility: honour a reduced-motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="/loop/" aria-label="The Practitioner Loop home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true">
+          <rect width="11" height="11" fill="transparent"/>
+          <g fill="#15171c">
+            <rect x="1" y="1" width="2" height="2"/>
+            <rect x="3" y="1" width="2" height="2"/>
+            <rect x="5" y="1" width="2" height="2"/>
+            <rect x="1" y="3" width="2" height="2"/>
+            <rect x="7" y="3" width="2" height="2"/>
+            <rect x="1" y="5" width="2" height="2"/>
+            <rect x="3" y="5" width="2" height="2"/>
+            <rect x="5" y="5" width="2" height="2"/>
+            <rect x="1" y="7" width="2" height="2"/>
+            <rect x="7" y="7" width="2" height="2"/>
+          </g>
+          <rect x="7" y="1" width="2" height="2" fill="#ff4a1c"/>
+        </svg>
+      </span>
+      <span class="stack">The Practitioner Loop<small>by Jose Platero</small></span>
+    </a>
+    <a class="back-link" href="/build/">Build with Jose &rarr;</a>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" style="border-top:none;">
+  <div class="wrap">
+    <span class="eyebrow">Capped at 50 members</span>
+    <h1>I still lead 45 people. I'm still figuring it out.</h1>
+    <p class="sub">A room for product and design leaders who want to see how I actually think, not a polished version of it. One or two live calls a month. Everything else, async, in real time, as I figure it out.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#price">Join The Loop &middot; $100/mo</a>
+      <a class="btn ghost" href="#included">See what's included</a>
+    </div>
+    <p class="hero-note">No members yet. No case studies. Just me, showing up, twice a month, in writing.</p>
+  </div>
+</section>
+
+<!-- THE PROBLEM -->
+<section aria-label="The problem">
+  <div class="wrap">
+    <span class="eyebrow">Why this exists</span>
+    <h2>Most leadership content is written after the fact.</h2>
+    <p>Someone wins, then writes it up, then sells it back to you clean. That is not how the job works. You are deciding things this week you will not understand until next month. A course cannot help with that. It ends. Your job does not.</p>
+    <p>I run product, design, and MarTech for Air Canada Aeroplan. <b>45 people report up through me.</b> I make calls every week I am not sure about. What I needed, and could not find, was a place to think out loud with people doing the same job, while it was still happening. So I built it.</p>
+  </div>
+</section>
+
+<!-- WHAT'S INCLUDED -->
+<section id="included" aria-label="What's included">
+  <div class="wrap">
+    <span class="eyebrow">What you get</span>
+    <h2>Access, not a curriculum.</h2>
+    <ul class="included">
+      <li><i></i><div><b>A private community space.</b> Ongoing discussion, member questions, wins, and the stuff you are stuck on right now.</div></li>
+      <li><i></i><div><b>1-2 live group calls a month.</b> Office hours, working sessions. Not webinars, not a pitch.</div></li>
+      <li><i></i><div><b>Recordings of every call.</b> Most of the value here is meant to be async anyway.</div></li>
+      <li><i></i><div><b>A recurring written drop of how I actually think.</b> Ghost Architect OS, decision velocity, Team OS, small loops to big loops, applied to what members bring in, not generic theory.</div></li>
+    </ul>
+    <p class="not-included">No 1:1 coaching. No certification. No course catalog. That is not what this is.</p>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="price" aria-label="Pricing">
+  <div class="wrap">
+    <span class="eyebrow">Pricing</span>
+    <h2>$100 a month. Capped around 50 people, on purpose.</h2>
+    <p>That number is not a discount play. It is priced so I can still know who is in the room. Fifty people is a group I can actually track, not a list I blast content at. If it grows past that, I will open a new room before I make this one bigger.</p>
+    <div class="price-box">
+      <div class="amt">$100 <small>/ month</small></div>
+      <div class="cap">Cancel anytime &middot; 50 seats</div>
+      <p>Community space, 1-2 live calls a month, call recordings, and a recurring written drop of how I am actually thinking that month.</p>
+      <a class="btn block" href="#">Join The Loop</a>
+    </div>
+  </div>
+</section>
+
+<!-- OBJECTION -->
+<section aria-label="Common question">
+  <div class="wrap">
+    <span class="eyebrow">Common question</span>
+    <details class="qa" open>
+      <summary>Why not just read your free stuff?</summary>
+      <div class="ans">Fair question. My free content is real. I am not holding back the good parts for paying members. The difference here is timing and access. In the community, you are getting what I am working through this week, before I have had time to clean it up, and you can ask me about it directly. Free content is what I learned. This is what I am learning.</div>
+    </details>
+    <details class="qa">
+      <summary>Is this the same as Build with Jose?</summary>
+      <div class="ans">No. Build with Jose is a job-search course for people trying to land their first North American product role. The Practitioner Loop is for people already doing the job, product and design leaders, who want ongoing access to how I think, not a one-time course.</div>
+    </details>
+    <details class="qa">
+      <summary>What if I miss a live call?</summary>
+      <div class="ans">Every call is recorded and posted in the community space. Most members are expected to engage async most of the time. The live calls are a bonus touchpoint, not the core deliverable.</div>
+    </details>
+  </div>
+</section>
+
+<!-- HONEST NOTE -->
+<section class="dark" aria-label="Honest note">
+  <div class="wrap">
+    <span class="eyebrow" style="color:#ff9c7a;">Before you join</span>
+    <h2 class="ink-title">This is new.</h2>
+    <p>No members yet, no results to point to, no case studies. I am not going to pretend otherwise. What I can promise is that I will show up, at least twice a month, and I will not fake certainty I do not have. I am right about maybe 30 percent of the calls I make at Air Canada. This is where you get the other 70 percent too.</p>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing" aria-label="Join">
+  <div class="wrap">
+    <h2>If you want to see how a working leader actually thinks, not a highlight reel, join The Practitioner Loop.</h2>
+    <a class="btn" href="#price">Join The Loop &middot; $100/mo</a>
+    <p class="seats">50 seats. Capped on purpose.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="bot">
+  <div class="wrap">
+    <span class="fine">The Practitioner Loop, by Jose Platero</span>
+    <a class="back-link" href="/build/">Build with Jose &rarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>
