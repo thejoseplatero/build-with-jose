@@ -15,6 +15,7 @@ The spine question the whole thing hangs on: **when the situation is ambiguous, 
 | `session-04/` | Give it your knowledge. Retrieval, and what it does at the edges. |
 | `session-05/` | Make it run without you. Loop engineering, and the restraint half. |
 | `demo/` | The live demo folder for session 02. See its own README. |
+| `workshop-90/` | A standalone 90 minute workshop. Sessions 01 to 03, compressed. |
 
 Every session folder holds the same three files:
 
@@ -43,6 +44,13 @@ Each session has one engineered moment. The instructor guides mostly exist to pr
 3. The live regression, where a sensible fix breaks a case nobody was watching.
 4. The gap test, where a grounded agent invents an answer that reads exactly like the real ones.
 5. You saying out loud that you do not have a clean answer about what should never be automated.
+
+## The 90 minute version
+
+`workshop-90/` is the same material cut down to a single standalone session for
+rooms you only get once. It uses the same scenario and the same demo folder.
+Read its README before running it; the setup risk is different because there is
+no earlier session to send homework.
 
 ## Before session 02
 

@@ -17,7 +17,7 @@ import re, sys, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TOKENS = ROOT / "brand" / "tokens.css"
-START = "/* @tokens:start — generated from brand/tokens.css. Do not edit by hand. */"
+START = "/* @tokens:start : generated from brand/tokens.css. Do not edit by hand. */"
 END = "/* @tokens:end */"
 
 def brace_block(text, start_idx):

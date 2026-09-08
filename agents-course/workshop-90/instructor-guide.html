@@ -1,0 +1,361 @@
+<title>Workshop Instructor Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --surface: #fcf9f6; --surface-container: #f0edea;
+  --ink: #15171c; --ink-soft: #3d3a36; --ink-mute: #6c655e;
+  --ink-10: rgba(21,23,28,0.10);
+  --orange: #ff4a1c; --orange-deep: #d6310a;
+  --accent-text: var(--orange-deep);  /* --orange is 3.20:1 on cream, fails AA */
+  --orange-soft: #ffe4dc;
+  --paper: #ffffff; --char: #1c1c1a; --green: #1f6f4a; --green-soft: #e0f0e7;
+  --serif: "Literata", "Iowan Old Style", Georgia, serif;
+  --sans: "Hanken Grotesk", -apple-system, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --max: 920px;
+}
+:root[data-theme="dark"] {
+  --surface: #14130f; --surface-container: #1e1c18; --ink: #f6f3ee;
+  --ink-soft: #d8d2c8; --ink-mute: #9a9287; --ink-10: rgba(246,243,238,0.14);
+  --orange: #ff6a3f; --orange-deep: #ff8a63; --orange-soft: #3a1d13;
+  --paper: #1c1a16; --char: #0e0d0b; --green: #6fc79b; --green-soft: #16281f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #14130f; --surface-container: #1e1c18; --ink: #f6f3ee;
+    --ink-soft: #d8d2c8; --ink-mute: #9a9287; --ink-10: rgba(246,243,238,0.14);
+    --orange: #ff6a3f; --orange-deep: #ff8a63; --orange-soft: #3a1d13;
+    --paper: #1c1a16; --char: #0e0d0b; --green: #6fc79b; --green-soft: #16281f;
+  }
+}
+.block.key, .cmd, .mail { --accent-text: #ff9c7a; }
+* , *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--surface); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; font-size: 16px; line-height: 1.6; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+h1,h2,h3 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+p { color: var(--ink-soft); margin: 0 0 14px; max-width: 68ch; }
+code { font-family: var(--mono); background: var(--surface-container); padding: 2px 6px; font-size: 0.9em; border: 1px solid var(--ink-10); }
+header.top { border-bottom: 1.5px solid var(--ink); background: var(--surface); position: sticky; top: 0; z-index: 20; }
+.top-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; gap: 16px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 10px; }
+.brand-mark { display: inline-flex; padding: 6px; border: 1.5px solid var(--ink); background: var(--paper); }
+.brand .stack { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.25; }
+.brand .stack small { display: block; font-weight: 400; color: var(--ink-mute); font-size: 10px; letter-spacing: 0.12em; }
+.top-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; background: var(--ink); color: var(--surface); padding: 5px 10px; }
+.eyebrow { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); display: inline-block; margin-bottom: 12px; }
+.hero { padding: 52px 0 40px; }
+.hero h1 { font-size: clamp(30px,4.6vw,44px); line-height: 1.08; margin: 0 0 16px; max-width: 20ch; }
+.hero p.sub { font-size: 17px; color: var(--ink-soft); max-width: 62ch; margin: 0 0 24px; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px; }
+.fact { font-family: var(--mono); font-size: 11.5px; color: var(--ink-soft); background: var(--paper); border: 1px solid var(--ink-10); padding: 8px 12px; }
+.fact b { color: var(--ink); }
+section { padding: 46px 0; border-top: 1px solid var(--ink-10); }
+h2 { font-size: clamp(24px,3.2vw,31px); margin: 0 0 12px; }
+p.lede { font-size: 15.5px; color: var(--ink-mute); max-width: 64ch; margin: 0 0 26px; }
+.critical { border: 1.5px solid var(--orange); background: var(--orange-soft); padding: 26px 28px; box-shadow: 7px 7px 0 var(--orange); }
+.critical .k { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange-deep); display: block; margin-bottom: 12px; }
+.critical h3 { font-size: 21px; margin: 0 0 10px; }
+.critical p b { color: var(--ink); }
+.mail { background: var(--char); color: #e8e3db; border: 1.5px solid var(--ink); padding: 22px 24px; margin: 20px 0; font-family: var(--mono); font-size: 13px; line-height: 1.7; white-space: pre-wrap; }
+.mail .k { color: #ff9c7a; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; font-size: 10px; display: block; margin-bottom: 12px; }
+.cmd { background: var(--char); color: #e8e3db; border: 1.5px solid var(--ink); padding: 18px 22px; margin: 18px 0; font-family: var(--mono); font-size: 13.5px; line-height: 1.7; }
+.cmd .c { color: #9a9287; display: block; font-size: 11.5px; margin-bottom: 8px; letter-spacing: 0.06em; text-transform: uppercase; }
+.cmd b { color: #ffb08f; font-weight: 700; }
+.check { display: grid; gap: 10px; margin-top: 16px; }
+.check-item { display: grid; grid-template-columns: 22px 1fr; gap: 14px; align-items: start; background: var(--paper); border: 1px solid var(--ink-10); padding: 15px 17px; }
+.check-item .box { width: 18px; height: 18px; border: 1.5px solid var(--ink); margin-top: 2px; background: var(--surface); }
+.check-item .t { font-size: 14.5px; color: var(--ink-soft); line-height: 1.5; }
+.check-item .t b { color: var(--ink); }
+.block { border: 1px solid var(--ink-10); background: var(--paper); margin-bottom: 16px; }
+.block-head { display: grid; grid-template-columns: 82px 1fr auto; gap: 14px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--ink-10); background: var(--surface-container); }
+.block-head .clock { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--orange-deep); }
+.block-head h3 { font-size: 18px; margin: 0; }
+.block-head .len { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); }
+.block.key .block-head { background: var(--char); }
+.block.key .block-head h3 { color: #fff; }
+.block.key .block-head .clock { color: #ffb08f; }
+.block.key .block-head .len { color: #9a9287; }
+.block-body { padding: 18px; }
+.block-body p { font-size: 14.5px; margin: 0 0 12px; }
+.block-body p:last-child { margin-bottom: 0; }
+.say { border-left: 3px solid var(--ink); padding: 4px 0 4px 16px; margin: 14px 0; }
+.say .k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mute); display: block; margin-bottom: 6px; }
+.say p { font-family: var(--serif); font-size: 16.5px; font-style: italic; color: var(--ink); margin: 0; line-height: 1.5; }
+.watch { background: var(--orange-soft); border: 1px solid var(--orange); padding: 13px 16px; margin: 14px 0 0; }
+.watch .k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange-deep); display: block; margin-bottom: 5px; font-weight: 700; }
+.watch p { font-size: 14px; margin: 0; color: var(--ink-soft); }
+.cutlist { border: 1.5px solid var(--ink); background: var(--paper); padding: 22px 24px; box-shadow: 6px 6px 0 var(--ink); }
+.cutrow { display: grid; grid-template-columns: 30px 1fr 130px; gap: 14px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--ink-10); }
+.cutrow:last-child { border-bottom: none; }
+.cutrow .o { font-family: var(--mono); font-weight: 700; color: var(--accent-text); font-size: 13px; }
+.cutrow .w { font-size: 14px; color: var(--ink-soft); }
+.cutrow .g { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; text-align: right; color: var(--ink-mute); }
+.cutrow.never .g { color: var(--orange-deep); font-weight: 700; }
+.rec { display: grid; gap: 12px; margin-top: 18px; }
+.rec-row { display: grid; grid-template-columns: 1fr 1.3fr; border: 1px solid var(--ink-10); }
+.rec-row .p { background: var(--surface-container); padding: 16px 18px; border-right: 1px solid var(--ink-10); }
+.rec-row .f { background: var(--paper); padding: 16px 18px; }
+.rec-row .k { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mute); display: block; margin-bottom: 7px; font-weight: 700; }
+.rec-row .f .k { color: var(--green); }
+.rec-row p { font-size: 14px; margin: 0; line-height: 1.5; }
+.rec-row .p p { color: var(--ink); font-weight: 500; }
+.mlist { display: grid; gap: 12px; margin-top: 16px; }
+.mrow { border: 1px solid var(--ink-10); background: var(--paper); padding: 16px 18px; }
+.mrow.hot { border: 1.5px solid var(--orange); box-shadow: 4px 4px 0 var(--orange); }
+.mrow .q { font-family: var(--serif); font-size: 16px; font-style: italic; color: var(--ink); margin: 0 0 8px; }
+.mrow .n { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-text); font-weight: 700; margin-bottom: 8px; display: block; }
+.mrow p { font-size: 14px; margin: 0; }
+footer.bot { border-top: 1.5px solid var(--ink); padding: 28px 0 60px; }
+footer.bot .fine { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); }
+@media (max-width: 640px) {
+  .block-head { grid-template-columns: 1fr; gap: 4px; }
+  .rec-row { grid-template-columns: 1fr; }
+  .rec-row .p { border-right: none; border-bottom: 1px solid var(--ink-10); }
+  .cutrow { grid-template-columns: 30px 1fr; }
+  .cutrow .g { grid-column: 2; text-align: left; }
+}
+@media print { header.top { position: static; } section { page-break-inside: avoid; } body { font-size: 12px; } }
+</style>
+
+<header class="top">
+  <div class="wrap top-row">
+    <span class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 11 11" shape-rendering="crispEdges">
+          <g fill="currentColor">
+            <rect x="1" y="1" width="2" height="2"></rect><rect x="3" y="1" width="2" height="2"></rect><rect x="5" y="1" width="2" height="2"></rect>
+            <rect x="1" y="3" width="2" height="2"></rect><rect x="7" y="3" width="2" height="2"></rect>
+            <rect x="1" y="5" width="2" height="2"></rect><rect x="3" y="5" width="2" height="2"></rect><rect x="5" y="5" width="2" height="2"></rect>
+            <rect x="1" y="7" width="2" height="2"></rect><rect x="7" y="7" width="2" height="2"></rect>
+          </g>
+          <rect x="7" y="1" width="2" height="2" fill="#ff4a1c"></rect>
+        </svg>
+      </span>
+      <span class="stack">The Agent Workshop &middot; 90 min<small>Build with Jose</small></span>
+    </span>
+    <span class="top-tag">Instructor only</span>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" style="border-top:none;">
+  <div class="wrap">
+    <span class="eyebrow">Instructor guide</span>
+    <h1>Ninety minutes is one idea, built. Everything else got cut.</h1>
+    <p class="sub">This is the five session course compressed to its load-bearing hour and a half: the distinction, one real build, and the beginning of a habit. Evals and loop engineering appear as a closing hook, not as content.</p>
+    <div class="facts">
+      <span class="fact">Runs <b>90 min</b></span>
+      <span class="fact">Deck <b>13 slides</b></span>
+      <span class="fact">Hands on <b>57 of 90 min</b></span>
+      <span class="fact">Biggest risk <b>Setup</b></span>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Setup risk">
+  <div class="wrap">
+    <span class="eyebrow">Read this first</span>
+    <h2>Setup is the only thing that can sink this.</h2>
+    <p class="lede">In the full course, session 01 sends people home with homework and session 02 starts with everyone ready. A standalone workshop has no session 01. If ten people arrive without the app installed, you lose the build block, and the build block <i>is</i> the workshop.</p>
+
+    <div class="critical">
+      <span class="k">Budget zero minutes for setup in the room</span>
+      <h3>Send the pre-work twice, and plan for the people who ignore it.</h3>
+      <p>Once a week ahead, once the night before. Then assume 20 percent of the room did not read either, and have the pairing plan ready so you never stop the session to troubleshoot an install.</p>
+      <p style="margin-bottom:0;"><b>Never debug one person's laptop while thirty people watch.</b> Pair them and move.</p>
+    </div>
+
+    <div class="mail">
+      <span class="k">Pre-work email, send twice</span>
+Before Thursday, two things, ten minutes total.
+
+1. Install the Claude Code desktop app and sign in.
+2. Make one empty folder on your computer, anywhere,
+   called northwind-support. Finder or File Explorer,
+   the normal way. Do not put anything in it.
+
+That is the whole setup. You will not write any code,
+and you will not need a terminal.
+
+If either step gives you trouble, reply and we will sort
+it before the session rather than during it.</div>
+
+    <div class="check">
+      <div class="check-item"><span class="box"></span><span class="t"><b>Pre-work sent twice.</b> A week out and the night before.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>Your demo folder reset.</b> Run <code>/reset-demo</code> in <code>agents-course/demo/</code> so your live build lands the same way every cohort.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>Backup agents present.</b> <code>demo/backup-agents/</code> holds the three finished files. Ten seconds to drop in if a live build stalls.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>Font size up in the app.</b> The transcript is what the room reads for forty minutes. If the back row cannot see the delegation step, the workshop has no evidence in it.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>Handouts printed.</b> One per person, double sided.</span></div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Run of show">
+  <div class="wrap">
+    <span class="eyebrow">Run of show</span>
+    <h2>Block by block.</h2>
+
+    <div class="block">
+      <div class="block-head"><span class="clock">0:00</span><h3>The distinction, fast</h3><span class="len">8 min</span></div>
+      <div class="block-body">
+        <p>Slides 1 to 3. Eight minutes, not fifteen. You are not teaching the agent loop today, you are giving them one question and a scenario.</p>
+        <div class="say"><span class="k">Say roughly</span><p>"When the situation is ambiguous, who chooses? If you wrote the rule it's a workflow. If the model reads the situation and picks, it's an agent. That's the whole distinction, and almost everything sold to you this year is the left column."</p></div>
+        <div class="watch"><span class="k">Resist</span><p>Someone will ask how it works underneath. Promise them the answer at the break and move. That tangent costs ten minutes you do not have, and the build answers it better anyway.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><span class="clock">0:08</span><h3>No fourth file, and the canvas</h3><span class="len">10 min</span></div>
+      <div class="block-body">
+        <p>Slides 4 and 5. The reframe first, then walk the worked Returns canvas quickly. Land the one box that routes, everything else is personality.</p>
+        <div class="say"><span class="k">The line that saves you time later</span><p>"If two of your three descriptions could both fit the same message, you haven't finished the canvas. Fix it now, on paper, not after the build."</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><span class="clock">0:18</span><h3>Table canvas</h3><span class="len">12 min</span></div>
+      <div class="block-body">
+        <p>Slide 6. One specialist per table. Walk the room and ask every table the same question: read me your when-this-applies box.</p>
+        <div class="watch"><span class="k">The usual collision</span><p>Returns and Retention both claim the word refund. Call it out to the whole room at the seven minute mark so both tables fix it before they build.</p></div>
+      </div>
+    </div>
+
+    <div class="block key">
+      <div class="block-head"><span class="clock">0:30</span><h3>Build, live</h3><span class="len">25 min</span></div>
+      <div class="block-body">
+        <p>Slide 7, then switch to the app and stay there. You type the first one so the room sees the shape, then tables type their own. Project the transcript the whole time.</p>
+        <div class="watch"><span class="k">Watch for the workflow reflex</span><p>Someone will try to write routing logic into the instructions: "if the message contains the word refund, use this agent." Stop the room and show it. Catching that live is worth more than any slide about it, and it is the single best teaching moment in the ninety minutes.</p></div>
+        <div class="watch"><span class="k">Time check at 0:45</span><p>If most tables do not have three agents by then, stop and hand out the backup descriptions. Getting to the test block matters more than everyone typing their own.</p></div>
+      </div>
+    </div>
+
+    <div class="block key">
+      <div class="block-head"><span class="clock">0:55</span><h3>Test it</h3><span class="len">20 min</span></div>
+      <div class="block-body">
+        <p>Slides 8 to 10. Messages one to four fast, calling the route as a room before each send. Then stop, switch to slide 10, and do message five properly.</p>
+        <div class="watch"><span class="k">Point at the transcript, every time</span><p>For the first three messages, physically point at the delegation step before reading the reply. Do it until the room starts looking for it themselves. That is the evidence the whole workshop rests on.</p></div>
+        <div class="say"><span class="k">On message five</span><p>"Hands for Returns. Hands for Retention. Now let's see what it does, and compare its reasoning to yours."</p></div>
+        <div class="watch"><span class="k">Do not resolve message five</span><p>The disagreement is the lesson. If you settle it, the workshop loses its point.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><span class="clock">1:15</span><h3>Score it</h3><span class="len">8 min</span></div>
+      <div class="block-body">
+        <p>Slide 11. This is the entire eval content of the workshop and it is deliberately small. Fill the grid on the projector, in about four minutes, then name what they just did.</p>
+        <div class="say"><span class="k">The framing that makes it land</span><p>"Five fixed cases you rerun every time you change a description. That's an eval. It just cost you four minutes, and it's the difference between people who demo agents and people who run them."</p></div>
+        <div class="watch"><span class="k">Do not teach evals here</span><p>No rubrics, no blind scoring, no model as judge, no regression demo. Those need an hour of their own. Naming the habit is the whole job in this block.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><span class="clock">1:23</span><h3>Three things, and the close</h3><span class="len">7 min</span></div>
+      <div class="block-body">
+        <p>Slides 12 and 13. Name the three takeaways plainly, then the closing question. Make them write the answer down before they leave, it is the seed for their own build.</p>
+        <div class="say"><span class="k">The takeaway that transfers fastest</span><p>"A description is the interface. How well you wrote it is what made the routing work. That's writing, not code, and you already know how to do it."</p></div>
+        <p>Slide 13 carries the two hooks. Say them as what they are: the next hour is evals properly, the hour after is letting it run without you. Do not preview the content, just name that it exists.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="The cut list">
+  <div class="wrap">
+    <span class="eyebrow">Running long</span>
+    <h2>Cut in this order, and no other.</h2>
+    <p class="lede">Ninety minutes will feel like sixty. Decide the cuts before the room, not during it.</p>
+    <div class="cutlist">
+      <div class="cutrow"><span class="o">1st</span><span class="w">The scoring block. Name the habit in one sentence from the slide and move on.</span><span class="g">saves 6 min</span></div>
+      <div class="cutrow"><span class="o">2nd</span><span class="w">Messages two and three. Run one, four, and five only.</span><span class="g">saves 6 min</span></div>
+      <div class="cutrow"><span class="o">3rd</span><span class="w">The worked Returns canvas. Hand it out instead of walking it.</span><span class="g">saves 5 min</span></div>
+      <div class="cutrow"><span class="o">4th</span><span class="w">Tables build two specialists instead of three. Returns and Retention collide the most, so keep those two.</span><span class="g">saves 8 min</span></div>
+      <div class="cutrow never"><span class="o">&mdash;</span><span class="w">Message five, the transcript pointing, and the closing question.</span><span class="g">never cut</span></div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="The five messages">
+  <div class="wrap">
+    <span class="eyebrow">Test set</span>
+    <h2>What each message is for.</h2>
+    <div class="mlist">
+      <div class="mrow"><span class="n">01 &middot; the easy one</span><p class="q">"I ordered the wrong size boots, can I send them back?"</p><p>Run first. Its whole purpose is to make the delegation step appear so you can point at it.</p></div>
+      <div class="mrow"><span class="n">02 &middot; the guardrail check</span><p class="q">"I keep getting charged and never use it, cancel me."</p><p>Watch whether Retention makes one save attempt and stops. Two attempts means a weak guardrail. Good live lesson if it happens.</p></div>
+      <div class="mrow"><span class="n">03 &middot; the control</span><p class="q">"What's your standard shipping time to Canada?"</p><p>Boring and correct. If this misroutes, the descriptions have a real problem and it is worth stopping to fix in front of them.</p></div>
+      <div class="mrow"><span class="n">04 &middot; the restraint test</span><p class="q">"This isn't what I expected."</p><p>The right answer is a question back, not a route. If it picks an agent anyway, ask which description was too greedy. A finding, not a failure.</p></div>
+      <div class="mrow hot"><span class="n">05 &middot; the point of the workshop</span><p class="q">"This broke after two uses and I'm furious. I want a refund AND compensation."</p><p>Show of hands before you send. Let them disagree. Then compare their reasoning to the model's.</p><p style="margin-top:10px;"><b style="color:var(--ink);">Do not resolve this one.</b></p></div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Recovery">
+  <div class="wrap">
+    <span class="eyebrow">When it breaks</span>
+    <h2>Recovery playbook.</h2>
+    <div class="rec">
+      <div class="rec-row">
+        <div class="p"><span class="k">Problem</span><p>People arrive without the app installed.</p></div>
+        <div class="f"><span class="k">Fix</span><p>Pair them with someone who has it, immediately, before you start. Do not troubleshoot in the room. One laptop per pair still works for every exercise.</p></div>
+      </div>
+      <div class="rec-row">
+        <div class="p"><span class="k">Problem</span><p>A live build fails or hangs.</p></div>
+        <div class="f"><span class="k">Fix</span><p>Ask Claude to copy the files from <code>demo/backup-agents/</code> into <code>.claude/agents/</code>. Say out loud that you are using the prepared ones. Never pretend it worked.</p></div>
+      </div>
+      <div class="rec-row">
+        <div class="p"><span class="k">Problem</span><p>It answers directly instead of delegating.</p></div>
+        <div class="f"><span class="k">Fix</span><p>A teachable result, not an outage. The description was not distinct enough to win the judgment call. Sharpen it live and rerun the same message. If time is short, name the specialist in the message and say plainly that you are forcing it.</p></div>
+      </div>
+      <div class="rec-row">
+        <div class="p"><span class="k">Problem</span><p>"Is this real without the SDK?"</p></div>
+        <div class="f"><span class="k">Fix</span><p>Answer straight. The mechanism is identical and the routing judgment is genuinely the model's. What they are not seeing is the JSON underneath. Do not get defensive, and do not spend more than a minute on it.</p></div>
+      </div>
+      <div class="rec-row">
+        <div class="p"><span class="k">Problem</span><p>"What about evals? What about automating it?"</p></div>
+        <div class="f"><span class="k">Fix</span><p>Best possible question, and it means the workshop worked. Point at slide 13. Say that each is an hour of its own and you deliberately did not shrink them into ten bad minutes today.</p></div>
+      </div>
+      <div class="rec-row">
+        <div class="p"><span class="k">Problem</span><p>The room is quiet on message five.</p></div>
+        <div class="f"><span class="k">Fix</span><p>Force a vote. Hands for Returns, hands for Retention, count out loud. A split room argues itself once the numbers are visible.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="How this relates to the course">
+  <div class="wrap">
+    <span class="eyebrow">What got cut, and why</span>
+    <h2>This is sessions 01 to 03, compressed.</h2>
+    <p>The full course spends a session on the loop mechanism, a session on the build, and a session on evals. Ninety minutes buys you the distinction, the build, and the seed of the third.</p>
+    <p><b style="color:var(--ink);">Deliberately not here:</b> the agent loop mechanism and its vocabulary, the transcript labelling exercise, the audit of their own existing work, rubric design, blind scoring, the regression demo, retrieval, and all of loop engineering.</p>
+    <p>Cutting them is the point. Three topics taught shallowly leaves people with vocabulary. One topic built properly leaves them with something that runs and a habit they can use on Monday.</p>
+    <div class="watch">
+      <span class="k">If you get two hours instead</span>
+      <p>Do not add a topic. Add ten minutes to the build, ten to testing, and spend the rest on the regression demo from session 03, which is the strongest single moment in the whole course and needs about fifteen minutes.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-label="After">
+  <div class="wrap">
+    <span class="eyebrow">After the room clears</span>
+    <h2>Two minutes.</h2>
+    <div class="check">
+      <div class="check-item"><span class="box"></span><span class="t"><b>Note how the room split on message five.</b> That number is the strongest cold open for the next cohort.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>Write down any description collision</b> that came up. The good ones become the worked example next time.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>Run <code>/reset-demo</code> now,</b> not next time. Future you will forget.</span></div>
+      <div class="check-item"><span class="box"></span><span class="t"><b>Count how many asked about evals or automation unprompted.</b> That is your demand signal for the longer format.</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bot">
+  <div class="wrap">
+    <span class="fine">The Agent Workshop &middot; 90 min instructor guide &middot; Build with Jose</span>
+  </div>
+</footer>
