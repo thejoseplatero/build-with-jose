@@ -147,7 +147,7 @@ p.lede b { color: var(--ink); }
     </span>
     <span class="eyebrow">Workshop &middot; 90 minutes</span>
     <h1>Build an agent<br>that decides.</h1>
-    <p class="lede">You will write three descriptions and hand a routing decision to a model. No code, no terminal, no SDK.</p>
+    <p class="lede">You will write three descriptions. Then you will let a model decide which one to use. No code, no terminal, no SDK.</p>
     <div class="title-meta">
       <span>Talking <b>28 min</b></span>
       <span>Building <b>57 min</b></span>
@@ -171,7 +171,7 @@ p.lede b { color: var(--ink); }
         <p class="one">The model reads the situation and picks.</p>
       </div>
     </div>
-    <p class="lede" style="margin-top:clamp(16px,2vw,26px);"><b>Almost everything sold as an agent this year is the left column.</b> By the end of today you will be able to tell in one question.</p>
+    <p class="lede" style="margin-top:clamp(16px,2vw,26px);"><b>Almost everything sold as an agent this year is the left column.</b> By the end of today, one question will tell you which is which.</p>
   </div>
 </section>
 
@@ -180,7 +180,7 @@ p.lede b { color: var(--ink); }
   <div class="slide-inner">
     <span class="eyebrow">The scenario</span>
     <h2>A support inbox, and three specialists.</h2>
-    <p class="lede">Northwind Outfitters sells outdoor apparel. Every message needs to go somewhere. Right now a person reads each one and decides.</p>
+    <p class="lede">Northwind Outfitters sells outdoor clothing. Every message has to go somewhere. Right now a person reads each one and decides.</p>
     <div class="spec-grid">
       <div class="spec"><span class="n">01</span><h3>Returns</h3><p>Wants to send something back, get a refund, or swap a size.</p></div>
       <div class="spec"><span class="n">02</span><h3>Retention</h3><p>Wants to cancel, pause, or stop being charged.</p></div>
@@ -194,8 +194,8 @@ p.lede b { color: var(--ink); }
   <div class="slide-inner">
     <span class="eyebrow">The part people get wrong</span>
     <h1>You will not build<br>a triage agent.</h1>
-    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">There is no fourth file. The main chat does the triage itself, by reading what each specialist says it is for and picking one.</p>
-    <p class="lede"><b>Write three good descriptions and the routing comes free.</b></p>
+    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">There is no fourth file. The main chat sorts the messages itself. It reads what each specialist is for, then picks one.</p>
+    <p class="lede"><b>Write three clear descriptions and the sorting happens on its own.</b></p>
   </div>
 </section>
 
@@ -260,7 +260,7 @@ p.lede b { color: var(--ink); }
     <span class="eyebrow">Build it</span>
     <h2>One chat message per specialist.</h2>
     <div class="steps">
-      <div class="step"><span class="sn">1</span><span class="sd">Type your canvas into the chat as one plain English request. <b>Claude writes the file.</b></span></div>
+      <div class="step"><span class="sn">1</span><span class="sd">Type your canvas into the chat as one request, in plain English. <b>Claude writes the file.</b></span></div>
       <div class="step"><span class="sn">2</span><span class="sd">It tells you where it put it. You never have to open it.</span></div>
       <div class="step"><span class="sn">3</span><span class="sd">Repeat for the other two, each table pasting their own canvas.</span></div>
     </div>
@@ -280,8 +280,8 @@ It only needs to hold a conversation. No file or terminal tools.</div>
   <div class="slide-inner">
     <span class="eyebrow">What just happened</span>
     <h1>Nobody wrote<br>a routing rule.</h1>
-    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Claude now holds a short description of every specialist. When a message arrives, it reads them and judges which one fits.</p>
-    <p class="lede"><b>That judgment is the agent. Everything else is the voice it answers in.</b></p>
+    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Claude now has a short description of each specialist. When a message arrives, it reads them and decides which one fits.</p>
+    <p class="lede"><b>That decision is the agent. Everything else is the voice it answers in.</b></p>
   </div>
 </section>
 
@@ -297,7 +297,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
       <div class="msg"><span class="mn">4</span><span class="mt">"This isn't what I expected."</span><span class="mr">no delegation</span></div>
       <div class="msg hot"><span class="mn">5</span><span class="mt">"This broke after two uses and I'm furious. I want a refund AND compensation."</span><span class="mr">argue first</span></div>
     </div>
-    <p class="lede" style="margin-top:14px; font-size:clamp(13px,1.3vw,17px);">Watch the transcript, not just the reply. The delegation step appearing is the evidence.</p>
+    <p class="lede" style="margin-top:14px; font-size:clamp(13px,1.3vw,17px);">Watch the conversation, not just the reply. You will see a step where Claude passes the message to a specialist. That step is your proof.</p>
     <div class="activity">20 minutes &middot; run all five</div>
   </div>
 </section>
@@ -307,7 +307,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
   <div class="slide-inner">
     <span class="eyebrow">Message five</span>
     <h1>Show of hands<br>before we send it.</h1>
-    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Plausibly a return. Plausibly a save. An angry customer either way. There is no clean answer, which is exactly why it is in the set.</p>
+    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">It could be a return. It could be a save. The customer is angry either way. There is no right answer, and that is why it is here.</p>
     <p class="lede"><b>Argue it. Then compare your reasoning to the model's.</b></p>
   </div>
 </section>
@@ -327,7 +327,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
         <tr class="hot"><td>5</td><td>no single right answer</td><td class="blank">&mdash;</td><td class="blank">judgment</td></tr>
       </tbody>
     </table>
-    <p class="lede" style="margin-top:16px;">Five fixed cases you rerun every time you change a description. <b>That is an eval, and it just cost you four minutes.</b></p>
+    <p class="lede" style="margin-top:16px;">Five fixed cases that you run again every time you change a description. <b>That is a test set, and it took you four minutes.</b></p>
   </div>
 </section>
 
@@ -335,11 +335,11 @@ It only needs to hold a conversation. No file or terminal tools.</div>
 <section class="slide" data-title="What you learned">
   <div class="slide-inner">
     <span class="eyebrow">Three things</span>
-    <h2>What you can do now that you could not at ten o'clock.</h2>
+    <h2>What you can do now that you could not this morning.</h2>
     <div class="takeaways">
-      <div class="tk"><span class="n">01</span><p><b>Tell a workflow from an agent</b> in one question, including in a vendor pitch.</p></div>
-      <div class="tk"><span class="n">02</span><p><b>A description is the interface.</b> How well you wrote it is what made the routing work. That is writing, not code.</p></div>
-      <div class="tk"><span class="n">03</span><p><b>One good answer proves nothing.</b> A fixed set you rerun is what tells you it works.</p></div>
+      <div class="tk"><span class="n">01</span><p><b>Tell a workflow from an agent</b> with one question, including when a company is selling you something.</p></div>
+      <div class="tk"><span class="n">02</span><p><b>The description is the control.</b> How well you wrote it is what made the sorting work. That is writing, not code.</p></div>
+      <div class="tk"><span class="n">03</span><p><b>One good answer proves nothing.</b> A fixed set of cases that you run again is what tells you it works.</p></div>
     </div>
   </div>
 </section>
@@ -351,39 +351,55 @@ It only needs to hold a conversation. No file or terminal tools.</div>
     <h1>Where in your job is<br>someone doing this<br>triage by hand?</h1>
     <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Write it down. That is the one you build next week.</p>
     <div class="next">
-      <div class="nx"><span class="k">The next hour</span><p>Evals properly. Where test cases come from, and watching a sensible fix quietly break something else.</p></div>
-      <div class="nx"><span class="k">The hour after</span><p>Letting it run without you. What that takes, and what you should never hand over.</p></div>
+      <div class="nx"><span class="k">The next hour</span><p>Testing properly. Where test cases come from, and watching a sensible fix break something else.</p></div>
+      <div class="nx"><span class="k">The hour after</span><p>Letting it run without you. What that needs, and what you should never hand over.</p></div>
     </div>
   </div>
 </section>
 
 
+
 <!-- 14 -->
+<section class="slide" data-title="Optional: watch a loop">
+  <div class="slide-inner">
+    <span class="eyebrow">Optional &middot; watch a loop</span>
+    <h2>A loop normally hides its work. This one shows it.</h2>
+    <p class="lede">Switch to <b>loop-trace.html</b>. Every turn says what it looked at, what it decided, why, and whether it is allowed to stop.</p>
+    <div class="steps">
+      <div class="step"><span class="sn">1</span><span class="sd">Run job 1. Watch the <b>exit check</b> at the end of each turn. The loop keeps going only because the answer is no.</span></div>
+      <div class="step"><span class="sn">2</span><span class="sd">Run job 3. It stops on turn one, because nothing had changed. <b>A good loop does nothing most weeks.</b></span></div>
+      <div class="step"><span class="sn">3</span><span class="sd">Run job 2 with the turn limit at 5. It stops half done. Raise the limit to 6 and run it again.</span></div>
+    </div>
+    <p class="lede" style="margin-top:clamp(12px,1.6vw,20px);"><b>Same job, same loop, different ending.</b> The limit is real, and it can stop the work in the middle.</p>
+  </div>
+</section>
+
+<!-- 15 -->
 <section class="slide" data-title="Optional: ask it twice">
   <div class="slide-inner">
     <span class="eyebrow">Optional &middot; ask it twice</span>
     <h2>Ask your agent whether it did a good job.</h2>
     <div class="steps">
-      <div class="step"><span class="sn">1</span><span class="sd">In the <b>same chat</b>, right after a reply: <i>"Did you handle that well?"</i> Watch it defend itself.</span></div>
+      <div class="step"><span class="sn">1</span><span class="sd">In the <b>same chat</b>, right after a reply, ask: <i>"Did you handle that well?"</i> Watch it defend itself.</span></div>
       <div class="step"><span class="sn">2</span><span class="sd">Open a <b>fresh chat</b>. Paste the customer message and the reply. Say: <i>"You are reviewing another agent's reply. Find what is wrong with it. Do not be generous."</i></span></div>
       <div class="step"><span class="sn">3</span><span class="sd">Compare the two answers.</span></div>
     </div>
-    <p class="lede" style="margin-top:clamp(14px,1.9vw,24px);">The first one has a stake in the answer and remembers why it wrote it. The second one has neither.</p>
+    <p class="lede" style="margin-top:clamp(14px,1.9vw,24px);">The first one wrote the answer and remembers why. The second one did not, and does not.</p>
     <div class="activity">6 minutes &middot; in pairs</div>
   </div>
 </section>
 
-<!-- 15 -->
+<!-- 16 -->
 <section class="slide dark" data-title="Optional: one line">
   <div class="slide-inner">
     <span class="eyebrow">One line, not a list</span>
     <h1>Name one decision<br>you would not hand<br>to this.</h1>
-    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Not because the model is bad. Because being wrong there costs more than being fast is worth, or because someone has to be accountable by name.</p>
-    <p class="lede"><b>Write it down. That line is the beginning of the next workshop.</b></p>
+    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Not because the model is bad. Because a mistake there costs more than the time you would save. Or because one named person has to be responsible.</p>
+    <p class="lede"><b>Write it down. That one line is where the next workshop starts.</b></p>
   </div>
 </section>
 
-<div class="count" id="count">1 / 15</div>
+<div class="count" id="count">1 / 16</div>
 <div class="hint">&larr; &rarr; move &middot; G index</div>
 <button class="nav-zone prev" id="zprev" aria-label="Previous slide"></button>
 <button class="nav-zone next-z" id="znext" aria-label="Next slide"></button>

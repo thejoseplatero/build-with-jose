@@ -16,6 +16,8 @@ The spine question the whole thing hangs on: **when the situation is ambiguous, 
 | `session-05/` | Make it run without you. Loop engineering, and the restraint half. |
 | `demo/` | The live demo folder for session 02. See its own README. |
 | `workshop-90/` | A standalone 90 minute workshop. Sessions 01 to 03, compressed. |
+| `index.html` | **Teaching Desk.** Every file, one page. Bookmark this. |
+| `bookmarks.html` | Import into Chrome for a folder of all 25 links. |
 
 Every session folder holds the same three files:
 
@@ -54,7 +56,13 @@ no earlier session to send homework.
 
 ## Before session 02
 
-Run `/reset-demo` in the Claude Code app pointed at `demo/`. See `demo/README.md`.
+Reset the demo folder so the build happens live:
+
+```bash
+bash agents-course/demo/reset.sh
+```
+
+Or type `/reset-demo` in the Claude Code app. Either way, run it every cohort. See `demo/README.md`.
 
 ## Before session 03
 

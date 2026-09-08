@@ -4,7 +4,13 @@ The live demo for session two. Open the Claude Code app pointed at this folder.
 
 ## Before every cohort
 
-Run `/reset-demo` in the chat.
+Two ways, same result:
+
+```bash
+bash agents-course/demo/reset.sh
+```
+
+Or type `/reset-demo` in the Claude Code chat.
 
 That deletes `.claude/agents/` so the folder is empty of specialists again, and the build happens live in front of the room. It leaves everything else alone.
 

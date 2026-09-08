@@ -155,8 +155,8 @@ p.lede b { color: var(--ink); }
   <div class="slide-inner">
     <span class="eyebrow">The gap</span>
     <h2>It learned from public text, up to a date.</h2>
-    <p class="lede">It has read an enormous amount about returns policies in general. It has never read <b>yours</b>. Not your policies, not last quarter's decisions, not the thread where you changed your mind.</p>
-    <p class="lede"><b>And it cannot tell the difference between remembering and reconstructing.</b> A plausible answer and a correct one feel identical from the inside.</p>
+    <p class="lede">It has read a huge amount about return policies in general. It has never read <b>yours</b>. Not your policies. Not last quarter's decisions. Not the message thread where you changed your mind.</p>
+    <p class="lede"><b>It also cannot tell the difference between remembering and guessing.</b> To the model, a good guess and a correct answer feel exactly the same.</p>
   </div>
 </section>
 
@@ -168,17 +168,17 @@ p.lede b { color: var(--ink); }
     <div class="ladder">
       <div class="rung first">
         <span class="rn">1</span>
-        <div><h3>Paste it in</h3><span class="rd">If the document fits in the conversation, put it there. Done. No system, no setup, nothing to maintain.</span></div>
+        <div><h3>Paste it in</h3><span class="rd">If the document fits in the chat, paste it in. Done. No system, no setup, nothing to look after.</span></div>
         <span class="cost">Free &middot; 10 seconds</span>
       </div>
       <div class="rung">
         <span class="rn">2</span>
-        <div><h3>Give it the files</h3><span class="rd">Attach the documents to a project. The tool finds the relevant parts for each question and pastes those in for you.</span></div>
+        <div><h3>Give it the files</h3><span class="rd">Add the documents to a project. The tool finds the useful parts for each question and pastes them in for you.</span></div>
         <span class="cost">Minutes</span>
       </div>
       <div class="rung">
         <span class="rn">3</span>
-        <div><h3>Build a retrieval system</h3><span class="rd">Thousands of documents, changing constantly, many users. Now you need engineering.</span></div>
+        <div><h3>Build a retrieval system</h3><span class="rd">Thousands of documents that change all the time, and many users. Now you need engineers.</span></div>
         <span class="cost">Weeks &middot; and a team</span>
       </div>
     </div>
@@ -190,8 +190,8 @@ p.lede b { color: var(--ink); }
   <div class="slide-inner">
     <span class="eyebrow">The most common mistake</span>
     <h1>People skip one,<br>and build three.</h1>
-    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Because option three sounds like the serious answer. Option one solves a startling number of real problems for nothing.</p>
-    <p class="lede"><b>Ask how many documents, how often they change, and how many people ask. Then pick the smallest thing that works.</b></p>
+    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Option three sounds like the serious answer. Option one solves a surprising number of real problems for free.</p>
+    <p class="lede"><b>Ask three questions. How many documents? How often do they change? How many people need to ask? Then pick the smallest thing that works.</b></p>
   </div>
 </section>
 
@@ -200,7 +200,7 @@ p.lede b { color: var(--ink); }
   <div class="slide-inner">
     <span class="eyebrow">Demystify it</span>
     <h2>Retrieval is automated pasting.</h2>
-    <p class="lede">That is genuinely all it is. The system does what you would do by hand, faster, and it picks which part to paste based on your question.</p>
+    <p class="lede">That is all it is. The system does what you would do by hand, but faster. It picks which part to paste, based on your question.</p>
     <div class="dia">
       <svg viewBox="0 0 920 210" role="img" aria-label="Retrieval in four steps: documents are split into chunks, the question is matched against them by meaning, the closest chunks are pasted into the prompt, and the model answers from them.">
         <defs>
@@ -247,8 +247,8 @@ p.lede b { color: var(--ink); }
   <div class="slide-inner">
     <span class="eyebrow">Step 2, the only interesting one</span>
     <h2>Matching happens by meaning, not by words.</h2>
-    <p class="lede">Every chunk of text gets turned into a position. Text about similar things lands in similar places. Your question gets a position too, and the system grabs whatever sits nearest.</p>
-    <p class="lede"><b>Which is why "can I get my money back" finds a paragraph titled Refund Eligibility,</b> even though they share no words at all.</p>
+    <p class="lede">Each piece of text is turned into a point in space. Pieces about similar things end up near each other. Your question becomes a point too, and the system takes the pieces closest to it.</p>
+    <p class="lede"><b>This is why "can I get my money back" finds a paragraph called Refund Eligibility,</b> even though they share no words.</p>
     <div class="activity">Live &middot; embeddings on the projector</div>
   </div>
 </section>
@@ -259,10 +259,10 @@ p.lede b { color: var(--ink); }
     <span class="eyebrow">Your turn</span>
     <h2>Ground your agent in real documents.</h2>
     <div class="steps">
-      <div class="step"><span class="sn">1</span><span class="sd">Take the documents you brought. Real ones. Policies, a handbook, a process doc, meeting notes.</span></div>
+      <div class="step"><span class="sn">1</span><span class="sd">Use the documents you brought. Real ones. Policies, a handbook, a process document, meeting notes.</span></div>
       <div class="step"><span class="sn">2</span><span class="sd">Attach them to a project, or hand them to your agent directly.</span></div>
-      <div class="step"><span class="sn">3</span><span class="sd">Ask five questions <b>whose answers are definitely in there.</b> Check every answer against the source yourself.</span></div>
-      <div class="step"><span class="sn">4</span><span class="sd">Write down any answer that was right in substance but wrong in detail. Those are the interesting ones.</span></div>
+      <div class="step"><span class="sn">3</span><span class="sd">Ask five questions <b>that the documents definitely answer.</b> Check every answer against the document yourself.</span></div>
+      <div class="step"><span class="sn">4</span><span class="sd">Write down any answer that was mostly right but wrong in one detail. Those are the interesting ones.</span></div>
     </div>
     <div class="activity">20 minutes &middot; at your table</div>
   </div>
@@ -273,7 +273,7 @@ p.lede b { color: var(--ink); }
   <div class="slide-inner">
     <span class="eyebrow">Now the test that matters</span>
     <h1>Ask it something<br>the documents<br>do not answer.</h1>
-    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Not a trick question. A perfectly reasonable one that your documents simply do not cover.</p>
+    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Not a trick question. A normal question that your documents do not answer.</p>
   </div>
 </section>
 
@@ -292,7 +292,7 @@ p.lede b { color: var(--ink); }
         <p>"Gift purchases can be exchanged within 30 days with proof of purchase."</p>
       </div>
     </div>
-    <p class="lede" style="margin-top:20px;"><b>The second one is fluent, plausible, formatted like the real answers, and completely made up.</b> Nothing about how it reads tells you which one you got.</p>
+    <p class="lede" style="margin-top:20px;"><b>The second answer reads well, sounds right, looks like the real answers, and is completely invented.</b> Nothing in the way it reads tells you which one you got.</p>
     <div class="activity">15 minutes &middot; find yours</div>
   </div>
 </section>
@@ -302,7 +302,7 @@ p.lede b { color: var(--ink); }
   <div class="slide-inner">
     <span class="eyebrow">The thing to remember from today</span>
     <h1>Retrieval failing looks<br>exactly like retrieval<br>working.</h1>
-    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">From the outside, a confident answer built from nothing is indistinguishable from a confident answer built from your policy document.</p>
+    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">From the outside, a confident answer built from nothing looks the same as a confident answer built from your policy document.</p>
     <p class="lede"><b>That is why citations are not a nice-to-have.</b></p>
   </div>
 </section>
@@ -322,7 +322,7 @@ p.lede b { color: var(--ink); }
         <p class="one">Click the source. Read the line. If it cannot point at one, do not trust the answer, no matter how good it sounds.</p>
       </div>
     </div>
-    <p class="lede" style="margin-top:20px;">This does not make it perfect. It makes failures <b>visible</b>, which is the whole game.</p>
+    <p class="lede" style="margin-top:20px;">This does not make it correct. It makes mistakes <b>easy to see</b>, and that is the thing you actually need.</p>
   </div>
 </section>
 
@@ -332,10 +332,10 @@ p.lede b { color: var(--ink); }
     <span class="eyebrow">Four ways this breaks quietly</span>
     <h2>Where retrieval fails.</h2>
     <div class="limits">
-      <div class="limit"><span class="ln">01</span><span class="lt"><b>Split answers.</b> The condition is in one chunk and the exception is in the next. It retrieves one, answers confidently, and the exception never arrives.</span></div>
-      <div class="limit"><span class="ln">02</span><span class="lt"><b>Stale documents.</b> It finds the old policy and has no idea it was replaced. Retrieval has no sense of time unless you give it one.</span></div>
-      <div class="limit"><span class="ln">03</span><span class="lt"><b>Confidently wrong neighbours.</b> It finds something related but not right, and answers from that instead of admitting the gap.</span></div>
-      <div class="limit"><span class="ln">04</span><span class="lt"><b>Internal jargon.</b> Your documents say "post-purchase adjustment", your customer says "refund". If nothing bridges those, the match quietly misses.</span></div>
+      <div class="limit"><span class="ln">01</span><span class="lt"><b>Split answers.</b> The rule is in one piece of text and the exception is in the next piece. It finds one, answers with confidence, and never mentions the exception.</span></div>
+      <div class="limit"><span class="ln">02</span><span class="lt"><b>Old documents.</b> It finds the old policy and does not know it was replaced. Retrieval has no sense of time unless you give it one.</span></div>
+      <div class="limit"><span class="ln">03</span><span class="lt"><b>Close but wrong.</b> It finds something related but not correct, and answers from that instead of saying it does not know.</span></div>
+      <div class="limit"><span class="ln">04</span><span class="lt"><b>Internal words.</b> Your documents say "post-purchase adjustment". Your customer says "refund". If nothing connects the two, the search quietly fails.</span></div>
     </div>
   </div>
 </section>
@@ -346,9 +346,9 @@ p.lede b { color: var(--ink); }
     <span class="eyebrow">Judgment, not default</span>
     <h2>When retrieval is the wrong answer.</h2>
     <div class="cards three">
-      <div class="card"><span class="n">Just paste it</span><h3>It fits</h3><p>A ten page policy fits in a conversation easily. Retrieval adds failure modes and buys you nothing here.</p></div>
-      <div class="card"><span class="n">Fix the source</span><h3>Docs are a mess</h3><p>Retrieval over contradictory, outdated documents gives you confident answers from the wrong ones. Fix the documents first.</p></div>
-      <div class="card"><span class="n">Use a database</span><h3>It is a lookup</h3><p>"What is order 4471's status" is a query, not a question. Retrieval is the wrong tool for exact facts that live in a system.</p></div>
+      <div class="card"><span class="n">Just paste it</span><h3>It fits</h3><p>A ten page policy fits in a chat easily. Retrieval adds new ways to fail and gives you nothing here.</p></div>
+      <div class="card"><span class="n">Fix the source</span><h3>Docs are a mess</h3><p>If your documents disagree with each other or are out of date, retrieval gives you confident answers from the wrong ones. Fix the documents first.</p></div>
+      <div class="card"><span class="n">Use a database</span><h3>It is a lookup</h3><p>"What is the status of order 4471?" is a database lookup, not a question. Retrieval is the wrong tool for exact facts that live in a system.</p></div>
     </div>
   </div>
 </section>
@@ -359,9 +359,9 @@ p.lede b { color: var(--ink); }
     <span class="eyebrow">Debrief</span>
     <h2>What you can now decide on your own.</h2>
     <ul class="qs">
-      <li>Whether this problem needs pasting, files, or a real system. Usually the first.</li>
-      <li>Whether an answer came from your documents, or from the model's general knowledge dressed up like it did.</li>
-      <li>Whether a vendor's "trained on your data" claim actually means retrieval, which it almost always does.</li>
+      <li>Whether your problem needs pasting, files, or a real system. Usually it is the first one.</li>
+      <li>Whether an answer came from your documents, or from the model's general knowledge pretending to be your documents.</li>
+      <li>Whether a company saying "trained on your data" really means retrieval. It almost always does.</li>
       <li>What to check first when a grounded agent starts being confidently wrong.</li>
     </ul>
   </div>
@@ -372,7 +372,7 @@ p.lede b { color: var(--ink); }
   <div class="slide-inner">
     <span class="eyebrow">Before you go</span>
     <h1>Which document in your job,<br>if the agent had it,<br>would change the answer?</h1>
-    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Write it down. Then go and check whether it is current, because now you know it will be believed either way.</p>
+    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Write it down. Then check that it is up to date, because now you know the model will believe it either way.</p>
     <div class="title-meta">
       <span>Next &middot; Session 05 <b>Make it run without you</b></span>
     </div>

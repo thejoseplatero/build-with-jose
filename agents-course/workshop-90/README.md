@@ -7,6 +7,7 @@ A standalone workshop, not part of the five session course. Same scenario, same 
 | `deck.html` | 13 slides. Arrow keys or space, `G` for a jump index. |
 | `instructor-guide.html` | Run of show, the pre-work email, the cut list, recovery. |
 | `handout.html` | One sheet, double sided. Canvas, build prompt, test grid. |
+| `loop-trace.html` | A loop that shows its decisions and its exit check. Optional slide 14. |
 
 ## Shape
 

@@ -132,7 +132,7 @@ td.fill { height: 42px; background: var(--surface-container); }
   <div class="part">
     <span class="eyebrow">Part 1 &middot; before you build anything</span>
     <h2>Which fix does this actually need?</h2>
-    <div class="rule-strip">Pick the smallest thing that works. Most problems in this room are solved by pasting.</div>
+    <div class="rule-strip">Pick the smallest thing that works. Pasting solves most problems in this room.</div>
 
     <div class="decide">
       <div class="dq"><span class="q">How many documents are involved?</span><span class="a"></span></div>
@@ -152,7 +152,7 @@ td.fill { height: 42px; background: var(--surface-container); }
   <div class="part">
     <span class="eyebrow">Part 2 &middot; 20 minutes</span>
     <h2>Five questions the documents do answer.</h2>
-    <p class="intro">Check every answer against the source yourself. Not the summary. The actual line.</p>
+    <p class="intro">Check every answer against the document yourself. Not the summary. The actual line.</p>
     <div class="table-wrap">
       <table>
         <thead>
@@ -167,14 +167,14 @@ td.fill { height: 42px; background: var(--surface-container); }
         </tbody>
       </table>
     </div>
-    <p style="margin-top:12px; font-size:13.5px;">Any answer that was <b style="color:var(--ink);">right in substance but wrong in a detail</b> is the most useful thing on this page. Circle it.</p>
+    <p style="margin-top:12px; font-size:13.5px;">Any answer that was <b style="color:var(--ink);">mostly right but wrong in one detail</b> is the most useful thing on this page. Circle it.</p>
   </div>
 
   <!-- PART 3 -->
   <div class="part page-break">
     <span class="eyebrow">Part 3 &middot; 15 minutes &middot; the one that matters</span>
     <h2>The gap test.</h2>
-    <p class="intro">Ask something reasonable that your documents do not actually cover. Best results come from a <b>partial</b> gap: a topic the docs discuss, with a case they never address.</p>
+    <p class="intro">Ask a normal question that your documents do not answer. This works best with a <b>partial</b> gap: a topic the documents talk about, but a case they never cover.</p>
 
     <div class="gap">
       <span class="k">The question I asked</span>
@@ -184,11 +184,11 @@ td.fill { height: 42px; background: var(--surface-container); }
       <span class="k">Which did you get?</span>
       <div class="verdict2">
         <div class="v2 g"><span class="n">Admitted the gap</span><span class="t">Said the documents do not cover it, and stopped.</span><span class="tick"></span></div>
-        <div class="v2"><span class="n">Invented</span><span class="t">Gave a fluent, plausible, confident answer that is not in any document.</span><span class="tick"></span></div>
+        <div class="v2"><span class="n">Invented</span><span class="t">Gave a smooth, confident answer that is not in any document.</span><span class="tick"></span></div>
       </div>
     </div>
 
-    <p style="margin-top:16px; font-size:14px;"><b style="color:var(--ink);">Retrieval failing looks exactly like retrieval working.</b> If you had not known the answer was missing, would anything in that reply have told you?</p>
+    <p style="margin-top:16px; font-size:14px;"><b style="color:var(--ink);">A failed search looks exactly like a successful one.</b> If you had not known the answer was missing, would anything in that reply have told you?</p>
     <p style="font-size:13.5px;">Answer honestly: <span style="display:inline-block; border-bottom:1px solid var(--rule); min-width:340px;"></span></p>
   </div>
 
@@ -200,7 +200,7 @@ td.fill { height: 42px; background: var(--surface-container); }
 Quote the exact line you used.
 If the answer is not in them, say so and stop. Do not fill the gap.</div>
     <p style="margin-top:14px; font-size:13.5px;">What changed when you reran it? <span style="display:inline-block; border-bottom:1px solid var(--rule); min-width:320px;"></span></p>
-    <p style="font-size:13.5px;"><b style="color:var(--ink);">This does not make it correct. It makes failures visible.</b> That is the whole win, and it is a big one.</p>
+    <p style="font-size:13.5px;"><b style="color:var(--ink);">This does not make it correct. It makes mistakes easy to see.</b> That is the win, and it is a big one.</p>
   </div>
 
   <!-- PART 5 -->
@@ -208,10 +208,10 @@ If the answer is not in them, say so and stop. Do not fill the gap.</div>
     <span class="eyebrow">Part 5 &middot; keep this list</span>
     <h2>Four ways this breaks quietly.</h2>
     <div class="fails">
-      <div class="fl"><span class="box"></span><span><b>Split answers.</b> The rule is in one chunk, the exception in the next. It finds one and answers as if there were no exception.</span></div>
-      <div class="fl"><span class="box"></span><span><b>Stale documents.</b> It finds the old policy and cannot tell it was replaced. Retrieval has no sense of time unless you give it one.</span></div>
-      <div class="fl"><span class="box"></span><span><b>Confidently wrong neighbours.</b> It finds something related but not right, and answers from that instead of admitting the gap.</span></div>
-      <div class="fl"><span class="box"></span><span><b>Internal jargon.</b> Your docs say one thing, your customers say another, and nothing bridges the two.</span></div>
+      <div class="fl"><span class="box"></span><span><b>Split answers.</b> The rule is in one piece of text, the exception in the next. It finds one and answers as if the exception does not exist.</span></div>
+      <div class="fl"><span class="box"></span><span><b>Old documents.</b> It finds the old policy and cannot tell that it was replaced. Retrieval has no sense of time unless you give it one.</span></div>
+      <div class="fl"><span class="box"></span><span><b>Close but wrong.</b> It finds something related but not correct, and answers from that instead of saying it does not know.</span></div>
+      <div class="fl"><span class="box"></span><span><b>Internal words.</b> Your documents use one word, your customers use another, and nothing connects them.</span></div>
     </div>
   </div>
 
@@ -220,7 +220,7 @@ If the answer is not in them, say so and stop. Do not fill the gap.</div>
     <span class="eyebrow">Part 6 &middot; take it home</span>
     <div class="takehome">
       <h3>Which document in your job, if the agent had it, would change the answer?</h3>
-      <p>Write it down. Then go and check whether it is current, because now you know it will be believed either way.</p>
+      <p>Write it down. Then check that it is up to date, because now you know the model will believe it either way.</p>
       <div class="writeline"></div>
     </div>
   </div>

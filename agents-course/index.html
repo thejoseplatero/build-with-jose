@@ -1,0 +1,206 @@
+<title>Teaching Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --surface: #fcf9f6; --surface-container: #f0edea;
+  --ink: #15171c; --ink-soft: #3d3a36; --ink-mute: #6c655e;
+  --ink-10: rgba(21,23,28,0.10); --ink-06: rgba(21,23,28,0.06);
+  --orange: #ff4a1c; --orange-deep: #d6310a;
+  --accent-text: var(--orange-deep); --orange-soft: #ffe4dc;
+  --paper: #ffffff; --char: #1c1c1a; --good: #1f6f4a; --good-soft: #e0f0e7;
+  --serif: "Literata", "Iowan Old Style", Georgia, serif;
+  --sans: "Hanken Grotesk", -apple-system, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --max: 1040px;
+}
+:root[data-theme="dark"] {
+  --surface: #14130f; --surface-container: #1e1c18; --ink: #f6f3ee;
+  --ink-soft: #d8d2c8; --ink-mute: #9a9287; --ink-10: rgba(246,243,238,0.14);
+  --orange: #ff6a3f; --orange-deep: #ff8a63; --orange-soft: #3a1d13;
+  --paper: #1c1a16; --char: #0e0d0b; --good: #6fc79b; --good-soft: #16281f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #14130f; --surface-container: #1e1c18; --ink: #f6f3ee;
+    --ink-soft: #d8d2c8; --ink-mute: #9a9287; --ink-10: rgba(246,243,238,0.14);
+    --orange: #ff6a3f; --orange-deep: #ff8a63; --orange-soft: #3a1d13;
+    --paper: #1c1a16; --char: #0e0d0b; --good: #6fc79b; --good-soft: #16281f;
+  }
+}
+.cmd, .now { --accent-text: #ff9c7a; }
+* , *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 40px 24px 80px; }
+h1,h2,h3 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+p { color: var(--ink-soft); margin: 0 0 12px; max-width: 68ch; }
+a { color: inherit; }
+code { font-family: var(--mono); background: var(--surface-container); border: 1px solid var(--ink-10); padding: 2px 6px; font-size: 0.9em; }
+
+.head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; border-bottom: 1.5px solid var(--ink); padding-bottom: 20px; margin-bottom: 26px; flex-wrap: wrap; }
+.mark { display: inline-flex; padding: 6px; border: 1.5px solid var(--ink); background: var(--paper); }
+.eyebrow { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); display: block; margin-bottom: 10px; }
+.head h1 { font-size: clamp(28px,4.4vw,40px); margin: 0 0 8px; }
+
+.now { background: var(--char); color: #f6f3ee; border: 1.5px solid var(--ink); box-shadow: 6px 6px 0 var(--orange); padding: 22px 24px; margin-bottom: 30px; }
+.now .k { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: #ff9c7a; display: block; margin-bottom: 10px; }
+.now h2 { color: #fff; font-size: 20px; margin: 0 0 8px; }
+.now p { color: #cfc9c1; font-size: 14px; margin: 0 0 12px; }
+.now code { background: rgba(246,243,238,0.1); border-color: rgba(246,243,238,0.2); color: #ffb08f; }
+.now .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.now a.btn { background: var(--orange-deep); color: #fff; border: 1.5px solid #f6f3ee; padding: 11px 18px; font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; }
+.now a.btn.ghost { background: transparent; color: #f6f3ee; }
+.now a.btn:hover { background: #fff; color: var(--char); }
+
+section { margin-bottom: 34px; }
+section > h2 { font-size: 21px; margin: 0 0 4px; }
+section > p.sub { font-size: 14px; color: var(--ink-mute); margin: 0 0 16px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 12px; }
+.card { border: 1.5px solid var(--ink); background: var(--paper); padding: 16px 18px; }
+.card h3 { font-size: 16px; margin: 0 0 3px; }
+.card .n { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--accent-text); display: block; margin-bottom: 8px; }
+.card .d { font-size: 12.5px; color: var(--ink-mute); line-height: 1.4; margin-bottom: 12px; }
+.links { display: flex; flex-wrap: wrap; gap: 7px; }
+.links a {
+  font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  border: 1.5px solid var(--ink); background: var(--surface); color: var(--ink);
+  padding: 7px 11px; text-decoration: none;
+}
+.links a:hover { background: var(--orange-deep); color: #fff; }
+.links a:focus-visible { outline: 3px solid var(--orange-deep); outline-offset: 2px; }
+.links a.key { background: var(--orange-soft); }
+.links a.key:hover { background: var(--orange-deep); }
+
+.strip { border: 1.5px solid var(--ink); background: var(--paper); padding: 16px 18px; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; }
+.strip .t { font-size: 14px; color: var(--ink-soft); }
+.strip .t b { color: var(--ink); }
+
+.cmd { background: var(--char); color: #e8e3db; border: 1.5px solid var(--ink); padding: 16px 18px; font-family: var(--mono); font-size: 13px; line-height: 1.7; margin: 14px 0; white-space: pre-wrap; }
+.cmd .c { color: #9a9287; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; display: block; margin-bottom: 8px; }
+.cmd b { color: #ffb08f; }
+
+.foot { border-top: 1.5px solid var(--ink); margin-top: 40px; padding-top: 16px; font-family: var(--mono); font-size: 11px; color: var(--ink-mute); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+@media (max-width: 640px) { .strip { grid-template-columns: 1fr; } }
+</style>
+
+<div class="wrap">
+
+  <div class="head">
+    <div style="display:flex; gap:12px; align-items:flex-start;">
+      <span class="mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 11 11" shape-rendering="crispEdges">
+          <g fill="currentColor">
+            <rect x="1" y="1" width="2" height="2"></rect><rect x="3" y="1" width="2" height="2"></rect><rect x="5" y="1" width="2" height="2"></rect>
+            <rect x="1" y="3" width="2" height="2"></rect><rect x="7" y="3" width="2" height="2"></rect>
+            <rect x="1" y="5" width="2" height="2"></rect><rect x="3" y="5" width="2" height="2"></rect><rect x="5" y="5" width="2" height="2"></rect>
+            <rect x="1" y="7" width="2" height="2"></rect><rect x="7" y="7" width="2" height="2"></rect>
+          </g>
+          <rect x="7" y="1" width="2" height="2" fill="#ff4a1c"></rect>
+        </svg>
+      </span>
+      <div>
+        <span class="eyebrow">Everything, one page</span>
+        <h1>Teaching Desk</h1>
+        <p style="margin:0;">Bookmark this page. Every deck, guide and handout opens from here.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="now">
+    <span class="k">Before you teach</span>
+    <h2>Reset the demo folder first.</h2>
+    <p>This deletes the three specialists so you build them live. It leaves the safety net alone. Run it every single time, even when you are sure you already did.</p>
+    <div class="cmd"><span class="c">In Terminal, or type /reset-demo in the Claude Code app</span>bash <b>~/build-with-jose/agents-course/demo/reset.sh</b></div>
+    <p><b style="color:#fff;">Session 03 is the exception.</b> Do not reset before it. It needs session 02's agents alive so you can break them.</p>
+    <div class="row">
+      <a class="btn" href="workshop-90/instructor-guide.html">90 min runsheet</a>
+      <a class="btn ghost" href="workshop-90/loop-trace.html">Loop trace tool</a>
+      <a class="btn ghost" href="demo/TEST-MESSAGES.md">The five messages</a>
+    </div>
+  </div>
+
+  <section>
+    <h2>The 90 minute workshop</h2>
+    <p class="sub">One standalone session. Use this when you only get the room once.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="n">Run this</span>
+        <h3>The Agent Workshop</h3>
+        <p class="d">13 slides plus 3 optional. 57 of the 90 minutes are hands on.</p>
+        <div class="links">
+          <a class="key" href="workshop-90/deck.html">Deck</a>
+          <a href="workshop-90/instructor-guide.html">Guide</a>
+          <a href="workshop-90/handout.html">Handout</a>
+          <a href="workshop-90/loop-trace.html">Loop trace</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The five session course</h2>
+    <p class="sub">From Prompt to Agent. Each session is 90 minutes and depends on the one before it.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="n">Session 01</span><h3>Workflow or agent?</h3>
+        <p class="d">The difference, and the loop underneath it.</p>
+        <div class="links"><a class="key" href="session-01/deck.html">Deck</a><a href="session-01/instructor-guide.html">Guide</a><a href="session-01/handout.html">Handout</a></div>
+      </div>
+      <div class="card">
+        <span class="n">Session 02</span><h3>Build one</h3>
+        <p class="d">Three specialists and a decision you may not write a rule for.</p>
+        <div class="links"><a class="key" href="session-02/deck.html">Deck</a><a href="session-02/instructor-guide.html">Guide</a><a href="session-02/handout.html">Handout</a></div>
+      </div>
+      <div class="card">
+        <span class="n">Session 03</span><h3>How do you know it works?</h3>
+        <p class="d">Testing, built around a live break. Do not reset before this one.</p>
+        <div class="links"><a class="key" href="session-03/deck.html">Deck</a><a href="session-03/instructor-guide.html">Guide</a><a href="session-03/handout.html">Handout</a></div>
+      </div>
+      <div class="card">
+        <span class="n">Session 04</span><h3>Give it your knowledge</h3>
+        <p class="d">Retrieval, and what it does at the edges of what it knows.</p>
+        <div class="links"><a class="key" href="session-04/deck.html">Deck</a><a href="session-04/instructor-guide.html">Guide</a><a href="session-04/handout.html">Handout</a></div>
+      </div>
+      <div class="card">
+        <span class="n">Session 05</span><h3>Make it run without you</h3>
+        <p class="d">Loop engineering, and the half about holding back.</p>
+        <div class="links"><a class="key" href="session-05/deck.html">Deck</a><a href="session-05/instructor-guide.html">Guide</a><a href="session-05/handout.html">Handout</a></div>
+      </div>
+      <div class="card">
+        <span class="n">Overview</span><h3>Course spine</h3>
+        <p class="d">What the five sessions are, and what students leave with.</p>
+        <div class="links"><a href="course-spine.html">Open</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Demo folder and brand</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="n">Live demo</span><h3>Northwind support</h3>
+        <p class="d">Reset script, the five test messages, and the finished agents as a safety net.</p>
+        <div class="links"><a href="demo/README.md">Read me</a><a href="demo/TEST-MESSAGES.md">Messages</a><a href="demo/backup-agents/returns-agent.md">Backup agent</a></div>
+      </div>
+      <div class="card">
+        <span class="n">Design</span><h3>Brand system</h3>
+        <p class="d">Tokens, rules, and every component rendered.</p>
+        <div class="links"><a href="../brand/specimen.html">Specimen</a><a href="../brand/design-system.md">Rules</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="strip">
+      <div class="t"><b>Want these in your bookmarks bar?</b> Open <code>chrome://bookmarks</code>, click the three dots, choose Import bookmarks from HTML file, and pick <code>bookmarks.html</code> from this folder. You get one folder with everything in it.</div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span>Teaching Desk &middot; From Prompt to Agent</span>
+    <span>Build with Jose</span>
+  </div>
+</div>

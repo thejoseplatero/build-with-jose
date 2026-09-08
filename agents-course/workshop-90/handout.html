@@ -154,7 +154,7 @@ tr.hot td.fill { background: #ffd9cc; }
   <div class="part">
     <span class="eyebrow">Part 1 &middot; 12 minutes</span>
     <h2>The canvas.</h2>
-    <div class="rule-strip">Only one box decides which agent gets picked. The rest decide how it behaves once picked.</div>
+    <div class="rule-strip">Only one box decides which agent is picked. The others decide how it behaves after that.</div>
     <div class="canvas">
       <div class="cell tall">
         <span class="lbl">Persona &amp; guardrails</span>
@@ -164,7 +164,7 @@ tr.hot td.fill { background: #ffd9cc; }
       </div>
       <div class="cell route">
         <span class="lbl">When this applies</span>
-        <span class="hint">Be specific enough that no other agent could claim the same message.</span>
+        <span class="hint">Be clear enough that no other agent could take the same message.</span>
         <div class="lines"></div>
         <span class="flag">This box does the routing</span>
       </div>
@@ -186,7 +186,7 @@ tr.hot td.fill { background: #ffd9cc; }
       </div>
     </div>
     <ul class="qs">
-      <li><span class="box"></span><span>Read your "when this applies" box aloud to the other tables. Could theirs claim the same message? Fix it now.</span></li>
+      <li><span class="box"></span><span>Read your "when this applies" box out to the other tables. Could their agent take the same message? Fix it now.</span></li>
       <li><span class="box"></span><span>Name the one thing this agent is never allowed to decide on its own.</span></li>
     </ul>
   </div>
@@ -195,7 +195,7 @@ tr.hot td.fill { background: #ffd9cc; }
   <div class="part page-break">
     <span class="eyebrow">Part 2 &middot; 25 minutes</span>
     <h2>Turn the canvas into one message.</h2>
-    <p class="intro">Type this into the Claude Code chat. You will not open or edit a file. Claude writes it for you.</p>
+    <p class="intro">Type this into the Claude Code chat. You will not open or edit any file. Claude writes it for you.</p>
     <div class="fillbox">
       <div class="line">
         Create a Claude Code subagent named <span class="blank"></span>.
@@ -214,7 +214,7 @@ tr.hot td.fill { background: #ffd9cc; }
   <div class="part">
     <span class="eyebrow">Part 3 &middot; test and score</span>
     <h2>Five fixed cases.</h2>
-    <p class="intro">Send each to the main chat on its own. Do not name an agent. Write down which specialist got picked, and watch the transcript, not just the reply.</p>
+    <p class="intro">Send each one to the main chat on its own. Do not name an agent. Write down which specialist was picked, and watch the conversation, not just the reply.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th style="width:20px;">#</th><th style="width:38%;">Message</th><th>You expected</th><th>What happened</th><th style="width:54px;">Match</th></tr></thead>
@@ -228,7 +228,7 @@ tr.hot td.fill { background: #ffd9cc; }
       </table>
     </div>
     <p style="margin-top:12px; font-size:13.5px;"><b style="color:var(--ink);">Message 5 has no right answer.</b> Write what you argued for, and what the model chose. If they differ, write down why: <span style="display:inline-block; border-bottom:1px solid var(--rule); min-width:280px;"></span></p>
-    <p style="font-size:13.5px;">This grid is an eval. Rerun all five every time you change a description, because one good answer proves nothing.</p>
+    <p style="font-size:13.5px;">This grid is a test set. Run all five again every time you change a description, because one good answer proves nothing.</p>
   </div>
 
   <!-- PART 4 -->
@@ -237,14 +237,14 @@ tr.hot td.fill { background: #ffd9cc; }
     <h2>What you can do now.</h2>
     <div class="three">
       <div class="tk"><span class="n">01</span><p><b>Tell a workflow from an agent</b> in one question, including in a vendor pitch.</p></div>
-      <div class="tk"><span class="n">02</span><p><b>A description is the interface.</b> How well you wrote it is what made the routing work. That is writing, not code.</p></div>
-      <div class="tk"><span class="n">03</span><p><b>One good answer proves nothing.</b> A fixed set you rerun is what tells you it works.</p></div>
+      <div class="tk"><span class="n">02</span><p><b>The description is the control.</b> How well you wrote it is what made the sorting work. That is writing, not code.</p></div>
+      <div class="tk"><span class="n">03</span><p><b>One good answer proves nothing.</b> A fixed set of cases that you run again is what tells you it works.</p></div>
     </div>
 
     <div class="closing">
       <span class="k">Before you go</span>
       <h3>Where in your job is someone doing this triage by hand right now?</h3>
-      <p>Reading something, deciding where it goes, passing it on. Write it down. That is the one you build next week.</p>
+      <p>Someone reads something, decides where it goes, and passes it on. Write it down. That is the one you build next week.</p>
       <div class="writeline"></div>
     </div>
   </div>
@@ -253,7 +253,7 @@ tr.hot td.fill { background: #ffd9cc; }
   <div class="part">
     <span class="eyebrow">If we ran the extension</span>
     <h2>One decision you would not hand over.</h2>
-    <p class="intro">Not because the model is bad. Because being wrong there costs more than being fast is worth, or because someone has to be accountable by name.</p>
+    <p class="intro">Not because the model is bad. Because a mistake there costs more than the time you would save. Or because one named person has to be responsible.</p>
     <div class="fillbox">
       <div class="line">
         The decision: <span class="blank long"></span>

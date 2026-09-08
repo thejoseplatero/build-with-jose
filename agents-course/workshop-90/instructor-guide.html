@@ -149,7 +149,7 @@ footer.bot .fine { font-family: var(--mono); font-size: 11px; color: var(--ink-m
     <p class="sub">This is the five session course compressed to its load-bearing hour and a half: the distinction, one real build, and the beginning of a habit. Evals and loop engineering appear as a closing hook, not as content.</p>
     <div class="facts">
       <span class="fact">Runs <b>90 min</b></span>
-      <span class="fact">Deck <b>13 + 2 optional</b></span>
+      <span class="fact">Deck <b>13 + 3 optional</b></span>
       <span class="fact">Hands on <b>57 of 90 min</b></span>
       <span class="fact">Biggest risk <b>Setup</b></span>
     </div>
@@ -269,7 +269,7 @@ it before the session rather than during it.</div>
     <h2>Cut in this order, and no other.</h2>
     <p class="lede">Ninety minutes will feel like sixty. Decide the cuts before the room, not during it.</p>
     <div class="cutlist">
-      <div class="cutrow"><span class="o">1st</span><span class="w">Slides 14 and 15, the loop extension. They are a bonus, never the plan.</span><span class="g">saves 12 min</span></div>
+      <div class="cutrow"><span class="o">1st</span><span class="w">Slides 14 to 16, the loop extension. They are a bonus, never the plan.</span><span class="g">saves 17 min</span></div>
       <div class="cutrow"><span class="o">2nd</span><span class="w">The scoring block. Name the habit in one sentence from the slide and move on.</span><span class="g">saves 6 min</span></div>
       <div class="cutrow"><span class="o">3rd</span><span class="w">Messages two and three. Run one, four, and five only.</span><span class="g">saves 6 min</span></div>
       <div class="cutrow"><span class="o">4th</span><span class="w">The worked Returns canvas. Hand it out instead of walking it.</span><span class="g">saves 5 min</span></div>
@@ -328,8 +328,8 @@ it before the session rather than during it.</div>
 
 <section aria-label="The optional extension">
   <div class="wrap">
-    <span class="eyebrow">Slides 14 and 15</span>
-    <h2>The optional loop extension, and why it is only twelve minutes.</h2>
+    <span class="eyebrow">Slides 14 to 16</span>
+    <h2>The optional loop extension, and why it is only seventeen minutes.</h2>
     <p class="lede">Loop engineering is not harder than agents. It is harder to <i>demonstrate</i>, which is a different problem and it changes what you can teach in a room.</p>
 
     <div class="critical">
@@ -339,10 +339,20 @@ it before the session rather than during it.</div>
       <p style="margin-bottom:0;">The second problem is that the interesting half is judgment, not mechanism. The five primitives take ten minutes. Deciding what should never run unattended takes scar tissue, and a room that built its first agent forty minutes ago has none yet.</p>
     </div>
 
-    <p style="margin-top:26px;">So the extension teaches the one slice that <b style="color:var(--ink);">is</b> demonstrable in minutes, and skips the rest honestly.</p>
+    <p style="margin-top:26px;">So the extension shows the two parts that <b style="color:var(--ink);">are</b> visible in minutes, and skips the rest honestly. A traced loop makes the decision and the exit check visible. Asking twice makes the checker idea real.</p>
 
     <div class="block key">
-      <div class="block-head"><span class="clock">14</span><h3>Ask it twice</h3><span class="len">6 min</span></div>
+      <div class="block-head"><span class="clock">14</span><h3>Watch a loop run</h3><span class="len">6 min</span></div>
+      <div class="block-body">
+        <p>Open <code>loop-trace.html</code> on the projector. It shows a loop that says what it decided and why at every turn, and whether it is allowed to stop.</p>
+        <p>Run job 1 first so they see the exit check. Then job 3, which stops on turn one because nothing had changed. Then job 2 twice, with the turn limit at 5 and then at 6.</p>
+        <div class="say"><span class="k">The line that lands</span><p>"Same job, same loop, different ending. The limit is not a suggestion. It can stop the work half done, and nothing failed."</p></div>
+        <div class="watch"><span class="k">Why this tool exists</span><p>A real loop pays off over days, so you cannot show one in a room. This shows the part that matters, which is the decision at each turn and the check at the end, in about sixty seconds.</p></div>
+      </div>
+    </div>
+
+    <div class="block key">
+      <div class="block-head"><span class="clock">15</span><h3>Ask it twice</h3><span class="len">6 min</span></div>
       <div class="block-body">
         <p>Same chat, right after a specialist replied: <i>"Did you handle that well?"</i> It will say yes and justify itself. Then a fresh chat with no history, pasted message and reply, told to find what is wrong and not be generous. The second one finds things.</p>
         <div class="say"><span class="k">The line</span><p>"The first one has a stake in the answer and remembers why it wrote it. The second one has neither. That's the whole idea behind a checker."</p></div>
@@ -351,7 +361,7 @@ it before the session rather than during it.</div>
     </div>
 
     <div class="block key">
-      <div class="block-head"><span class="clock">15</span><h3>One line, not a list</h3><span class="len">5 min</span></div>
+      <div class="block-head"><span class="clock">16</span><h3>One line, not a list</h3><span class="len">5 min</span></div>
       <div class="block-body">
         <p>One decision from their own job that they would not hand over even with a perfect checker. Written down, on the handout, before they leave.</p>
         <div class="watch"><span class="k">Keep it to one</span><p>The full session asks for four and gives it ten minutes with the room already warmed up. Asking for four here produces three items of filler. One real one beats it.</p></div>
@@ -379,7 +389,7 @@ it before the session rather than during it.</div>
     <p>Cutting them is the point. Three topics taught shallowly leaves people with vocabulary. One topic built properly leaves them with something that runs and a habit they can use on Monday.</p>
     <div class="watch">
       <span class="k">If you get two hours instead</span>
-      <p>Do not add a topic. Add ten minutes to the build, ten to testing, then the regression demo from session 03, which is the strongest single moment in the whole course and needs about fifteen minutes. Run slides 14 and 15 after that if the room is still with you.</p>
+      <p>Do not add a topic. Add ten minutes to the build, ten to testing, then the regression demo from session 03, which is the strongest single moment in the whole course and needs about fifteen minutes. Run slides 14 to 16 after that if the room still has energy.</p>
     </div>
   </div>
 </section>

@@ -1,0 +1,301 @@
+<title>Loop Trace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Single-theme by design: this gets projected. */
+:root {
+  --surface: #fcf9f6; --surface-container: #f0edea;
+  --ink: #15171c; --ink-soft: #3d3a36; --ink-mute: #6c655e;
+  --ink-10: rgba(21,23,28,0.10); --ink-06: rgba(21,23,28,0.06);
+  --orange: #ff4a1c; --orange-deep: #d6310a;
+  --accent-text: var(--orange-deep);
+  --orange-soft: #ffe4dc;
+  --paper: #ffffff; --char: #1c1c1a;
+  --good: #1f6f4a; --good-soft: #e0f0e7;
+  --serif: "Literata", "Iowan Old Style", Georgia, serif;
+  --sans: "Hanken Grotesk", -apple-system, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --max: 1000px;
+}
+* , *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 36px 24px 80px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+p { color: var(--ink-soft); margin: 0 0 12px; max-width: 68ch; }
+
+.head { border-bottom: 1.5px solid var(--ink); padding-bottom: 20px; margin-bottom: 26px; }
+.eyebrow { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); display: block; margin-bottom: 10px; }
+.head h1 { font-size: clamp(28px, 4.4vw, 40px); margin: 0 0 12px; }
+.head p { font-size: 16px; margin: 0; }
+
+/* controls */
+.controls { border: 1.5px solid var(--ink); background: var(--paper); padding: 18px 20px; box-shadow: 5px 5px 0 var(--ink); margin-bottom: 26px; }
+.crow { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field .k { font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mute); }
+select, input[type=range] { font-family: var(--mono); font-size: 13px; }
+select { border: 1.5px solid var(--ink); background: var(--surface); padding: 9px 11px; color: var(--ink); min-width: 230px; }
+input[type=range] { width: 150px; accent-color: var(--orange-deep); }
+.turnval { font-family: var(--mono); font-weight: 700; font-size: 15px; color: var(--accent-text); min-width: 22px; display: inline-block; }
+button {
+  font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  border: 1.5px solid var(--ink); background: var(--orange-deep); color: #fff;
+  padding: 12px 20px; cursor: pointer; box-shadow: 4px 4px 0 var(--ink);
+  transition: transform .1s ease, box-shadow .1s ease;
+}
+button:hover:not(:disabled) { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); }
+button:focus-visible { outline: 3px solid var(--orange-deep); outline-offset: 3px; }
+button.ghost { background: var(--surface); color: var(--ink); }
+button:disabled { opacity: .4; cursor: not-allowed; box-shadow: 4px 4px 0 var(--ink-10); }
+.goal { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--ink-10); font-size: 14px; color: var(--ink-soft); }
+.goal b { color: var(--ink); }
+.goal .stop { font-family: var(--mono); font-size: 12.5px; color: var(--accent-text); }
+
+/* trace */
+.trace { display: grid; gap: 12px; }
+.turn { border: 1.5px solid var(--ink); background: var(--paper); }
+.turn-head { display: flex; align-items: baseline; gap: 12px; padding: 11px 16px; background: var(--surface-container); border-bottom: 1px solid var(--ink-10); }
+.turn-head .n { font-family: var(--mono); font-weight: 700; font-size: 13px; color: var(--accent-text); letter-spacing: 0.08em; }
+.turn-head .t { font-size: 14px; color: var(--ink-soft); }
+.turn-body { padding: 14px 16px; display: grid; gap: 9px; }
+.line { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: baseline; }
+.line .k { font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--ink-mute); padding-top: 3px; }
+.line .v { font-size: 14.5px; color: var(--ink-soft); line-height: 1.45; }
+.line .v code { font-family: var(--mono); font-size: 12.5px; background: var(--surface-container); border: 1px solid var(--ink-10); padding: 2px 6px; }
+.line.why .v { font-style: italic; color: var(--ink); }
+.line.check { border-top: 1px dashed var(--ink-10); padding-top: 10px; margin-top: 2px; }
+.line.check .v { font-family: var(--mono); font-size: 13px; }
+.no { color: var(--ink-mute); }
+.yes { color: var(--good); font-weight: 700; }
+
+/* endings */
+.end { border: 1.5px solid var(--ink); padding: 20px 22px; }
+.end .k { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; display: block; margin-bottom: 8px; }
+.end h3 { font-size: 19px; margin: 0 0 6px; }
+.end p { font-size: 14.5px; margin: 0; }
+.end.done { background: var(--good-soft); border-color: var(--good); box-shadow: 6px 6px 0 var(--good); }
+.end.done .k { color: var(--good); }
+.end.capped { background: var(--orange-soft); border-color: var(--orange); box-shadow: 6px 6px 0 var(--orange); }
+.end.capped .k { color: var(--orange-deep); }
+
+.hint { font-family: var(--mono); font-size: 12px; color: var(--ink-mute); margin-top: 20px; }
+.notes { margin-top: 34px; border-top: 1.5px solid var(--ink); padding-top: 22px; }
+.notes h2 { font-size: 21px; margin: 0 0 12px; }
+.notes ul { margin: 0; padding-left: 20px; }
+.notes li { font-size: 14.5px; color: var(--ink-soft); margin-bottom: 9px; line-height: 1.5; }
+.notes li b { color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) { button { transition: none; } .turn { animation: none !important; } }
+@keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.turn, .end { animation: pop .18s ease; }
+@media (max-width: 640px) { .line { grid-template-columns: 1fr; gap: 2px; } .crow { flex-direction: column; align-items: stretch; } select { min-width: 0; width: 100%; } }
+</style>
+
+<div class="wrap">
+
+  <div class="head">
+    <span class="eyebrow">Watch a loop think</span>
+    <h1>Loop Trace</h1>
+    <p>A loop normally hides its work. This one says what it looked at, what it decided, why, and whether it is allowed to stop. Press Run. Then change the turn limit and run it again.</p>
+  </div>
+
+  <div class="controls">
+    <div class="crow">
+      <div class="field">
+        <span class="k">Job</span>
+        <select id="scenario" aria-label="Choose a job for the loop"></select>
+      </div>
+      <div class="field">
+        <span class="k">Turn limit</span>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <input type="range" id="cap" min="1" max="8" value="5" aria-label="Maximum turns">
+          <span class="turnval" id="capval">5</span>
+        </div>
+      </div>
+      <button id="run">Run</button>
+      <button id="step" class="ghost">Step</button>
+      <button id="reset" class="ghost">Reset</button>
+    </div>
+    <div class="goal" id="goal"></div>
+  </div>
+
+  <div class="trace" id="trace"></div>
+  <p class="hint" id="hint">Nothing has run yet.</p>
+
+  <div class="notes">
+    <h2>What to point at</h2>
+    <ul>
+      <li><b>The exit check at the end of every turn.</b> That single question is what makes it a loop and not a list. The loop keeps going only because the answer is no.</li>
+      <li><b>Job 3 stops on turn one.</b> Nothing had changed, so there was nothing to do. A good loop does nothing most of the time. That is not a failure.</li>
+      <li><b>Job 2 with the limit at 5 stops without finishing.</b> Raise the limit to 6 and run it again. Same job, same loop, different ending. The limit is a real cap, and it can stop the work half done.</li>
+      <li><b>Every turn shows a reason.</b> If you cannot see the reason, you cannot tell a stuck loop from a working one until a person notices.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+(function () {
+  var SCENARIOS = [
+    {
+      id: 'triage',
+      name: '1. Sort the support inbox',
+      goal: 'Every message in the inbox has been sent to a specialist.',
+      stop: 'inbox is empty',
+      turns: [
+        { look: 'The inbox. 3 messages, none sorted.', decide: 'Read the oldest one first.',
+          why: 'I cannot sort a message I have not read.',
+          act: 'Read(inbox, oldest)', result: '"I ordered the wrong size boots, can I send them back?"' },
+        { look: 'A message about sending boots back.', decide: 'Send it to the returns agent.',
+          why: 'It asks to send an item back. That matches returns, and only returns.',
+          act: 'Send(returns-agent)', result: 'Handled. 2 messages left.' },
+        { look: 'The next message. "Cancel me, I never use it."', decide: 'Send it to the retention agent.',
+          why: 'They want to stop paying. That is a cancellation, not a return.',
+          act: 'Send(retention-agent)', result: 'Handled. 1 message left.' },
+        { look: 'The last message. "This isn\'t what I expected."', decide: 'Do not sort it. Ask a question instead.',
+          why: 'This could be a return or a complaint. Guessing would send it to the wrong place.',
+          act: 'Reply(ask what they expected)', result: 'Waiting on the customer. 0 left to sort.' }
+      ],
+      doneAt: 4,
+      doneMsg: 'The inbox is empty, so the stop condition is true and the loop ends by itself.'
+    },
+    {
+      id: 'tests',
+      name: '2. Fix the failing test',
+      goal: 'The test suite passes.',
+      stop: 'all tests pass',
+      turns: [
+        { look: 'A request to fix a failing test.', decide: 'Run the tests first.',
+          why: 'I do not yet know which test fails, or why.',
+          act: 'Bash(npm test)', result: '1 failing: "signup sends a confirmation email"' },
+        { look: 'The name of the failing test.', decide: 'Read the email sending code.',
+          why: 'The test is about the email, so the fault is most likely there.',
+          act: 'Read(src/email/send.js)', result: 'The error is caught and thrown away on line 21.' },
+        { look: 'An error that is thrown away.', decide: 'Check the logs before changing anything.',
+          why: 'Removing the line would hide the real cause. The logs will show it.',
+          act: 'Bash(grep mailer logs/app.log)', result: 'auth failed: MAIL_API_KEY is not set' },
+        { look: 'A missing setting.', decide: 'Add the missing key to the example file.',
+          why: 'Anyone setting this project up would hit the same wall.',
+          act: 'Edit(.env.example)', result: 'Added MAIL_API_KEY.' },
+        { look: 'A change that is not tested yet.', decide: 'Run the tests again.',
+          why: 'A fix that is not rerun is only a guess.',
+          act: 'Bash(npm test)', result: 'Still 1 failing. The key is in the example, not the environment.' },
+        { look: 'The test still failing.', decide: 'Set the key in the local environment, then rerun.',
+          why: 'The example file documents the setting. It does not apply it.',
+          act: 'Bash(set key && npm test)', result: 'All tests pass.' }
+      ],
+      doneAt: 6,
+      doneMsg: 'The tests pass, so the stop condition is true and the loop ends by itself.'
+    },
+    {
+      id: 'weekly',
+      name: '3. Weekly check: has anything changed?',
+      goal: 'Report anything new since last week.',
+      stop: 'nothing new to report',
+      turns: [
+        { look: 'The note from last week\'s run, and today\'s data.', decide: 'Stop. There is nothing to do.',
+          why: 'The numbers are the same as last week. Writing a report saying "no change" adds noise, not information.',
+          act: 'Write(state: checked, no change)', result: 'Logged. No report sent.' }
+      ],
+      doneAt: 1,
+      doneMsg: 'Nothing had changed, so the loop stopped on turn one. Most weeks should end here.'
+    }
+  ];
+
+  var sel = document.getElementById('scenario'),
+      cap = document.getElementById('cap'), capval = document.getElementById('capval'),
+      trace = document.getElementById('trace'), goal = document.getElementById('goal'),
+      hint = document.getElementById('hint'),
+      bRun = document.getElementById('run'), bStep = document.getElementById('step'),
+      bReset = document.getElementById('reset');
+
+  SCENARIOS.forEach(function (s, i) {
+    var o = document.createElement('option'); o.value = i; o.textContent = s.name; sel.appendChild(o);
+  });
+
+  var cur = 0, shown = 0, timer = null;
+
+  function scenario() { return SCENARIOS[cur]; }
+  function limit() { return parseInt(cap.value, 10); }
+
+  function showGoal() {
+    var s = scenario();
+    goal.innerHTML = '<b>Goal:</b> ' + s.goal +
+      ' &nbsp; <span class="stop">stop when: ' + s.stop + '</span>';
+  }
+
+  function reset() {
+    if (timer) { clearInterval(timer); timer = null; }
+    shown = 0; trace.innerHTML = ''; hint.textContent = 'Nothing has run yet.';
+    bRun.disabled = false; bStep.disabled = false; showGoal();
+  }
+
+  function renderTurn(i) {
+    var t = scenario().turns[i], last = (i + 1) >= scenario().doneAt;
+    var el = document.createElement('div'); el.className = 'turn';
+    el.innerHTML =
+      '<div class="turn-head"><span class="n">TURN ' + (i + 1) + '</span><span class="t">' + t.look + '</span></div>' +
+      '<div class="turn-body">' +
+        '<div class="line"><span class="k">Decides</span><span class="v">' + t.decide + '</span></div>' +
+        '<div class="line why"><span class="k">Because</span><span class="v">' + t.why + '</span></div>' +
+        '<div class="line"><span class="k">Does</span><span class="v"><code>' + t.act + '</code></span></div>' +
+        '<div class="line"><span class="k">Result</span><span class="v">' + t.result + '</span></div>' +
+        '<div class="line check"><span class="k">Exit check</span><span class="v">' + scenario().stop + '? ' +
+          (last ? '<span class="yes">YES, stop here</span>' : '<span class="no">no, keep going</span>') + '</span></div>' +
+      '</div>';
+    trace.appendChild(el);
+  }
+
+  function renderEnd(kind) {
+    var s = scenario(), el = document.createElement('div');
+    if (kind === 'done') {
+      el.className = 'end done';
+      el.innerHTML = '<span class="k">Stopped on its own</span><h3>Finished on turn ' + s.doneAt + '.</h3><p>' + s.doneMsg + '</p>';
+    } else {
+      el.className = 'end capped';
+      el.innerHTML = '<span class="k">Stopped by the limit</span><h3>Hit the turn limit of ' + limit() + '. The job is not done.</h3>' +
+        '<p>This loop needed ' + s.doneAt + ' turns. It was cut off at ' + limit() +
+        '. Nothing failed. It simply ran out of turns, and it stopped in the middle. Raise the limit and run it again.</p>';
+    }
+    trace.appendChild(el);
+  }
+
+  function advance() {
+    var s = scenario(), max = Math.min(limit(), s.turns.length);
+    if (shown >= max) return finish();
+    renderTurn(shown); shown++;
+    hint.textContent = 'Turn ' + shown + ' of at most ' + limit() + '.';
+    if (shown >= max) finish();
+  }
+
+  function finish() {
+    if (timer) { clearInterval(timer); timer = null; }
+    var s = scenario();
+    if (trace.querySelector('.end')) return;
+    renderEnd(limit() >= s.doneAt ? 'done' : 'capped');
+    hint.textContent = limit() >= s.doneAt
+      ? 'The loop decided to stop. Nobody told it to.'
+      : 'The limit stopped it, not the loop.';
+    bRun.disabled = true; bStep.disabled = true;
+  }
+
+  bRun.addEventListener('click', function () {
+    if (timer) return;
+    if (trace.querySelector('.end')) reset();
+    var slow = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    advance();
+    timer = setInterval(advance, slow ? 250 : 900);
+  });
+  bStep.addEventListener('click', function () {
+    if (timer) { clearInterval(timer); timer = null; }
+    if (trace.querySelector('.end')) reset();
+    advance();
+  });
+  bReset.addEventListener('click', reset);
+  sel.addEventListener('change', function () { cur = parseInt(sel.value, 10); reset(); });
+  cap.addEventListener('input', function () { capval.textContent = cap.value; reset(); });
+
+  showGoal();
+})();
+</script>

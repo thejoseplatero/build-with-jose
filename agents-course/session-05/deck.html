@@ -123,7 +123,7 @@ p.lede b { color: var(--ink); }
     </span>
     <span class="eyebrow">Session 05 &middot; From Prompt to Agent</span>
     <h1>Make it run<br>without you.</h1>
-    <p class="lede">Half of this session is how. The other half is when not to, and that half is the one I am still working out.</p>
+    <p class="lede">Half of this session is how to do it. The other half is when not to. I am still working out that half.</p>
     <div class="title-meta">
       <span>Time <b>90 min</b></span>
       <span>Last session <b>of five</b></span>
@@ -137,7 +137,7 @@ p.lede b { color: var(--ink); }
   <div class="slide-inner">
     <span class="eyebrow">Four sessions in</span>
     <h1>Every time it worked,<br>you were watching.</h1>
-    <p class="lede" style="font-size:clamp(17px,1.9vw,26px);">You read the reply. You caught the bad route. You checked the source.</p>
+    <p class="lede" style="font-size:clamp(17px,1.9vw,26px);">You read the reply. You saw the wrong route. You checked the source.</p>
     <p class="lede"><b>What breaks when you are not there?</b></p>
   </div>
 </section>
@@ -148,9 +148,9 @@ p.lede b { color: var(--ink); }
     <span class="eyebrow">Three things change at once</span>
     <h2>Nobody is in the middle any more.</h2>
     <div class="cards">
-      <div class="card"><span class="n">01</span><h3>Nothing gets caught</h3><p>The bad answer you would have spotted in half a second goes straight out, because nobody read it.</p></div>
-      <div class="card"><span class="n">02</span><h3>Mistakes compound</h3><p>Run three works from run two's output. A small error at the start is a large one by Thursday.</p></div>
-      <div class="card"><span class="n">03</span><h3>You find out late</h3><p>Not from a log. From a customer, a colleague, or a number that looks wrong two weeks later.</p></div>
+      <div class="card"><span class="n">01</span><h3>Nothing gets caught</h3><p>A bad answer that you would have seen in half a second goes straight to the customer, because nobody read it.</p></div>
+      <div class="card"><span class="n">02</span><h3>Mistakes compound</h3><p>Run three uses the output of run two. A small mistake on Monday is a big one by Thursday.</p></div>
+      <div class="card"><span class="n">03</span><h3>You find out late</h3><p>You do not find out from a log file. You find out from a customer, a colleague, or a number that looks wrong two weeks later.</p></div>
     </div>
   </div>
 </section>
@@ -161,13 +161,13 @@ p.lede b { color: var(--ink); }
     <span class="eyebrow">What a loop actually needs</span>
     <h2>Five parts. Most people build one.</h2>
     <div class="prims">
-      <div class="prim"><span class="n">01</span><h3>A trigger</h3><p>Something that starts a run without a person typing. A schedule, or an event.</p></div>
-      <div class="prim"><span class="n">02</span><h3>Isolation</h3><p>Its own working copy, so two runs cannot step on each other's changes.</p></div>
-      <div class="prim"><span class="n">03</span><h3>Written rules</h3><p>Your conventions on paper, so it does not relearn them, differently, every run.</p></div>
-      <div class="prim"><span class="n">04</span><h3>Reach</h3><p>Access to the things outside the folder. A tracker, a chat tool, a database.</p></div>
+      <div class="prim"><span class="n">01</span><h3>A trigger</h3><p>Something that starts a run without a person typing. A timer, or an event.</p></div>
+      <div class="prim"><span class="n">02</span><h3>Isolation</h3><p>Its own copy of the files, so two runs cannot overwrite each other.</p></div>
+      <div class="prim"><span class="n">03</span><h3>Written rules</h3><p>Your rules written down, so it does not have to guess them again every run.</p></div>
+      <div class="prim"><span class="n">04</span><h3>Reach</h3><p>Access to things outside the folder. A ticket system, a chat tool, a database.</p></div>
       <div class="prim skipped"><span class="n">05</span><h3>A checker</h3><p>A separate agent whose only job is judging the first one's work.</p></div>
     </div>
-    <p class="lede" style="margin-top:clamp(14px,1.9vw,24px);"><b>Underneath all five: somewhere it writes down what it did,</b> so the next run starts from the last one instead of from nothing.</p>
+    <p class="lede" style="margin-top:clamp(14px,1.9vw,24px);"><b>Under all five, it needs somewhere to write down what it did.</b> Then the next run starts from the last one instead of from nothing.</p>
     <div class="credit">Structure from Addy Osmani, "Loop Engineering"</div>
   </div>
 </section>
@@ -177,7 +177,7 @@ p.lede b { color: var(--ink); }
   <div class="slide-inner">
     <span class="eyebrow">The common version</span>
     <h1>A schedule alone<br>is not a loop.</h1>
-    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Put a prompt on a timer with none of the other four, and you have not automated a job. You have automated repeating the same mistake, faster, where nobody is looking.</p>
+    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">If you put a prompt on a timer and skip the other four, you have not automated a job. You have automated one mistake, repeated faster, where nobody is looking.</p>
   </div>
 </section>
 
@@ -186,10 +186,10 @@ p.lede b { color: var(--ink); }
   <div class="slide-inner">
     <span class="eyebrow">The one everyone skips</span>
     <h2>It cannot grade its own homework.</h2>
-    <p class="lede">Ask an agent whether it did a good job and it will tell you yes. Not because it is dishonest. Because the judgment that produced the work is the same judgment being asked to check it.</p>
-    <p class="lede"><b>A separate agent, with its own instructions and no memory of the work, is the minimum bar.</b></p>
+    <p class="lede">Ask an agent if it did a good job and it will say yes. It is not lying. The same thinking that produced the work is now checking the work.</p>
+    <p class="lede"><b>You need a separate agent, with its own instructions and no memory of the work. That is the minimum.</b></p>
     <div class="limits">
-      <div class="limit"><span class="ln">and</span><span class="lt"><b>It is still not a person.</b> A checker catches the obvious failures. It shares the blind spots on the hard ones, which is exactly where it matters most.</span></div>
+      <div class="limit"><span class="ln">and</span><span class="lt"><b>It is still not a person.</b> A checker finds the obvious mistakes. On the hard ones it misses the same things the first agent missed, and those are the ones that matter.</span></div>
     </div>
   </div>
 </section>
@@ -200,11 +200,11 @@ p.lede b { color: var(--ink); }
     <span class="eyebrow">Your turn</span>
     <h2>Build a loop with a checker in it.</h2>
     <div class="steps">
-      <div class="step"><span class="sn">1</span><span class="sd">Pick a small, real, recurring job. Something that runs weekly and nobody enjoys.</span></div>
+      <div class="step"><span class="sn">1</span><span class="sd">Pick a small, real job that repeats. Something weekly that nobody enjoys.</span></div>
       <div class="step"><span class="sn">2</span><span class="sd">Write the trigger. When does it run, and what starts it?</span></div>
-      <div class="step"><span class="sn">3</span><span class="sd">Write the rules it needs, so it does not guess differently every time.</span></div>
-      <div class="step"><span class="sn">4</span><span class="sd"><b>Build the checker second.</b> A separate agent whose only instruction is to find what is wrong with the first one's output.</span></div>
-      <div class="step"><span class="sn">5</span><span class="sd">Run it twice. Feed run one's output into run two and see whether it drifts.</span></div>
+      <div class="step"><span class="sn">3</span><span class="sd">Write down the rules it needs, so it does not guess differently every time.</span></div>
+      <div class="step"><span class="sn">4</span><span class="sd"><b>Build the checker second.</b> This is a separate agent. Its only job is to find what is wrong with the first agent's work.</span></div>
+      <div class="step"><span class="sn">5</span><span class="sd">Run it twice. Put the output of run one into run two, and see if it changes.</span></div>
     </div>
     <div class="activity">22 minutes &middot; at your table</div>
   </div>
@@ -215,7 +215,7 @@ p.lede b { color: var(--ink); }
   <div class="slide-inner">
     <span class="eyebrow">Halfway</span>
     <h1>That was the how.</h1>
-    <p class="lede" style="font-size:clamp(17px,1.9vw,25px);">The rest of this session is the part that matters more, and the part I am least certain about.</p>
+    <p class="lede" style="font-size:clamp(17px,1.9vw,25px);">The rest of this session matters more. It is also the part I am least sure about.</p>
   </div>
 </section>
 
@@ -224,9 +224,9 @@ p.lede b { color: var(--ink); }
   <div class="slide-inner">
     <span class="eyebrow">The cost nobody counts</span>
     <h2>Comprehension debt.</h2>
-    <p class="lede">The loop produces work. Decisions, code, drafts, reports. It produces them faster than anyone reads them, and the better it gets, the wider that gap opens.</p>
-    <p class="lede">Eventually your team is responsible for a body of work nobody in the room has actually read, and cannot explain when someone asks.</p>
-    <p class="lede"><b>That debt does not show up on a dashboard. It shows up the first time something goes wrong and nobody can say why the system did what it did.</b></p>
+    <p class="lede">The loop produces work: decisions, code, drafts, reports. It produces them faster than anyone reads them. The better it gets, the further ahead it runs.</p>
+    <p class="lede">In the end your team owns a pile of work that nobody has read, and nobody can explain when someone asks.</p>
+    <p class="lede"><b>You will not see this on a dashboard. You will see it the first time something goes wrong and nobody can say why the system did what it did.</b></p>
   </div>
 </section>
 
@@ -235,7 +235,7 @@ p.lede b { color: var(--ink); }
   <div class="slide-inner">
     <span class="eyebrow">The trap under the trap</span>
     <h1>A loop built to avoid<br>thinking will not<br>make you faster.</h1>
-    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Loops built to remove a chore work. Loops built so you never have to hold the problem in your head produce output nobody understands well enough to trust, which is slower than doing it yourself.</p>
+    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">A loop that removes a boring task works well. A loop built so you never have to think about the problem produces work that nobody understands well enough to trust. That is slower than doing it yourself.</p>
     <div class="credit">Addy Osmani calls this cognitive surrender. It is the right name for it.</div>
   </div>
 </section>
@@ -245,9 +245,9 @@ p.lede b { color: var(--ink); }
   <div class="slide-inner">
     <span class="eyebrow">Where I actually am on this</span>
     <div class="honest">
-      <p>I can teach the first four sessions cold. I have built these things, broken them, and watched other people break them worse.</p>
-      <p>This one is different. I have a strong opinion about what should never go in an unattended loop, a list I keep changing, and a real worry about teams shipping work nobody has read.</p>
-      <p><b>I do not have a clean answer yet. You are getting my actual thinking, not a tidy version of it.</b></p>
+      <p>I can teach the first four sessions with no notes. I have built these things, broken them, and watched other people break them worse.</p>
+      <p>This one is different. I have a strong opinion about what should never run on its own. I have a list, and I keep changing it. And I worry about teams shipping work that nobody has read.</p>
+      <p><b>I do not have a clear answer yet. You are getting my real thinking, not a cleaned-up version.</b></p>
     </div>
   </div>
 </section>
@@ -257,12 +257,12 @@ p.lede b { color: var(--ink); }
   <div class="slide-inner">
     <span class="eyebrow">Your last artifact</span>
     <h2>Write your never-automate list.</h2>
-    <p class="lede">Specific to your job. Not principles, decisions. The ones you are not handing to a loop no matter how good the checker gets.</p>
+    <p class="lede">Make it specific to your job. Write decisions, not principles. These are the ones you will not give to a loop, however good the checker gets.</p>
     <ul class="qs">
-      <li>Where would being wrong be expensive enough that speed does not pay for it?</li>
+      <li>Where would a mistake cost more than the time you would save?</li>
       <li>Where does someone need to be accountable by name, not by process?</li>
-      <li>What would you be unable to explain afterwards if you did not do it yourself?</li>
-      <li>And the honest one: what are you tempted to automate mostly because you dislike doing it?</li>
+      <li>What could you not explain afterwards, if you did not do it yourself?</li>
+      <li>And the honest question: what do you want to automate mainly because you dislike doing it?</li>
     </ul>
     <div class="activity">10 minutes &middot; on your own</div>
   </div>
@@ -274,11 +274,11 @@ p.lede b { color: var(--ink); }
     <span class="eyebrow">The version that works</span>
     <h2>What a good loop looks like.</h2>
     <div class="cards">
-      <div class="card"><span class="n">Small</span><h3>One job</h3><p>It does a single, well understood thing. Not "improve the codebase." Not "handle support."</p></div>
-      <div class="card"><span class="n">Checked</span><h3>Something judges it</h3><p>A separate checker, and a human reading a sample on a schedule you actually keep.</p></div>
-      <div class="card"><span class="n">Legible</span><h3>You can read what it did</h3><p>A written trail short enough that someone genuinely reads it, not a log nobody opens.</p></div>
+      <div class="card"><span class="n">Small</span><h3>One job</h3><p>It does one thing that you understand well. Not "improve the code." Not "handle support."</p></div>
+      <div class="card"><span class="n">Checked</span><h3>Something judges it</h3><p>A separate checker, and a person who reads a sample of the output on a schedule they keep.</p></div>
+      <div class="card"><span class="n">Legible</span><h3>You can read what it did</h3><p>A written record short enough that someone really reads it, not a log file nobody opens.</p></div>
     </div>
-    <p class="lede" style="margin-top:clamp(14px,1.9vw,24px);"><b>Boring, narrow, and observed beats clever, broad, and unattended.</b> Every time.</p>
+    <p class="lede" style="margin-top:clamp(14px,1.9vw,24px);"><b>Small, boring and watched beats clever, wide and unwatched.</b> Every time.</p>
   </div>
 </section>
 
@@ -294,7 +294,7 @@ p.lede b { color: var(--ink); }
       <div class="arcstep"><span class="n">04</span><span class="t">You gave it your knowledge, and saw what it does at the edges of it.</span></div>
       <div class="arcstep now"><span class="n">05</span><span class="t">You let it run, and wrote down what you will never let it run.</span></div>
     </div>
-    <p class="lede" style="margin-top:clamp(16px,2vw,26px);">Nobody wrote code. Every decision in this course was a judgment call about your own work, which is what it was always going to be.</p>
+    <p class="lede" style="margin-top:clamp(16px,2vw,26px);">Nobody wrote code. Every decision in this course was a judgment about your own work. That was always the point.</p>
   </div>
 </section>
 
@@ -303,7 +303,7 @@ p.lede b { color: var(--ink); }
   <div class="slide-inner">
     <span class="eyebrow">Last slide</span>
     <h1>Build the small one.<br>Read what it does.<br>Keep the list.</h1>
-    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Pick the narrowest loop on your list, build it this month, and read every run for the first two weeks. If you cannot make yourself read them, that is your answer about whether it should run at all.</p>
+    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Pick the smallest loop on your list. Build it this month. Read every run for the first two weeks. If you cannot make yourself read them, you have your answer about whether it should run at all.</p>
   </div>
 </section>
 

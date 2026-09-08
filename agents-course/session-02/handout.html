@@ -143,7 +143,7 @@ code { font-family: var(--mono); background: var(--surface-container); padding: 
   <div class="part">
     <span class="eyebrow">Part 1 &middot; 15 minutes</span>
     <h2>The agent canvas.</h2>
-    <p class="intro">Fill this in before you touch the app. Only one box decides which agent gets picked. The rest decide how it behaves once it has been picked.</p>
+    <p class="intro">Fill this in before you open the app. Only one box decides which agent is picked. The others decide how it behaves after that.</p>
 
     <div class="canvas">
       <div class="cell tall">
@@ -155,7 +155,7 @@ code { font-family: var(--mono); background: var(--surface-container); padding: 
 
       <div class="cell route">
         <span class="lbl">When this applies</span>
-        <span class="hint">The situation this agent is for. Be specific enough that no other agent could claim the same message.</span>
+        <span class="hint">The situation this agent is for. Be clear enough that no other agent could take the same message.</span>
         <div class="lines"></div>
         <span class="flag">This box does the routing</span>
       </div>
@@ -182,7 +182,7 @@ code { font-family: var(--mono); background: var(--surface-container); padding: 
     </div>
 
     <ul class="qs">
-      <li><span class="box"></span><span>Read your "when this applies" box aloud to the other tables. Could theirs claim the same message? Fix it now, not later.</span></li>
+      <li><span class="box"></span><span>Read your "when this applies" box out to the other tables. Could their agent take the same message? Fix it now, not later.</span></li>
       <li><span class="box"></span><span>Name the one thing this agent is never allowed to decide on its own.</span></li>
       <li><span class="box"></span><span>If it gets it wrong, what does the customer actually experience?</span></li>
     </ul>
@@ -192,7 +192,7 @@ code { font-family: var(--mono); background: var(--surface-container); padding: 
   <div class="part page-break">
     <span class="eyebrow">Part 2 &middot; build it</span>
     <h2>Turn the canvas into one message.</h2>
-    <p class="intro">Type this into the Claude Code chat. You will not open or edit a file. Claude writes it for you.</p>
+    <p class="intro">Type this into the Claude Code chat. You will not open or edit any file. Claude writes it for you.</p>
 
     <div class="fillbox">
       <div class="line">
@@ -212,7 +212,7 @@ code { font-family: var(--mono); background: var(--surface-container); padding: 
   <div class="part">
     <span class="eyebrow">Part 3 &middot; test and score</span>
     <h2>The eval sheet.</h2>
-    <p class="intro">Send each message to the main chat on its own. Do not name an agent. Write down which specialist got picked, and score the reply against your own guardrails, not against your gut.</p>
+    <p class="intro">Send each message to the main chat on its own. Do not name an agent. Write down which specialist was picked. Then score the reply against your own rules, not against your feeling.</p>
 
     <div class="table-wrap">
       <table class="evt">
@@ -263,7 +263,7 @@ code { font-family: var(--mono); background: var(--surface-container); padding: 
 
       "Score each of these five replies from 1 to 5 against these guardrails: [paste your guardrails box]. For any reply under 4, name the specific line that broke the guardrail."
 
-      Score by hand first. If you skip the hand pass, you are grading with the same judgment you are testing.
+      Score by hand first. If you skip that step, you are checking the work with the same thinking that produced it.
     </div>
   </div>
 
@@ -272,7 +272,7 @@ code { font-family: var(--mono); background: var(--surface-container); padding: 
     <span class="eyebrow">Part 4 &middot; take it home</span>
     <div class="takehome">
       <h3>Where in your job is someone doing this triage by hand right now?</h3>
-      <p>Reading something, deciding where it goes, and passing it on. Write it down before you leave. That is the one you build next.</p>
+      <p>Someone reads something, decides where it goes, and passes it on. Write it down before you leave. That is the one you build next.</p>
       <div class="writeline"></div>
     </div>
   </div>

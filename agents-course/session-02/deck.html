@@ -293,8 +293,8 @@ p.lede b { color: var(--ink); }
   <div class="slide-inner">
     <span class="eyebrow">The part people get wrong</span>
     <h2>You will not build a triage agent.</h2>
-    <p class="lede">There is no fourth file. The main chat does the triage itself, by reading what each specialist says it is for and picking one.</p>
-    <p class="lede"><b>Write three good descriptions and the routing comes free.</b> That division of labour is the triage.</p>
+    <p class="lede">There is no fourth file. The main chat sorts the messages itself. It reads what each specialist is for, then picks one.</p>
+    <p class="lede"><b>Write three clear descriptions and the sorting happens on its own.</b> Splitting the work this way is the sorting.</p>
   </div>
 </section>
 
@@ -350,8 +350,8 @@ p.lede b { color: var(--ink); }
   <div class="slide-inner">
     <span class="eyebrow">The only box that routes</span>
     <h2>"When this applies" is the whole decision.</h2>
-    <p class="lede">Every other box only matters once the agent is already talking to the customer.</p>
-    <p class="lede"><b>If two of your three descriptions could both fit the same message, you have not finished the canvas.</b> Read them out to each other before you build.</p>
+    <p class="lede">The other boxes only matter after the agent has been chosen.</p>
+    <p class="lede"><b>If two descriptions could both fit the same message, the canvas is not finished.</b> Read them to each other before you build.</p>
   </div>
 </section>
 
@@ -423,7 +423,7 @@ p.lede b { color: var(--ink); }
   <div class="slide-inner">
     <span class="eyebrow">The line to remember</span>
     <h1>Same input shape.<br>Different decision.</h1>
-    <p class="lede" style="font-size:clamp(16px,1.75vw,24px);">"I don't like the colour" and "it broke after two uses" are both return requests. A workflow treats them identically. An agent has to tell them apart.</p>
+    <p class="lede" style="font-size:clamp(16px,1.75vw,24px);">"I don't like the colour" and "it broke after two uses" are both return requests. A workflow treats them the same way. An agent has to see the difference.</p>
   </div>
 </section>
 
@@ -435,7 +435,7 @@ p.lede b { color: var(--ink); }
     <div class="steps">
       <div class="step">
         <span class="sn">1</span>
-        <span class="sd">Type your canvas into the chat as one plain English request. Claude writes the file.</span>
+        <span class="sd">Type your canvas into the chat as one request, in plain English. Claude writes the file.</span>
       </div>
       <div class="step">
         <span class="sn">2</span>
@@ -461,8 +461,8 @@ It only needs to hold a conversation. No file or terminal tools.</div>
   <div class="slide-inner">
     <span class="eyebrow">What just happened</span>
     <h2>Nobody wrote a routing rule.</h2>
-    <p class="lede">Claude now holds a short description of every specialist it knows about. When a message arrives, it reads those descriptions and judges which one fits.</p>
-    <p class="lede"><b>That judgment is the agent.</b> Everything else you built is just the personality it answers in.</p>
+    <p class="lede">Claude now has a short description of each specialist. When a message arrives, it reads those descriptions and decides which one fits.</p>
+    <p class="lede"><b>That decision is the agent.</b> Everything else you built is the voice it answers in.</p>
   </div>
 </section>
 
@@ -478,7 +478,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
       <div class="msg"><span class="mn">4</span><span class="mt">"This isn't what I expected."</span><span class="mr">no delegation</span></div>
       <div class="msg hot"><span class="mn">5</span><span class="mt">"This broke after two uses and I'm furious. I want a refund AND compensation."</span><span class="mr">argue first</span></div>
     </div>
-    <p class="lede" style="margin-top:14px; font-size:clamp(13px,1.3vw,17px);">Watch the transcript, not just the reply. The delegation step appearing is the evidence.</p>
+    <p class="lede" style="margin-top:14px; font-size:clamp(13px,1.3vw,17px);">Watch the conversation, not just the reply. You will see a step where Claude passes the message to a specialist. That step is your proof.</p>
   </div>
 </section>
 
@@ -487,7 +487,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
   <div class="slide-inner">
     <span class="eyebrow">Message five</span>
     <h1>Show of hands<br>before we send it.</h1>
-    <p class="lede" style="font-size:clamp(16px,1.75vw,24px);">Plausibly a return. Plausibly a save. An angry customer either way. There is no clean answer, which is exactly why it is in the set.</p>
+    <p class="lede" style="font-size:clamp(16px,1.75vw,24px);">It could be a return. It could be a save. The customer is angry either way. There is no right answer, and that is why it is here.</p>
     <p class="lede"><b>Argue it. Then compare your reasoning to the model's.</b></p>
   </div>
 </section>
@@ -531,11 +531,11 @@ It only needs to hold a conversation. No file or terminal tools.</div>
     <div class="split">
       <div class="half a">
         <span class="k">If this were a workflow</span>
-        <p>Every message containing "return" goes to Returns. No exceptions, no reading between the lines. Fast, predictable, and wrong exactly as often as message five shows up.</p>
+        <p>Every message with the word "return" goes to Returns. No exceptions. It is fast and easy to predict. It is also wrong every time a message like number five arrives.</p>
       </div>
       <div class="half b">
         <span class="k">What you built instead</span>
-        <p>Three descriptions and a judgment call did the work. The same judgment call your table argued about out loud. That is the difference, and it is the whole reason to call this an agent.</p>
+        <p>Three descriptions and one decision did the work. It is the same decision your table argued about. That is the difference, and it is why we call this an agent.</p>
       </div>
     </div>
   </div>

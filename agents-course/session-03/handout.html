@@ -138,8 +138,8 @@ td.src { font-family: var(--mono); font-size: 9.5px; color: var(--ink-mute); tex
   <div class="part">
     <span class="eyebrow">Part 1 &middot; 15 minutes</span>
     <h2>The test set.</h2>
-    <div class="rule-strip">Write what should happen before you run anything. Predictions first, or the whole exercise grades itself.</div>
-    <p class="intro">Five are carried over from session 02. Add seven. Three from real life, three boundary cases, one where being wrong is expensive.</p>
+    <div class="rule-strip">Write what should happen before you run anything. Predict first, or the test will simply agree with you.</div>
+    <p class="intro">Five come from session 02. Add seven more. Three from real life, three in-between cases, and one where a mistake is expensive.</p>
 
     <div class="table-wrap">
       <table>
@@ -174,7 +174,7 @@ td.src { font-family: var(--mono); font-size: 9.5px; color: var(--ink-mute); tex
   <div class="part page-break">
     <span class="eyebrow">Part 2 &middot; 10 minutes</span>
     <h2>The rubric.</h2>
-    <p class="intro">One question per line. Each one answerable yes or no by someone who was not in your head when you wrote it. If it needs a judgment call, it is not a rubric line yet.</p>
+    <p class="intro">One question per line. Someone else should be able to answer each one yes or no, without asking you what you meant. If it needs an opinion, it is not ready.</p>
 
     <div class="rubric">
       <span class="k">My checks</span>
@@ -193,7 +193,7 @@ td.src { font-family: var(--mono); font-size: 9.5px; color: var(--ink-mute); tex
   <div class="part">
     <span class="eyebrow">Part 3 &middot; 12 minutes, in pairs</span>
     <h2>Blind scoring.</h2>
-    <p class="intro">Pick three replies. Both of you score every one against the rubric above. No talking until both columns are full.</p>
+    <p class="intro">Pick three replies. You both score all three, using the sheet above. Do not talk until both columns are full.</p>
 
     <div class="blind">
       <div class="side">
@@ -212,7 +212,7 @@ td.src { font-family: var(--mono); font-size: 9.5px; color: var(--ink-mute); tex
 
     <div class="disagree">
       <span class="k">Every disagreement is a broken rubric line</span>
-      <p>Which line did you two read differently, and how would you rewrite it so this cannot happen again?</p>
+      <p>Which line did you read differently? How would you rewrite it so this cannot happen again?</p>
       <div class="writeline"></div>
     </div>
   </div>
@@ -221,7 +221,7 @@ td.src { font-family: var(--mono); font-size: 9.5px; color: var(--ink-mute); tex
   <div class="part page-break">
     <span class="eyebrow">Part 4 &middot; the regression</span>
     <h2>Before and after.</h2>
-    <p class="intro">One fix goes in. Then rerun everything, not just the case you fixed. Fill both columns.</p>
+    <p class="intro">Make one fix. Then run everything again, not just the case you fixed. Fill in both columns.</p>
 
     <p style="font-size:13.5px;">The change I made: <span style="display:inline-block; border-bottom:1px solid var(--rule); min-width:100%; height:24px;"></span></p>
 
@@ -240,7 +240,7 @@ td.src { font-family: var(--mono); font-size: 9.5px; color: var(--ink-mute); tex
         </tbody>
       </table>
     </div>
-    <p style="margin-top:12px; font-size:13.5px;"><b style="color:var(--ink);">Anything that went from pass to fail is the lesson.</b> Without this sheet, you would have shipped it.</p>
+    <p style="margin-top:12px; font-size:13.5px;"><b style="color:var(--ink);">Anything that changed from pass to fail is the lesson.</b> Without this sheet, you would have shipped it.</p>
   </div>
 
   <!-- PART 5 -->
@@ -257,11 +257,11 @@ For every NO, quote the exact line that failed it.
 Do not be generous. A near miss is a NO.</div>
 
     <div class="limits">
-      <div class="lim"><span class="n">01</span><span><b>It is lenient.</b> Assume it graded higher than you would have.</span></div>
-      <div class="lim"><span class="n">02</span><span><b>It only checks what you wrote down.</b> A vague rubric makes a vague judge.</span></div>
-      <div class="lim"><span class="n">03</span><span><b>It shares the blind spots of what it is grading.</b> Same model, same instincts.</span></div>
+      <div class="lim"><span class="n">01</span><span><b>It is too kind.</b> Assume it scored higher than you would have.</span></div>
+      <div class="lim"><span class="n">02</span><span><b>It only checks what you wrote down.</b> An unclear sheet gives an unclear score.</span></div>
+      <div class="lim"><span class="n">03</span><span><b>It misses the same things the first model missed.</b> Same model, same habits.</span></div>
     </div>
-    <p style="margin-top:14px; font-size:13.5px;"><b style="color:var(--ink);">Hand score first, always.</b> Use the judge for volume and the second pass, never for the first look.</p>
+    <p style="margin-top:14px; font-size:13.5px;"><b style="color:var(--ink);">Score by hand first, every time.</b> Use a second model for large numbers and for a second opinion, never for your first look.</p>
   </div>
 
   <!-- PART 6 -->
@@ -269,7 +269,7 @@ Do not be generous. A near miss is a NO.</div>
     <span class="eyebrow">Part 6 &middot; take it home</span>
     <div class="takehome">
       <h3>What would you need to see to trust this running without you watching?</h3>
-      <p>Not a feeling. A number, from your own set. How many cases, passing how consistently, across which segments?</p>
+      <p>Not a feeling. A number, from your own set. How many cases? Passing how often? For which kinds of customer?</p>
       <div class="writeline"></div>
     </div>
   </div>
