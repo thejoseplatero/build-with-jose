@@ -149,7 +149,7 @@ footer.bot .fine { font-family: var(--mono); font-size: 11px; color: var(--ink-m
     <p class="sub">This is the five session course compressed to its load-bearing hour and a half: the distinction, one real build, and the beginning of a habit. Evals and loop engineering appear as a closing hook, not as content.</p>
     <div class="facts">
       <span class="fact">Runs <b>90 min</b></span>
-      <span class="fact">Deck <b>17 + 3 optional</b></span>
+      <span class="fact">Deck <b>18 + 3 optional</b></span>
       <span class="fact">Hands on <b>57 of 90 min</b></span>
       <span class="fact">Biggest risk <b>Setup</b></span>
     </div>
@@ -202,7 +202,8 @@ it before the session rather than during it.</div>
     <div class="block">
       <div class="block-head"><span class="clock">0:00</span><h3>The distinction, fast</h3><span class="len">8 min</span></div>
       <div class="block-body">
-        <p>Slides 1 to 3. Eight minutes, not fifteen. You are not teaching the agent loop today, you are giving them one question and a scenario.</p>
+        <div class="watch"><span class="k">The question you will get on slide 4</span><p>"Other tools make you build a triage agent, why not here?" Answer straight: you could, and it would be doing a job Claude Code already does. The main chat reads the descriptions and picks. Then point at slide 8, which is how you make that choice visible instead of magic.</p></div>
+        <p>Slides 1 to 4. Eight minutes, not fifteen. You are not teaching the agent loop today, you are giving them one question and a scenario.</p>
         <div class="say"><span class="k">Say roughly</span><p>"When the situation is ambiguous, who chooses? If you wrote the rule it's a workflow. If the model reads the situation and picks, it's an agent. That's the whole distinction, and almost everything sold to you this year is the left column."</p></div>
         <div class="watch"><span class="k">Resist</span><p>Someone will ask how it works underneath. Promise them the answer at the break and move. That tangent costs ten minutes you do not have, and the build answers it better anyway.</p></div>
       </div>
@@ -227,10 +228,11 @@ it before the session rather than during it.</div>
     <div class="block key">
       <div class="block-head"><span class="clock">0:30</span><h3>Build, live</h3><span class="len">25 min</span></div>
       <div class="block-body">
-        <p>Slides 7 to 11, then switch to the app and stay there. Project the chat the whole time.</p>
+        <p>Slides 7 to 12, then switch to the app and stay there. Project the chat the whole time.</p>
+        <p><b>The handout is the real script for this block.</b> It is 23 numbered steps, and every step says what to do and what they should see. Tell the room to follow the paper and use the screen only to stay together.</p>
         <p><b>Slide 7 is the one people skip and then lose ten minutes to.</b> Make everyone confirm out loud that the folder name on their screen is northwind-support before anyone types anything.</p>
-        <p>Slide 8 is a complete message with nothing to fill in. Have the whole room type that exact one first, so everyone gets one working agent before anyone has to think. Then slide 10 for their own.</p>
-        <p>Slide 11 is the three things that go wrong. Leave it up on screen during the build block so people fix themselves instead of raising a hand.</p>
+        <p>Slide 8 turns on visible routing. Do not skip it, it is what makes every later test readable. Slide 9 is a complete message with nothing to fill in. Have the whole room type that exact one first, so everyone gets one working agent before anyone has to think. Then slide 11 for their own.</p>
+        <p>Slide 12 is the three things that go wrong. Leave it up on screen during the build block so people fix themselves instead of raising a hand.</p>
         <div class="watch"><span class="k">Watch for the workflow reflex</span><p>Someone will try to write routing logic into the instructions: "if the message contains the word refund, use this agent." Stop the room and show it. Catching that live is worth more than any slide about it, and it is the single best teaching moment in the ninety minutes.</p></div>
         <div class="watch"><span class="k">Time check at 0:45</span><p>If most tables do not have three agents by then, stop and hand out the backup descriptions. Getting to the test block matters more than everyone typing their own.</p></div>
       </div>
@@ -272,12 +274,12 @@ it before the session rather than during it.</div>
     <h2>Cut in this order, and no other.</h2>
     <p class="lede">Ninety minutes will feel like sixty. Decide the cuts before the room, not during it.</p>
     <div class="cutlist">
-      <div class="cutrow"><span class="o">1st</span><span class="w">Slides 18 to 20, the loop extension. They are a bonus, never the plan.</span><span class="g">saves 17 min</span></div>
+      <div class="cutrow"><span class="o">1st</span><span class="w">Slides 19 to 21, the loop extension. They are a bonus, never the plan.</span><span class="g">saves 17 min</span></div>
       <div class="cutrow"><span class="o">2nd</span><span class="w">The scoring block. Name the habit in one sentence from the slide and move on.</span><span class="g">saves 6 min</span></div>
       <div class="cutrow"><span class="o">3rd</span><span class="w">Messages two and three. Run one, four, and five only.</span><span class="g">saves 6 min</span></div>
       <div class="cutrow"><span class="o">4th</span><span class="w">The worked Returns canvas on slide 5. Hand it out instead of walking it.</span><span class="g">saves 5 min</span></div>
       <div class="cutrow"><span class="o">5th</span><span class="w">Tables build two specialists instead of three. Returns and Retention collide the most, so keep those two.</span><span class="g">saves 8 min</span></div>
-      <div class="cutrow never"><span class="o">&mdash;</span><span class="w">Slides 7 to 11, message five, the transcript pointing, and the closing question.</span><span class="g">never cut</span></div>
+      <div class="cutrow never"><span class="o">&mdash;</span><span class="w">Slides 7 to 12, message five, the transcript pointing, and the closing question.</span><span class="g">never cut</span></div>
     </div>
   </div>
 </section>
@@ -331,7 +333,7 @@ it before the session rather than during it.</div>
 
 <section aria-label="The optional extension">
   <div class="wrap">
-    <span class="eyebrow">Slides 18 to 20</span>
+    <span class="eyebrow">Slides 19 to 21</span>
     <h2>The optional loop extension, and why it is only seventeen minutes.</h2>
     <p class="lede">Loop engineering is not harder than agents. It is harder to <i>demonstrate</i>, which is a different problem and it changes what you can teach in a room.</p>
 
@@ -345,7 +347,7 @@ it before the session rather than during it.</div>
     <p style="margin-top:26px;">So the extension shows the two parts that <b style="color:var(--ink);">are</b> visible in minutes, and skips the rest honestly. A traced loop makes the decision and the exit check visible. Asking twice makes the checker idea real.</p>
 
     <div class="block key">
-      <div class="block-head"><span class="clock">18</span><h3>Watch a loop run</h3><span class="len">6 min</span></div>
+      <div class="block-head"><span class="clock">19</span><h3>Watch a loop run</h3><span class="len">6 min</span></div>
       <div class="block-body">
         <p>Open <code>loop-trace.html</code> on the projector. It shows a loop that says what it decided and why at every turn, and whether it is allowed to stop.</p>
         <p>Run job 1 first so they see the exit check. Then job 3, which stops on turn one because nothing had changed. Then job 2 twice, with the turn limit at 5 and then at 6.</p>
@@ -355,7 +357,7 @@ it before the session rather than during it.</div>
     </div>
 
     <div class="block key">
-      <div class="block-head"><span class="clock">19</span><h3>Ask it twice</h3><span class="len">6 min</span></div>
+      <div class="block-head"><span class="clock">20</span><h3>Ask it twice</h3><span class="len">6 min</span></div>
       <div class="block-body">
         <p>Same chat, right after a specialist replied: <i>"Did you handle that well?"</i> It will say yes and justify itself. Then a fresh chat with no history, pasted message and reply, told to find what is wrong and not be generous. The second one finds things.</p>
         <div class="say"><span class="k">The line</span><p>"The first one has a stake in the answer and remembers why it wrote it. The second one has neither. That's the whole idea behind a checker."</p></div>
@@ -364,7 +366,7 @@ it before the session rather than during it.</div>
     </div>
 
     <div class="block key">
-      <div class="block-head"><span class="clock">20</span><h3>One line, not a list</h3><span class="len">5 min</span></div>
+      <div class="block-head"><span class="clock">21</span><h3>One line, not a list</h3><span class="len">5 min</span></div>
       <div class="block-body">
         <p>One decision from their own job that they would not hand over even with a perfect checker. Written down, on the handout, before they leave.</p>
         <div class="watch"><span class="k">Keep it to one</span><p>The full session asks for four and gives it ten minutes with the room already warmed up. Asking for four here produces three items of filler. One real one beats it.</p></div>
@@ -373,12 +375,12 @@ it before the session rather than during it.</div>
 
     <div class="watch" style="margin-top:22px;">
       <span class="k">Where to put them</span>
-      <p>Run them after slide 16 and before the close, so slide 17's closing question stays the last thing they hear. Press <code>G</code> for the index and jump. The hook on slide 17 still reads correctly afterwards: you gave them the idea, not the hour.</p>
+      <p>Run them after slide 17 and before the close, so slide 18's closing question stays the last thing they hear. Press <code>G</code> for the index and jump. The hook on slide 18 still reads correctly afterwards: you gave them the idea, not the hour.</p>
     </div>
 
     <div class="watch">
       <span class="k">If you only have the ninety</span>
-      <p>Cut both. They are the first thing to go, before the scoring block. Twelve minutes of loop concept is worth less than the build block finishing calmly, and slide 17 already ends with the question.</p>
+      <p>Cut both. They are the first thing to go, before the scoring block. Twelve minutes of loop concept is worth less than the build block finishing calmly, and slide 18 already ends with the question.</p>
     </div>
   </div>
 </section>
@@ -392,7 +394,7 @@ it before the session rather than during it.</div>
     <p>Cutting them is the point. Three topics taught shallowly leaves people with vocabulary. One topic built properly leaves them with something that runs and a habit they can use on Monday.</p>
     <div class="watch">
       <span class="k">If you get two hours instead</span>
-      <p>Do not add a topic. Add ten minutes to the build, ten to testing, then the regression demo from session 03, which is the strongest single moment in the whole course and needs about fifteen minutes. Run slides 18 to 20 after that if the room still has energy.</p>
+      <p>Do not add a topic. Add ten minutes to the build, ten to testing, then the regression demo from session 03, which is the strongest single moment in the whole course and needs about fifteen minutes. Run slides 19 to 21 after that if the room still has energy.</p>
     </div>
   </div>
 </section>

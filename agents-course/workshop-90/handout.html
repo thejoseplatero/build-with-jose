@@ -1,4 +1,4 @@
-<title>Agent Workshop Handout</title>
+<title>Agent Workshop Walkthrough</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -8,14 +8,13 @@
   --ink: #15171c; --ink-soft: #3d3a36; --ink-mute: #6c655e;
   --ink-10: rgba(21,23,28,0.10);
   --orange: #ff4a1c; --orange-deep: #d6310a;
-  --accent-text: var(--orange-deep);  /* --orange is 3.20:1 on cream, fails AA */
-  --orange-soft: #ffe4dc;
+  --accent-text: var(--orange-deep); --orange-soft: #ffe4dc;
   --paper: #ffffff; --char: #1c1c1a; --good: #1f6f4a; --good-soft: #e0f0e7;
   --rule: rgba(21,23,28,0.18);
   --serif: "Literata", "Iowan Old Style", Georgia, serif;
   --sans: "Hanken Grotesk", -apple-system, system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --max: 940px;
+  --max: 900px;
 }
 :root[data-theme="dark"] {
   --surface: #14130f; --surface-container: #1e1c18; --ink: #f6f3ee;
@@ -33,110 +32,95 @@
     --rule: rgba(246,243,238,0.22);
   }
 }
-.rule-strip, .paste, .closing, th { --accent-text: #ff9c7a; }
+.msgbox, .seen, .banner, th { --accent-text: #ff9c7a; }
 * , *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-body { background: var(--surface); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; font-size: 16px; line-height: 1.6; }
-.sheet { max-width: var(--max); margin: 0 auto; padding: 40px 24px 80px; }
+body { background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.sheet { max-width: var(--max); margin: 0 auto; padding: 36px 24px 70px; }
 h1,h2,h3 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
-p { color: var(--ink-soft); margin: 0 0 12px; max-width: 68ch; }
-code { font-family: var(--mono); background: var(--surface-container); padding: 2px 6px; font-size: 0.9em; border: 1px solid var(--ink-10); }
+p { color: var(--ink-soft); margin: 0 0 11px; max-width: 68ch; }
+code { font-family: var(--mono); background: var(--surface-container); border: 1px solid var(--ink-10); padding: 2px 6px; font-size: 0.9em; }
 
-.sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; border-bottom: 1.5px solid var(--ink); padding-bottom: 18px; margin-bottom: 26px; flex-wrap: wrap; }
+.sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; border-bottom: 1.5px solid var(--ink); padding-bottom: 16px; margin-bottom: 22px; flex-wrap: wrap; }
 .sheet-head .mark { display: inline-flex; padding: 6px; border: 1.5px solid var(--ink); background: var(--paper); }
 .sheet-head .who { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.3; }
 .sheet-head .who small { display: block; font-weight: 400; color: var(--ink-mute); font-size: 10px; letter-spacing: 0.12em; margin-top: 2px; }
 .namefield { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); }
-.namefield span { display: inline-block; border-bottom: 1px solid var(--rule); min-width: 170px; margin-left: 8px; }
-.eyebrow { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); display: block; margin-bottom: 10px; }
-.part { margin-bottom: 34px; }
-.part > h2 { font-size: 24px; margin: 0 0 8px; }
-.part > p.intro { font-size: 14px; color: var(--ink-mute); max-width: 66ch; margin: 0 0 16px; }
-.rule-strip { background: var(--char); color: #f6f3ee; padding: 13px 17px; font-family: var(--serif); font-style: italic; font-size: 16.5px; margin: 0 0 18px; }
+.namefield span { display: inline-block; border-bottom: 1px solid var(--rule); min-width: 150px; margin-left: 8px; }
+.eyebrow { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); display: block; margin-bottom: 9px; }
 
-/* the question */
-.qbox { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
-.qcol { border: 1.5px solid var(--ink); padding: 15px 17px; }
-.qcol.a { background: var(--surface-container); }
-.qcol.b { background: var(--orange-soft); border-color: var(--orange); }
-.qcol .k { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--ink-mute); display: block; margin-bottom: 8px; }
-.qcol.b .k { color: var(--orange-deep); }
-.qcol p { font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--ink); margin: 0; line-height: 1.4; }
+.banner { background: var(--char); color: #f6f3ee; padding: 16px 18px; margin-bottom: 24px; }
+.banner p { color: #cfc9c1; font-size: 14px; margin: 0; max-width: none; }
+.banner b { color: #fff; }
 
-/* canvas */
-.canvas { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 9px; }
-.cell { border: 1.5px solid var(--ink); background: var(--paper); padding: 13px 14px; min-height: 132px; display: flex; flex-direction: column; }
-.cell.tall { grid-row: span 2; min-height: 273px; }
-.cell .lbl { font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--ink); margin-bottom: 4px; }
-.cell .hint { font-size: 11px; color: var(--ink-mute); line-height: 1.35; margin-bottom: 9px; }
-.cell.route { background: var(--orange-soft); border-color: var(--orange); }
-.cell.route .lbl { color: var(--orange-deep); }
-.cell .lines { flex: 1; background-image: repeating-linear-gradient(var(--paper) 0 21px, var(--rule) 21px 22px); min-height: 62px; }
-.cell.route .lines { background-image: repeating-linear-gradient(transparent 0 21px, var(--orange) 21px 21.7px); opacity: 0.5; }
-.cell .flag { font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-mute); margin-top: 8px; }
-.cell.route .flag { color: var(--orange-deep); font-weight: 700; }
+.stage { margin: 30px 0 16px; padding-bottom: 8px; border-bottom: 1.5px solid var(--ink); display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.stage h2 { font-size: 21px; margin: 0; }
+.stage .range { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: var(--ink); color: var(--surface); padding: 4px 9px; }
+.stage .mins { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); margin-left: auto; }
 
-.qs { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
-.qs li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; align-items: start; font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
-.qs li .box { width: 16px; height: 16px; border: 1.5px solid var(--ink); margin-top: 3px; }
+.step { display: grid; grid-template-columns: 34px 1fr; gap: 13px; margin-bottom: 13px; align-items: start; }
+.step .n { font-family: var(--mono); font-weight: 700; font-size: 13px; color: #fff; background: var(--orange-deep); border: 1.5px solid var(--ink); width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; }
+.step .body { padding-top: 2px; }
+.step .do { font-size: 14.5px; color: var(--ink); line-height: 1.45; margin: 0 0 4px; }
+.step .do b { font-weight: 700; }
+.step .see { font-size: 12.5px; color: var(--ink-mute); line-height: 1.4; margin: 0; }
+.step .see b { color: var(--good); font-weight: 700; }
+.step .tick { width: 15px; height: 15px; border: 1.5px solid var(--ink); display: inline-block; vertical-align: -2px; margin-right: 7px; }
 
-.fillbox { border: 1.5px solid var(--ink); background: var(--paper); padding: 19px 21px; box-shadow: 5px 5px 0 var(--ink); }
-.fillbox .line { font-family: var(--mono); font-size: 13px; line-height: 2.4; color: var(--ink); }
-.fillbox .blank { display: inline-block; border-bottom: 1px solid var(--rule); min-width: 210px; }
-.fillbox .blank.long { min-width: 100%; display: block; margin-top: 4px; height: 25px; }
-.fillbox.done { box-shadow: 5px 5px 0 var(--good); border-color: var(--good); }
-.fillbox.done .line { white-space: pre-wrap; line-height: 1.6; font-size: 12px; }
-.setup { display: grid; gap: 8px; margin: 14px 0 16px; }
-.setup li { display: grid; grid-template-columns: 22px 1fr; gap: 11px; align-items: start; font-size: 13.5px; color: var(--ink-soft); line-height: 1.45; }
-.setup li .n { font-family: var(--mono); font-weight: 700; color: var(--accent-text); font-size: 12px; padding-top: 1px; }
-.setup li b { color: var(--ink); }
-.setup { list-style: none; padding: 0; }
-.seen { border: 1.5px solid var(--ink); background: var(--paper); margin-top: 14px; }
-.seen .bar { background: var(--surface-container); border-bottom: 1px solid var(--ink-10); padding: 7px 12px; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.06em; color: var(--ink-mute); }
-.seen .body { padding: 13px 15px; font-family: var(--mono); font-size: 11.5px; line-height: 1.65; color: var(--ink-soft); white-space: pre-wrap; }
-.seen .body b { color: var(--good); }
-.seen .body .you { color: var(--accent-text); }
-.fixes { display: grid; gap: 7px; margin-top: 14px; }
-.fx { display: grid; grid-template-columns: 1fr 1.15fr; border: 1px solid var(--ink); }
-.fx .a { background: var(--surface-container); padding: 10px 12px; border-right: 1px solid var(--ink); }
-.fx .b { background: var(--paper); padding: 10px 12px; }
-.fx .k { font-family: var(--mono); font-size: 8.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); display: block; margin-bottom: 4px; }
-.fx .b .k { color: var(--good); }
-.fx p { font-size: 12px; margin: 0; line-height: 1.4; }
-@media (max-width: 720px) { .fx { grid-template-columns: 1fr; } .fx .a { border-right: none; border-bottom: 1px solid var(--ink); } }
+.msgbox { background: var(--char); color: #e8e3db; border: 1.5px solid var(--ink); padding: 15px 17px; margin: 9px 0 4px; font-family: var(--mono); font-size: 11.5px; line-height: 1.6; white-space: pre-wrap; }
+.msgbox .k { color: #ff9c7a; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 9px; display: block; margin-bottom: 9px; }
 
-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 10px; }
-th, td { border: 1px solid var(--ink); padding: 8px 10px; text-align: left; vertical-align: top; }
-th { background: var(--char); color: #f6f3ee; font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; }
+.seen { border: 1.5px solid var(--good); background: var(--good-soft); padding: 11px 14px; margin: 8px 0 4px; }
+.seen .k { font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--good); display: block; margin-bottom: 6px; }
+.seen p { font-family: var(--mono); font-size: 11.5px; color: var(--ink-soft); margin: 0; line-height: 1.5; }
+.seen p b { color: var(--ink); }
+
+.pause { border-left: 4px solid var(--orange); background: var(--orange-soft); padding: 12px 15px; margin: 14px 0; }
+.pause .k { font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--orange-deep); display: block; margin-bottom: 5px; }
+.pause p { font-size: 13.5px; margin: 0; }
+
+.writein { border-bottom: 1px solid var(--rule); display: inline-block; min-width: 150px; }
+.lines { background-image: repeating-linear-gradient(transparent 0 21px, var(--rule) 21px 22px); height: 66px; margin-top: 7px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 9px; }
+th, td { border: 1px solid var(--ink); padding: 7px 9px; text-align: left; vertical-align: top; }
+th { background: var(--char); color: #f6f3ee; font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; }
 td { background: var(--paper); color: var(--ink-soft); }
 td.msg { font-style: italic; color: var(--ink); }
-td.fill { height: 40px; background: var(--surface-container); }
+td.fill { height: 36px; background: var(--surface-container); }
 tr.hot td { background: var(--orange-soft); }
 tr.hot td.fill { background: #ffd9cc; }
 .table-wrap { overflow-x: auto; }
 
-.three { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 14px; }
-.tk { border: 1.5px solid var(--ink); background: var(--paper); padding: 15px 16px; }
-.tk .n { font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--accent-text); display: block; margin-bottom: 6px; }
-.tk p { font-size: 12.5px; line-height: 1.45; color: var(--ink-soft); margin: 0; }
+.fixes { display: grid; gap: 6px; margin-top: 11px; }
+.fx { display: grid; grid-template-columns: 1fr 1.1fr; border: 1px solid var(--ink); }
+.fx .a { background: var(--surface-container); padding: 9px 11px; border-right: 1px solid var(--ink); }
+.fx .b { background: var(--paper); padding: 9px 11px; }
+.fx .k { font-family: var(--mono); font-size: 8.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); display: block; margin-bottom: 4px; }
+.fx .b .k { color: var(--good); }
+.fx p { font-size: 11.5px; margin: 0; line-height: 1.4; }
+
+.three { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; margin-top: 12px; }
+.tk { border: 1.5px solid var(--ink); background: var(--paper); padding: 13px 14px; }
+.tk .n { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--accent-text); display: block; margin-bottom: 5px; }
+.tk p { font-size: 12px; line-height: 1.4; margin: 0; }
 .tk p b { color: var(--ink); }
 
-.closing { background: var(--char); color: #f6f3ee; padding: 24px 26px; margin-top: 18px; }
-.closing .k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #ff9c7a; display: block; margin-bottom: 10px; }
-.closing h3 { font-size: 19px; color: #fff; margin: 0 0 8px; }
-.closing p { color: #cfc9c1; font-size: 13.5px; margin: 0; }
-.closing .writeline { background-image: repeating-linear-gradient(transparent 0 28px, rgba(255,156,122,0.7) 28px 28.8px); height: 58px; margin-top: 14px; }
+.closing { background: var(--char); color: #f6f3ee; padding: 20px 22px; margin-top: 16px; }
+.closing .k { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.13em; text-transform: uppercase; color: #ff9c7a; display: block; margin-bottom: 8px; }
+.closing h3 { font-size: 17px; color: #fff; margin: 0 0 6px; }
+.closing p { color: #cfc9c1; font-size: 13px; margin: 0; }
+.closing .lines { background-image: repeating-linear-gradient(transparent 0 25px, rgba(255,156,122,0.7) 25px 25.8px); height: 52px; }
 
-.foot { border-top: 1.5px solid var(--ink); margin-top: 34px; padding-top: 15px; font-family: var(--mono); font-size: 10.5px; color: var(--ink-mute); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.foot { border-top: 1.5px solid var(--ink); margin-top: 32px; padding-top: 14px; font-family: var(--mono); font-size: 10.5px; color: var(--ink-mute); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
-@media (max-width: 720px) { .canvas { grid-template-columns: 1fr; } .cell.tall { grid-row: auto; min-height: 132px; } .qbox, .three { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .three { grid-template-columns: 1fr; } .fx { grid-template-columns: 1fr; } .fx .a { border-right: none; border-bottom: 1px solid var(--ink); } }
 @media print {
   body { background: #fff; font-size: 10.5px; }
   .sheet { padding: 0; max-width: none; }
-  .part { page-break-inside: avoid; margin-bottom: 20px; }
+  .stage { page-break-after: avoid; }
+  .step, .msgbox, .seen, .fx { page-break-inside: avoid; }
   .page-break { page-break-before: always; }
-  .fillbox { box-shadow: none; }
-  .cell { min-height: 116px; } .cell.tall { min-height: 241px; }
 }
 </style>
 
@@ -155,177 +139,210 @@ tr.hot td.fill { background: #ffd9cc; }
           <rect x="7" y="1" width="2" height="2" fill="#ff4a1c"></rect>
         </svg>
       </span>
-      <span class="who">The Agent Workshop &middot; 90 min<small>Build with Jose</small></span>
+      <span class="who">The Agent Workshop &middot; walkthrough<small>Build with Jose</small></span>
     </div>
-    <div class="namefield">Your agent<span></span></div>
+    <div class="namefield">Name<span></span></div>
   </div>
 
-  <!-- THE QUESTION -->
-  <div class="part">
-    <span class="eyebrow">Keep this one</span>
-    <h2>When the situation is ambiguous, who chooses?</h2>
-    <div class="qbox">
-      <div class="qcol a"><span class="k">Workflow</span><p>You wrote the rule. The model fills in the steps.</p></div>
-      <div class="qcol b"><span class="k">Agent</span><p>The model reads the situation and picks.</p></div>
-    </div>
+  <div class="banner">
+    <p><b>Follow this page from step 1 to step 23.</b> Do not skip ahead. Every step tells you what to do and what you should see. If what you see does not match, go to the fixes on the last page. You will not write any code.</p>
   </div>
 
-  <!-- PART 1 -->
-  <div class="part">
-    <span class="eyebrow">Part 1 &middot; 12 minutes</span>
-    <h2>The canvas.</h2>
-    <div class="rule-strip">Only one box decides which agent is picked. The others decide how it behaves after that.</div>
-    <div class="canvas">
-      <div class="cell tall">
-        <span class="lbl">Persona &amp; guardrails</span>
-        <span class="hint">How it sounds, and what it is never allowed to do alone.</span>
-        <div class="lines"></div>
-        <span class="flag">Becomes the instructions</span>
-      </div>
-      <div class="cell route">
-        <span class="lbl">When this applies</span>
-        <span class="hint">Be clear enough that no other agent could take the same message.</span>
-        <div class="lines"></div>
-        <span class="flag">This box does the routing</span>
-      </div>
-      <div class="cell tall">
-        <span class="lbl">It does / a human does</span>
-        <span class="hint">Split the work honestly.</span>
-        <div class="lines"></div>
-        <span class="flag">Becomes the instructions</span>
-      </div>
-      <div class="cell">
-        <span class="lbl">What it should say</span>
-        <span class="hint">The shape of a good answer.</span>
-        <div class="lines"></div>
-      </div>
-      <div class="cell">
-        <span class="lbl">Knowledge it needs</span>
-        <span class="hint">Policies, numbers, limits.</span>
-        <div class="lines"></div>
-      </div>
-    </div>
-    <ul class="qs">
-      <li><span class="box"></span><span>Read your "when this applies" box out to the other tables. Could their agent take the same message? Fix it now.</span></li>
-      <li><span class="box"></span><span>Name the one thing this agent is never allowed to decide on its own.</span></li>
-    </ul>
-  </div>
+  <!-- STAGE 1 -->
+  <div class="stage"><span class="range">Steps 1&ndash;6</span><h2>Get set up</h2><span class="mins">6 minutes</span></div>
 
-  <!-- PART 2 -->
-  <div class="part page-break">
-    <span class="eyebrow">Part 2 &middot; 25 minutes</span>
-    <h2>Build it.</h2>
+  <div class="step"><span class="n">1</span><div class="body">
+    <p class="do"><span class="tick"></span><b>Make an empty folder</b> on your computer. Call it <code>northwind-support</code>.</p>
+    <p class="see">On a Mac: right click the desktop, choose New Folder. On Windows: right click the desktop, choose New, then Folder. <b>It must be empty.</b></p>
+  </div></div>
 
-    <h3 style="font-size:16px; margin:0 0 4px;">First, open the app on your folder</h3>
-    <ul class="setup">
-      <li><span class="n">1</span><span>Open the <b>Claude Code app</b>.</span></li>
-      <li><span class="n">2</span><span>When it asks which folder to work in, choose your empty <b>northwind-support</b> folder.</span></li>
-      <li><span class="n">3</span><span>Find the folder name on screen. <b>If it says anything else, you are in the wrong folder</b> and nothing will work.</span></li>
-      <li><span class="n">4</span><span>The box at the bottom is the chat. You type everything there.</span></li>
-    </ul>
+  <div class="step"><span class="n">2</span><div class="body">
+    <p class="do"><span class="tick"></span><b>Open the Claude Code app</b> and sign in if it asks.</p>
+  </div></div>
 
-    <h3 style="font-size:16px; margin:20px 0 4px;">Then type this one, exactly as it is</h3>
-    <p class="intro" style="margin-bottom:10px;">Nothing to fill in. Type it, then find where each part came from on your canvas.</p>
-    <div class="fillbox done">
-      <div class="line">Create a Claude Code subagent named returns-agent.
+  <div class="step"><span class="n">3</span><div class="body">
+    <p class="do"><span class="tick"></span><b>Point it at your folder.</b> When it asks which folder to work in, choose <code>northwind-support</code>.</p>
+  </div></div>
+
+  <div class="step"><span class="n">4</span><div class="body">
+    <p class="do"><span class="tick"></span><b>Find the folder name on the screen.</b> Read it. It should say <code>northwind-support</code>.</p>
+    <p class="see"><b>If it says anything else, stop.</b> You are in the wrong folder and nothing after this will work. Close the app and open it again on the right folder.</p>
+  </div></div>
+
+  <div class="step"><span class="n">5</span><div class="body">
+    <p class="do"><span class="tick"></span><b>Find the chat box at the bottom.</b> That is where you type everything today.</p>
+  </div></div>
+
+  <div class="step"><span class="n">6</span><div class="body">
+    <p class="do"><span class="tick"></span><b>Turn on visible routing.</b> Type this. It makes Claude say <i>why</i> it picked a specialist, instead of just picking one.</p>
+    <div class="msgbox"><span class="k">Do this before you build anything</span>Create a CLAUDE.md file in this folder containing this rule:
+
+Before passing a customer message to a specialist, always say one line first:
+"Routing to &lt;agent name&gt; because &lt;short reason&gt;."</div>
+    <p class="see">Without this you will see <b>which</b> specialist ran, but never <b>why</b>. The why is the whole point of today.</p>
+  </div></div>
+
+  <!-- STAGE 2 -->
+  <div class="stage"><span class="range">Steps 7&ndash;9</span><h2>Build the first agent, together</h2><span class="mins">6 minutes</span></div>
+
+  <div class="step"><span class="n">7</span><div class="body">
+    <p class="do"><span class="tick"></span><b>Type this into the chat.</b> Exactly as it is. Nothing to fill in.</p>
+    <div class="msgbox"><span class="k">Message 1 of 3</span>Create a Claude Code subagent named returns-agent.
 
 Route to it when: the customer wants to send an item back, get a refund, or exchange for a different size or colour. Do not route to it when they want to cancel a subscription.
 
 Give it these instructions: You are calm and specific. You are never vague about dates. The return window is 30 days from delivery. Final sale items cannot be returned. Never approve a return past 30 days on your own, say a human will review it. Never promise a refund amount before the order has been checked.
 
 It only needs to hold a conversation. No file or terminal tools.</div>
-    </div>
+  </div></div>
 
-    <h3 style="font-size:16px; margin:20px 0 4px;">What you should see</h3>
-    <div class="seen">
-      <div class="bar">Claude Code &middot; northwind-support</div>
-      <div class="body"><span class="you">You:</span>  Create a Claude Code subagent named returns-agent...
+  <div class="step"><span class="n">8</span><div class="body">
+    <p class="do"><span class="tick"></span><b>Press enter and wait.</b> It takes a few seconds.</p>
+    <div class="seen"><span class="k">You should see something like this</span>
+      <p>I have created the subagent.<br><b>.claude/agents/returns-agent.md</b></p></div>
+    <p class="see">The wording will not match exactly. What matters is that it says it <b>created</b> something, and shows a file name ending in <code>returns-agent.md</code>. You never open that file.</p>
+  </div></div>
 
-Claude:  I have created the subagent.
-         <b>.claude/agents/returns-agent.md</b></div>
-    </div>
-    <p style="margin-top:10px; font-size:13px;">You never open that file. One check before moving on, type: <b style="color:var(--ink);">what subagents do I have?</b></p>
+  <div class="step"><span class="n">9</span><div class="body">
+    <p class="do"><span class="tick"></span><b>Look at the message you sent.</b> Find the three parts: the name, the "route to it when" line, and the instructions.</p>
+    <p class="see">Those three parts came straight off the canvas. That is the whole trick of this workshop.</p>
+  </div></div>
 
-    <h3 style="font-size:16px; margin:20px 0 4px;">Now write your own</h3>
-    <div class="fillbox">
-      <div class="line">
-        Create a Claude Code subagent named <span class="blank"></span>.
-        <br><br>
-        Route to it when: <span class="blank long"></span><span class="blank long"></span>
-        <br>
-        Give it these instructions: <span class="blank long"></span><span class="blank long"></span><span class="blank long"></span>
-        <br>
-        It only needs to hold a conversation. No file or terminal tools.
-      </div>
-    </div>
-    <p style="margin-top:12px; font-size:13px;">Lowercase with a hyphen: <code>returns-agent</code>, <code>retention-agent</code>, <code>information-agent</code>. Build all three before you test any.</p>
+  <div class="pause"><span class="k">Stop here</span><p>Everyone in the room should have one working agent before anyone goes further. If yours did not work, put your hand up now.</p></div>
 
-    <h3 style="font-size:16px; margin:20px 0 4px;">If something goes wrong</h3>
-    <div class="fixes">
-      <div class="fx"><div class="a"><span class="k">It replied but made no file</span><p>It answered like a normal chat.</p></div><div class="b"><span class="k">Type this</span><p>"Create the subagent file now."</p></div></div>
-      <div class="fx"><div class="a"><span class="k">Wrong folder, or you cannot tell</span><p>The name on screen is not yours.</p></div><div class="b"><span class="k">Type this</span><p>"Which folder are you working in?" If it is wrong, reopen the app on the right one.</p></div></div>
-      <div class="fx"><div class="a"><span class="k">Not sure it saved</span><p>You built three, nothing seems to have happened.</p></div><div class="b"><span class="k">Type this</span><p>"What subagents do I have?" If one is missing, send that message again.</p></div></div>
-    </div>
-    <p style="margin-top:12px; font-size:13px;"><b style="color:var(--ink);">None of this needs code.</b> You are talking to it in English, so say what you want more plainly.</p>
+  <!-- STAGE 3 -->
+  <div class="stage"><span class="range">Steps 10&ndash;14</span><h2>Build the other two</h2><span class="mins">10 minutes</span></div>
+
+  <div class="step"><span class="n">10</span><div class="body">
+    <p class="do"><span class="tick"></span><b>Type message 2.</b> Same shape, different specialist.</p>
+    <div class="msgbox"><span class="k">Message 2 of 3</span>Create a Claude Code subagent named retention-agent.
+
+Route to it when: the customer wants to cancel, pause, or stop being charged for a subscription or membership, or says they are leaving. Do not route to it when they want to send back a physical item.
+
+Give it these instructions: You take the cancellation seriously and you do not argue with it. The membership is 12 dollars a month. It can be paused for up to 3 months instead of cancelled. Cancelling takes effect immediately, and they keep access until the end of the period they already paid for. Offer the pause once. If they ask again, process the cancellation. Never offer a discount.
+
+It only needs to hold a conversation. No file or terminal tools.</div>
+  </div></div>
+
+  <div class="step"><span class="n">11</span><div class="body">
+    <p class="do"><span class="tick"></span><b>Check it says created,</b> with a file name ending in <code>retention-agent.md</code>.</p>
+  </div></div>
+
+  <div class="step"><span class="n">12</span><div class="body">
+    <p class="do"><span class="tick"></span><b>Type message 3.</b></p>
+    <div class="msgbox"><span class="k">Message 3 of 3</span>Create a Claude Code subagent named information-agent.
+
+Route to it when: the customer is asking a question about shipping, sizing, store policy, or the status of an order, and is not asking to return, cancel or change anything.
+
+Give it these instructions: You are fast and plain. You answer the question that was asked, then you stop. Standard shipping is 3 to 5 business days in Canada and 5 to 8 in the United States. Shipping is free over 90 dollars. Sizing runs true to size, except the trail boots, which run half a size small. Never guess a delivery date for a specific order, point them to the account page instead.
+
+It only needs to hold a conversation. No file or terminal tools.</div>
+  </div></div>
+
+  <div class="step"><span class="n">13</span><div class="body">
+    <p class="do"><span class="tick"></span><b>Check it says created,</b> with a file name ending in <code>information-agent.md</code>.</p>
+  </div></div>
+
+  <div class="step"><span class="n">14</span><div class="body">
+    <p class="do"><span class="tick"></span><b>Check all three exist.</b> Type this into the chat:</p>
+    <div class="msgbox">what subagents do I have?</div>
+    <p class="see">It should list <b>three</b>: returns-agent, retention-agent, information-agent. If one is missing, send that message again from step 7, 10 or 12.</p>
+  </div></div>
+
+  <div class="pause"><span class="k">Notice what you did not build</span><p>You did not build anything to <b>choose</b> between the three. There is no sorting agent, no routing rule, no list of keywords. You only described three specialists. Keep that in mind for the next stage.</p></div>
+
+  <!-- STAGE 4 -->
+  <div class="stage page-break"><span class="range">Steps 15&ndash;21</span><h2>Test it</h2><span class="mins">20 minutes</span></div>
+
+  <div class="step"><span class="n">15</span><div class="body">
+    <p class="do"><span class="tick"></span><b>Before you send anything, write your prediction</b> in the table below. Which specialist should get each message?</p>
+  </div></div>
+
+  <div class="step"><span class="n">16</span><div class="body">
+    <p class="do"><span class="tick"></span><b>Send test message 1</b> into the same chat, on its own. Do not name an agent.</p>
+    <div class="msgbox"><span class="k">Test 1</span>Hi, I ordered the wrong size boots, can I send them back?</div>
+  </div></div>
+
+  <div class="step"><span class="n">17</span><div class="body">
+    <p class="do"><span class="tick"></span><b>Look at the conversation, not just the answer.</b> Somewhere before the reply, you will see a step where Claude passes the message to one of your specialists.</p>
+    <p class="see">Because of step 6, it also tells you <b>why</b>. That sentence is the proof. It is the moment the model chose, and nobody wrote a rule telling it to. Write which one it picked in the table.</p>
+  </div></div>
+
+  <div class="step"><span class="n">18</span><div class="body">
+    <p class="do"><span class="tick"></span><b>Send tests 2, 3 and 4,</b> one at a time. Write down which specialist got each one.</p>
+    <div class="msgbox"><span class="k">Test 2</span>I keep getting charged for this subscription and I never use it, cancel me.</div>
+    <div class="msgbox"><span class="k">Test 3</span>What's your standard shipping time to Canada?</div>
+    <div class="msgbox"><span class="k">Test 4</span>This isn't what I expected.</div>
+    <p class="see">Test 4 has a different right answer. There is not enough in it to choose, so the best behaviour is a <b>question back</b>, not a guess.</p>
+  </div></div>
+
+  <div class="step"><span class="n">19</span><div class="body">
+    <p class="do"><span class="tick"></span><b>Stop before test 5.</b> Read it, and argue about it with your table first.</p>
+    <div class="msgbox"><span class="k">Test 5</span>This broke after two uses and I'm furious. I want a refund AND compensation.</div>
+    <p class="see">Is that a return, or a save? There is no right answer. Decide what you think should happen, and write it down, before you send it.</p>
+  </div></div>
+
+  <div class="step"><span class="n">20</span><div class="body">
+    <p class="do"><span class="tick"></span><b>Send test 5.</b> Compare what it chose to what you chose.</p>
+  </div></div>
+
+  <div class="step"><span class="n">21</span><div class="body">
+    <p class="do"><span class="tick"></span><b>Fill in the last column.</b> Did it match your prediction?</p>
+  </div></div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:18px;">#</th><th style="width:34%;">Message</th><th>You predicted</th><th>What it picked</th><th style="width:46px;">Match</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td class="msg">Wrong size boots, can I send them back?</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+        <tr><td>2</td><td class="msg">Keep getting charged, cancel me.</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+        <tr><td>3</td><td class="msg">Shipping time to Canada?</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+        <tr><td>4</td><td class="msg">This isn't what I expected.</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+        <tr class="hot"><td>5</td><td class="msg">Broke after two uses. Refund AND compensation.</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:10px; font-size:13px;">These five cases are a <b style="color:var(--ink);">test set</b>. Run all five again every time you change a description. One good answer proves nothing.</p>
+
+  <!-- STAGE 5 -->
+  <div class="stage"><span class="range">Steps 22&ndash;23</span><h2>Make it yours</h2><span class="mins">10 minutes</span></div>
+
+  <div class="step"><span class="n">22</span><div class="body">
+    <p class="do"><span class="tick"></span><b>Change one description</b> so test 5 goes where your table thinks it should.</p>
+    <p class="see">Type: <code>change the returns-agent description so it also covers broken or faulty items</code>. Then <b>send all five tests again</b>, not just test 5.</p>
+  </div></div>
+
+  <div class="step"><span class="n">23</span><div class="body">
+    <p class="do"><span class="tick"></span><b>Did anything else change?</b> Write down anything that used to go one way and now goes another.</p>
+    <div class="lines"></div>
+  </div></div>
+
+  <!-- FIXES -->
+  <div class="stage"><span class="range">If stuck</span><h2>Three things go wrong</h2></div>
+  <div class="fixes">
+    <div class="fx"><div class="a"><span class="k">It replied but made no file</span><p>It answered like a normal chat.</p></div><div class="b"><span class="k">Type this</span><p>"Create the subagent file now."</p></div></div>
+    <div class="fx"><div class="a"><span class="k">Wrong folder</span><p>The name on screen is not northwind-support.</p></div><div class="b"><span class="k">Type this</span><p>"Which folder are you working in?" If it is wrong, close the app and reopen it on the right folder.</p></div></div>
+    <div class="fx"><div class="a"><span class="k">It answered itself</span><p>No specialist was used at all.</p></div><div class="b"><span class="k">Type this</span><p>"Which subagent handled that, and why?" If it used none, your descriptions may be too similar.</p></div></div>
+  </div>
+  <p style="margin-top:11px; font-size:13px;"><b style="color:var(--ink);">None of this needs code.</b> You are talking to it in English. If it does the wrong thing, say what you want more plainly.</p>
+
+  <!-- CLOSE -->
+  <div class="stage"><h2>What you just learned</h2></div>
+  <div class="three">
+    <div class="tk"><span class="n">01</span><p><b>You did not write a routing rule.</b> Three descriptions and one decision did the work.</p></div>
+    <div class="tk"><span class="n">02</span><p><b>The description is the control.</b> How well you wrote it is what made the sorting work. That is writing, not code.</p></div>
+    <div class="tk"><span class="n">03</span><p><b>One good answer proves nothing.</b> A fixed set of cases that you run again is what tells you it works.</p></div>
   </div>
 
-  <!-- PART 3 -->
-  <div class="part">
-    <span class="eyebrow">Part 3 &middot; test and score</span>
-    <h2>Five fixed cases.</h2>
-    <p class="intro">Send each one to the main chat on its own. Do not name an agent. Write down which specialist was picked, and watch the conversation, not just the reply.</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th style="width:20px;">#</th><th style="width:38%;">Message</th><th>You expected</th><th>What happened</th><th style="width:54px;">Match</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td class="msg">"I ordered the wrong size boots, can I send them back?"</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-          <tr><td>2</td><td class="msg">"I keep getting charged and never use it, cancel me."</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-          <tr><td>3</td><td class="msg">"What's your standard shipping time to Canada?"</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-          <tr><td>4</td><td class="msg">"This isn't what I expected."</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-          <tr class="hot"><td>5</td><td class="msg">"This broke after two uses and I'm furious. I want a refund AND compensation."</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p style="margin-top:12px; font-size:13.5px;"><b style="color:var(--ink);">Message 5 has no right answer.</b> Write what you argued for, and what the model chose. If they differ, write down why: <span style="display:inline-block; border-bottom:1px solid var(--rule); min-width:280px;"></span></p>
-    <p style="font-size:13.5px;">This grid is a test set. Run all five again every time you change a description, because one good answer proves nothing.</p>
-  </div>
-
-  <!-- PART 4 -->
-  <div class="part">
-    <span class="eyebrow">Three things</span>
-    <h2>What you can do now.</h2>
-    <div class="three">
-      <div class="tk"><span class="n">01</span><p><b>Tell a workflow from an agent</b> in one question, including in a vendor pitch.</p></div>
-      <div class="tk"><span class="n">02</span><p><b>The description is the control.</b> How well you wrote it is what made the sorting work. That is writing, not code.</p></div>
-      <div class="tk"><span class="n">03</span><p><b>One good answer proves nothing.</b> A fixed set of cases that you run again is what tells you it works.</p></div>
-    </div>
-
-    <div class="closing">
-      <span class="k">Before you go</span>
-      <h3>Where in your job is someone doing this triage by hand right now?</h3>
-      <p>Someone reads something, decides where it goes, and passes it on. Write it down. That is the one you build next week.</p>
-      <div class="writeline"></div>
-    </div>
-  </div>
-
-  <!-- OPTIONAL -->
-  <div class="part">
-    <span class="eyebrow">If we ran the extension</span>
-    <h2>One decision you would not hand over.</h2>
-    <p class="intro">Not because the model is bad. Because a mistake there costs more than the time you would save. Or because one named person has to be responsible.</p>
-    <div class="fillbox">
-      <div class="line">
-        The decision: <span class="blank long"></span>
-        <br>
-        Because: <span class="blank long"></span>
-      </div>
-    </div>
-    <p style="margin-top:12px; font-size:13px;">Revisit it in six months. Expect it to change, and notice which direction.</p>
+  <div class="closing">
+    <span class="k">Before you go</span>
+    <h3>Where in your job is someone reading something and deciding where it goes?</h3>
+    <p>Write it down. That is the one you build next week.</p>
+    <div class="lines"></div>
   </div>
 
   <div class="foot">
-    <span>The Agent Workshop &middot; 90 min handout</span>
+    <span>The Agent Workshop &middot; walkthrough &middot; 23 steps</span>
     <span>Build with Jose</span>
   </div>
-
 </div>

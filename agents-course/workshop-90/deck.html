@@ -206,12 +206,13 @@ p.lede b { color: var(--ink); }
 </section>
 
 <!-- 4 -->
-<section class="slide dark" data-title="No fourth file">
+<section class="slide dark" data-title="Why no triage agent">
   <div class="slide-inner">
-    <span class="eyebrow">The part people get wrong</span>
-    <h1>You will not build<br>a triage agent.</h1>
-    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">There is no fourth file. The main chat sorts the messages itself. It reads what each specialist is for, then picks one.</p>
-    <p class="lede"><b>Write three clear descriptions and the sorting happens on its own.</b></p>
+    <span class="eyebrow">The question people ask</span>
+    <h2>Other tools make you build a sorting agent. This one does not.</h2>
+    <p class="lede">In some frameworks you build a fourth agent whose job is to choose between the other three. You wire it up, and it decides.</p>
+    <p class="lede"><b>Claude Code already does that part.</b> The main chat reads what each specialist says it is for, and picks. You could still build a sorting agent. It would just be doing a job that is already done.</p>
+    <p class="lede">So today you build three, not four. <b>Write three clear descriptions and the sorting happens on its own.</b></p>
   </div>
 </section>
 
@@ -286,6 +287,20 @@ p.lede b { color: var(--ink); }
 </section>
 
 <!-- 8 -->
+<section class="slide" data-title="Turn on visible routing">
+  <div class="slide-inner">
+    <span class="eyebrow">Do this before you build</span>
+    <h2>Make it say why, not just what.</h2>
+    <p class="lede">On its own, Claude will pick a specialist and you will see <b>which</b> one ran. You will not see <b>why</b>. One message fixes that, and the why is the whole point of today.</p>
+    <div class="prompt-block">Create a CLAUDE.md file in this folder containing this rule:
+
+Before passing a customer message to a specialist, always say one line first:
+"Routing to &lt;agent name&gt; because &lt;short reason&gt;."</div>
+    <p class="lede" style="margin-top:clamp(10px,1.4vw,18px);">This is the closest thing today to the sorting agent other tools make you build. One sentence, and the decision becomes something you can read and argue with.</p>
+  </div>
+</section>
+
+<!-- 9 -->
 <section class="slide" data-title="A finished example">
   <div class="slide-inner">
     <span class="eyebrow">Copy this one first</span>
@@ -307,7 +322,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
   </div>
 </section>
 
-<!-- 9 -->
+<!-- 10 -->
 <section class="slide" data-title="What you should see">
   <div class="slide-inner">
     <span class="eyebrow">How to know it worked</span>
@@ -326,7 +341,7 @@ Claude:  I have created the subagent.
   </div>
 </section>
 
-<!-- 10 -->
+<!-- 11 -->
 <section class="slide" data-title="Now write your own">
   <div class="slide-inner">
     <span class="eyebrow">Your turn</span>
@@ -344,7 +359,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
   </div>
 </section>
 
-<!-- 11 -->
+<!-- 12 -->
 <section class="slide" data-title="If it does not work">
   <div class="slide-inner">
     <span class="eyebrow">If something goes wrong</span>
@@ -367,7 +382,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
   </div>
 </section>
 
-<!-- 12 -->
+<!-- 13 -->
 <section class="slide dark" data-title="What just happened">
   <div class="slide-inner">
     <span class="eyebrow">What just happened</span>
@@ -377,7 +392,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
   </div>
 </section>
 
-<!-- 13 -->
+<!-- 14 -->
 <section class="slide" data-title="Test it">
   <div class="slide-inner">
     <span class="eyebrow">Test it</span>
@@ -389,12 +404,12 @@ It only needs to hold a conversation. No file or terminal tools.</div>
       <div class="msg"><span class="mn">4</span><span class="mt">"This isn't what I expected."</span><span class="mr">no delegation</span></div>
       <div class="msg hot"><span class="mn">5</span><span class="mt">"This broke after two uses and I'm furious. I want a refund AND compensation."</span><span class="mr">argue first</span></div>
     </div>
-    <p class="lede" style="margin-top:14px; font-size:clamp(13px,1.3vw,17px);">Watch the conversation, not just the reply. You will see a step where Claude passes the message to a specialist. That step is your proof.</p>
+    <p class="lede" style="margin-top:14px; font-size:clamp(13px,1.3vw,17px);">Watch the conversation, not just the reply. You will see a line saying which specialist it picked and why. That line is your proof.</p>
     <div class="activity">20 minutes &middot; run all five</div>
   </div>
 </section>
 
-<!-- 14 -->
+<!-- 15 -->
 <section class="slide dark" data-title="Message five">
   <div class="slide-inner">
     <span class="eyebrow">Message five</span>
@@ -404,7 +419,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
   </div>
 </section>
 
-<!-- 15 -->
+<!-- 16 -->
 <section class="slide" data-title="Score it">
   <div class="slide-inner">
     <span class="eyebrow">Score it</span>
@@ -423,7 +438,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
   </div>
 </section>
 
-<!-- 16 -->
+<!-- 17 -->
 <section class="slide" data-title="What you learned">
   <div class="slide-inner">
     <span class="eyebrow">Three things</span>
@@ -436,7 +451,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
   </div>
 </section>
 
-<!-- 17 -->
+<!-- 18 -->
 <section class="slide dark" data-title="Close">
   <div class="slide-inner">
     <span class="eyebrow">Before you go</span>
@@ -451,7 +466,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
 
 
 
-<!-- 18 -->
+<!-- 19 -->
 <section class="slide" data-title="Optional: watch a loop">
   <div class="slide-inner">
     <span class="eyebrow">Optional &middot; watch a loop</span>
@@ -466,7 +481,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
   </div>
 </section>
 
-<!-- 19 -->
+<!-- 20 -->
 <section class="slide" data-title="Optional: ask it twice">
   <div class="slide-inner">
     <span class="eyebrow">Optional &middot; ask it twice</span>
@@ -481,7 +496,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
   </div>
 </section>
 
-<!-- 20 -->
+<!-- 21 -->
 <section class="slide dark" data-title="Optional: one line">
   <div class="slide-inner">
     <span class="eyebrow">One line, not a list</span>
@@ -491,7 +506,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
   </div>
 </section>
 
-<div class="count" id="count">1 / 20</div>
+<div class="count" id="count">1 / 21</div>
 <div class="hint">&larr; &rarr; move &middot; G index</div>
 <button class="nav-zone prev" id="zprev" aria-label="Previous slide"></button>
 <button class="nav-zone next-z" id="znext" aria-label="Next slide"></button>
