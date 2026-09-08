@@ -79,6 +79,22 @@ p.lede b { color: var(--ink); }
 
 .prompt-block { background: var(--char); color: #e8e3db; border: 1.5px solid var(--ink); box-shadow: 6px 6px 0 var(--orange); padding: clamp(16px,1.9vw,26px); margin-top: clamp(12px,1.6vw,20px); font-family: var(--mono); font-size: clamp(11.5px,1.15vw,15px); line-height: 1.6; white-space: pre-wrap; overflow-x: auto; }
 .prompt-block .fill { color: #ffb08f; }
+.prompt-block.done { box-shadow: 6px 6px 0 var(--good); }
+.screen { border: 1.5px solid var(--ink); background: var(--paper); margin-top: clamp(12px,1.6vw,20px); }
+.screen .bar { background: var(--surface-container); border-bottom: 1px solid var(--ink-10); padding: 8px 14px; font-family: var(--mono); font-size: clamp(9.5px,1vw,12px); color: var(--ink-mute); letter-spacing: 0.06em; }
+.screen .body { padding: clamp(14px,1.7vw,22px); font-family: var(--mono); font-size: clamp(11.5px,1.15vw,15px); line-height: 1.7; color: var(--ink-soft); white-space: pre-wrap; }
+.screen .body b { color: var(--good); }
+.screen .body .you { color: var(--accent-text); }
+.fix { display: grid; gap: clamp(9px,1.1vw,13px); margin-top: clamp(12px,1.6vw,20px); }
+.fixrow { display: grid; grid-template-columns: 1fr 1.2fr; border: 1.5px solid var(--ink); }
+.fixrow .p { background: var(--surface-container); padding: clamp(12px,1.4vw,18px); border-right: 1.5px solid var(--ink); }
+.fixrow .f { background: var(--paper); padding: clamp(12px,1.4vw,18px); }
+.fixrow .k { font-family: var(--mono); font-size: clamp(9px,0.95vw,11px); font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--ink-mute); display: block; margin-bottom: 6px; }
+.fixrow .f .k { color: var(--good); }
+.fixrow p { font-size: clamp(12.5px,1.25vw,16px); line-height: 1.45; margin: 0; color: var(--ink-soft); }
+.fixrow .p p { color: var(--ink); font-weight: 500; }
+.fixrow code { font-family: var(--mono); background: var(--surface-container); border: 1px solid var(--ink-10); padding: 1px 5px; font-size: 0.92em; }
+@media (max-width: 780px) { .fixrow { grid-template-columns: 1fr; } .fixrow .p { border-right: none; border-bottom: 1.5px solid var(--ink); } }
 
 .msgs { display: grid; gap: clamp(8px,1vw,12px); margin-top: clamp(12px,1.6vw,20px); }
 .msg { display: grid; grid-template-columns: auto 1fr auto; gap: clamp(12px,1.5vw,20px); align-items: center; background: var(--paper); border: 1px solid var(--ink-10); padding: clamp(11px,1.3vw,18px) clamp(14px,1.6vw,22px); }
@@ -255,27 +271,103 @@ p.lede b { color: var(--ink); }
 </section>
 
 <!-- 7 -->
-<section class="slide" data-title="Build it">
+<section class="slide" data-title="Open the app">
   <div class="slide-inner">
-    <span class="eyebrow">Build it</span>
-    <h2>One chat message per specialist.</h2>
+    <span class="eyebrow">Before you type anything</span>
+    <h2>Open the app on your folder.</h2>
     <div class="steps">
-      <div class="step"><span class="sn">1</span><span class="sd">Type your canvas into the chat as one request, in plain English. <b>Claude writes the file.</b></span></div>
-      <div class="step"><span class="sn">2</span><span class="sd">It tells you where it put it. You never have to open it.</span></div>
-      <div class="step"><span class="sn">3</span><span class="sd">Repeat for the other two, each table pasting their own canvas.</span></div>
+      <div class="step"><span class="sn">1</span><span class="sd">Open the <b>Claude Code app</b>.</span></div>
+      <div class="step"><span class="sn">2</span><span class="sd">When it asks which folder to work in, choose the empty folder you made. The one called <b>northwind-support</b>.</span></div>
+      <div class="step"><span class="sn">3</span><span class="sd">Find the folder name on screen. <b>If it says anything else, you are in the wrong folder</b> and nothing today will work.</span></div>
+      <div class="step"><span class="sn">4</span><span class="sd">The box at the bottom is the chat. Everything you do today, you type there.</span></div>
     </div>
-    <div class="prompt-block">Create a Claude Code subagent named <span class="fill">returns-agent</span>.
-
-Route to it when: <span class="fill">[your "when this applies" box]</span>
-
-Give it these instructions: <span class="fill">[persona, guardrails, knowledge]</span>
-
-It only needs to hold a conversation. No file or terminal tools.</div>
-    <div class="activity">25 minutes &middot; build all three</div>
+    <p class="lede" style="margin-top:clamp(12px,1.6vw,20px);">No folder yet? Make one now, the normal way, in Finder or File Explorer. It takes ten seconds and it must be empty.</p>
   </div>
 </section>
 
 <!-- 8 -->
+<section class="slide" data-title="A finished example">
+  <div class="slide-inner">
+    <span class="eyebrow">Copy this one first</span>
+    <h2>Here is a whole message, finished. Nothing left to fill in.</h2>
+    <p class="lede">Type this into the chat, exactly as it is. Then read it and see where each part came from on the canvas.</p>
+    <div class="prompt-block done">Create a Claude Code subagent named returns-agent.
+
+Route to it when: the customer wants to send an item back, get a refund,
+or exchange for a different size or colour. Do not route to it when they
+want to cancel a subscription.
+
+Give it these instructions: You are calm and specific. You are never vague
+about dates. The return window is 30 days from delivery. Final sale items
+cannot be returned. Never approve a return past 30 days on your own, say a
+human will review it. Never promise a refund amount before the order has
+been checked.
+
+It only needs to hold a conversation. No file or terminal tools.</div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-title="What you should see">
+  <div class="slide-inner">
+    <span class="eyebrow">How to know it worked</span>
+    <h2>Claude writes the file and tells you where.</h2>
+    <div class="screen">
+      <div class="bar">Claude Code &middot; northwind-support</div>
+      <div class="body"><span class="you">You:</span>  Create a Claude Code subagent named returns-agent...
+
+Claude:  I have created the subagent.
+         <b>.claude/agents/returns-agent.md</b>
+         It will be used when a customer wants to return
+         or exchange an item.</div>
+    </div>
+    <p class="lede" style="margin-top:clamp(12px,1.6vw,20px);"><b>You never open that file.</b> You do not need to read it or edit it.</p>
+    <p class="lede">One check before you move on. Type: <b>what subagents do I have?</b> It should list the ones you made.</p>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-title="Now write your own">
+  <div class="slide-inner">
+    <span class="eyebrow">Your turn</span>
+    <h2>Now do the same for your specialist.</h2>
+    <p class="lede">Same shape as the finished one. Take the words from your canvas and put them in the three gaps.</p>
+    <div class="prompt-block">Create a Claude Code subagent named <span class="fill">[name-with-a-hyphen]</span>.
+
+Route to it when: <span class="fill">[your "when this applies" box]</span>
+
+Give it these instructions: <span class="fill">[your persona, guardrails and knowledge boxes]</span>
+
+It only needs to hold a conversation. No file or terminal tools.</div>
+    <p class="lede" style="margin-top:clamp(10px,1.4vw,18px);">Names are lowercase with a hyphen: <b>returns-agent</b>, <b>retention-agent</b>, <b>information-agent</b>. Build all three before you test any of them.</p>
+    <div class="activity">25 minutes &middot; build all three</div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-title="If it does not work">
+  <div class="slide-inner">
+    <span class="eyebrow">If something goes wrong</span>
+    <h2>Three things go wrong. All three are quick.</h2>
+    <div class="fix">
+      <div class="fixrow">
+        <div class="p"><span class="k">It replied, but made no file</span><p>It answered like a normal chat and nothing was created.</p></div>
+        <div class="f"><span class="k">Type this</span><p>"Create the subagent file now." Being direct fixes it.</p></div>
+      </div>
+      <div class="fixrow">
+        <div class="p"><span class="k">You cannot find the folder name</span><p>Or the name on screen is not your folder.</p></div>
+        <div class="f"><span class="k">Type this</span><p>"Which folder are you working in?" If the answer is wrong, close the app and open it again on the right folder.</p></div>
+      </div>
+      <div class="fixrow">
+        <div class="p"><span class="k">You are not sure it saved</span><p>You built three but nothing seems to have happened.</p></div>
+        <div class="f"><span class="k">Type this</span><p>"What subagents do I have?" It lists them. If one is missing, write that message again.</p></div>
+      </div>
+    </div>
+    <p class="lede" style="margin-top:clamp(12px,1.6vw,20px);"><b>None of these are your fault, and none of them need code.</b> You are talking to it in English, so say the thing you want more plainly.</p>
+  </div>
+</section>
+
+<!-- 12 -->
 <section class="slide dark" data-title="What just happened">
   <div class="slide-inner">
     <span class="eyebrow">What just happened</span>
@@ -285,7 +377,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
   </div>
 </section>
 
-<!-- 9 -->
+<!-- 13 -->
 <section class="slide" data-title="Test it">
   <div class="slide-inner">
     <span class="eyebrow">Test it</span>
@@ -302,7 +394,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
   </div>
 </section>
 
-<!-- 10 -->
+<!-- 14 -->
 <section class="slide dark" data-title="Message five">
   <div class="slide-inner">
     <span class="eyebrow">Message five</span>
@@ -312,7 +404,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
   </div>
 </section>
 
-<!-- 11 -->
+<!-- 15 -->
 <section class="slide" data-title="Score it">
   <div class="slide-inner">
     <span class="eyebrow">Score it</span>
@@ -331,7 +423,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
   </div>
 </section>
 
-<!-- 12 -->
+<!-- 16 -->
 <section class="slide" data-title="What you learned">
   <div class="slide-inner">
     <span class="eyebrow">Three things</span>
@@ -344,7 +436,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
   </div>
 </section>
 
-<!-- 13 -->
+<!-- 17 -->
 <section class="slide dark" data-title="Close">
   <div class="slide-inner">
     <span class="eyebrow">Before you go</span>
@@ -359,7 +451,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
 
 
 
-<!-- 14 -->
+<!-- 18 -->
 <section class="slide" data-title="Optional: watch a loop">
   <div class="slide-inner">
     <span class="eyebrow">Optional &middot; watch a loop</span>
@@ -374,7 +466,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
   </div>
 </section>
 
-<!-- 15 -->
+<!-- 19 -->
 <section class="slide" data-title="Optional: ask it twice">
   <div class="slide-inner">
     <span class="eyebrow">Optional &middot; ask it twice</span>
@@ -389,7 +481,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
   </div>
 </section>
 
-<!-- 16 -->
+<!-- 20 -->
 <section class="slide dark" data-title="Optional: one line">
   <div class="slide-inner">
     <span class="eyebrow">One line, not a list</span>
@@ -399,7 +491,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
   </div>
 </section>
 
-<div class="count" id="count">1 / 16</div>
+<div class="count" id="count">1 / 20</div>
 <div class="hint">&larr; &rarr; move &middot; G index</div>
 <button class="nav-zone prev" id="zprev" aria-label="Previous slide"></button>
 <button class="nav-zone next-z" id="znext" aria-label="Next slide"></button>

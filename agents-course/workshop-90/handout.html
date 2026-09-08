@@ -84,6 +84,26 @@ code { font-family: var(--mono); background: var(--surface-container); padding: 
 .fillbox .line { font-family: var(--mono); font-size: 13px; line-height: 2.4; color: var(--ink); }
 .fillbox .blank { display: inline-block; border-bottom: 1px solid var(--rule); min-width: 210px; }
 .fillbox .blank.long { min-width: 100%; display: block; margin-top: 4px; height: 25px; }
+.fillbox.done { box-shadow: 5px 5px 0 var(--good); border-color: var(--good); }
+.fillbox.done .line { white-space: pre-wrap; line-height: 1.6; font-size: 12px; }
+.setup { display: grid; gap: 8px; margin: 14px 0 16px; }
+.setup li { display: grid; grid-template-columns: 22px 1fr; gap: 11px; align-items: start; font-size: 13.5px; color: var(--ink-soft); line-height: 1.45; }
+.setup li .n { font-family: var(--mono); font-weight: 700; color: var(--accent-text); font-size: 12px; padding-top: 1px; }
+.setup li b { color: var(--ink); }
+.setup { list-style: none; padding: 0; }
+.seen { border: 1.5px solid var(--ink); background: var(--paper); margin-top: 14px; }
+.seen .bar { background: var(--surface-container); border-bottom: 1px solid var(--ink-10); padding: 7px 12px; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.06em; color: var(--ink-mute); }
+.seen .body { padding: 13px 15px; font-family: var(--mono); font-size: 11.5px; line-height: 1.65; color: var(--ink-soft); white-space: pre-wrap; }
+.seen .body b { color: var(--good); }
+.seen .body .you { color: var(--accent-text); }
+.fixes { display: grid; gap: 7px; margin-top: 14px; }
+.fx { display: grid; grid-template-columns: 1fr 1.15fr; border: 1px solid var(--ink); }
+.fx .a { background: var(--surface-container); padding: 10px 12px; border-right: 1px solid var(--ink); }
+.fx .b { background: var(--paper); padding: 10px 12px; }
+.fx .k { font-family: var(--mono); font-size: 8.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); display: block; margin-bottom: 4px; }
+.fx .b .k { color: var(--good); }
+.fx p { font-size: 12px; margin: 0; line-height: 1.4; }
+@media (max-width: 720px) { .fx { grid-template-columns: 1fr; } .fx .a { border-right: none; border-bottom: 1px solid var(--ink); } }
 
 table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 10px; }
 th, td { border: 1px solid var(--ink); padding: 8px 10px; text-align: left; vertical-align: top; }
@@ -194,8 +214,39 @@ tr.hot td.fill { background: #ffd9cc; }
   <!-- PART 2 -->
   <div class="part page-break">
     <span class="eyebrow">Part 2 &middot; 25 minutes</span>
-    <h2>Turn the canvas into one message.</h2>
-    <p class="intro">Type this into the Claude Code chat. You will not open or edit any file. Claude writes it for you.</p>
+    <h2>Build it.</h2>
+
+    <h3 style="font-size:16px; margin:0 0 4px;">First, open the app on your folder</h3>
+    <ul class="setup">
+      <li><span class="n">1</span><span>Open the <b>Claude Code app</b>.</span></li>
+      <li><span class="n">2</span><span>When it asks which folder to work in, choose your empty <b>northwind-support</b> folder.</span></li>
+      <li><span class="n">3</span><span>Find the folder name on screen. <b>If it says anything else, you are in the wrong folder</b> and nothing will work.</span></li>
+      <li><span class="n">4</span><span>The box at the bottom is the chat. You type everything there.</span></li>
+    </ul>
+
+    <h3 style="font-size:16px; margin:20px 0 4px;">Then type this one, exactly as it is</h3>
+    <p class="intro" style="margin-bottom:10px;">Nothing to fill in. Type it, then find where each part came from on your canvas.</p>
+    <div class="fillbox done">
+      <div class="line">Create a Claude Code subagent named returns-agent.
+
+Route to it when: the customer wants to send an item back, get a refund, or exchange for a different size or colour. Do not route to it when they want to cancel a subscription.
+
+Give it these instructions: You are calm and specific. You are never vague about dates. The return window is 30 days from delivery. Final sale items cannot be returned. Never approve a return past 30 days on your own, say a human will review it. Never promise a refund amount before the order has been checked.
+
+It only needs to hold a conversation. No file or terminal tools.</div>
+    </div>
+
+    <h3 style="font-size:16px; margin:20px 0 4px;">What you should see</h3>
+    <div class="seen">
+      <div class="bar">Claude Code &middot; northwind-support</div>
+      <div class="body"><span class="you">You:</span>  Create a Claude Code subagent named returns-agent...
+
+Claude:  I have created the subagent.
+         <b>.claude/agents/returns-agent.md</b></div>
+    </div>
+    <p style="margin-top:10px; font-size:13px;">You never open that file. One check before moving on, type: <b style="color:var(--ink);">what subagents do I have?</b></p>
+
+    <h3 style="font-size:16px; margin:20px 0 4px;">Now write your own</h3>
     <div class="fillbox">
       <div class="line">
         Create a Claude Code subagent named <span class="blank"></span>.
@@ -207,7 +258,15 @@ tr.hot td.fill { background: #ffd9cc; }
         It only needs to hold a conversation. No file or terminal tools.
       </div>
     </div>
-    <p style="margin-top:12px; font-size:13px;">Lowercase with a hyphen: <code>returns-agent</code>, <code>retention-agent</code>, <code>information-agent</code>.</p>
+    <p style="margin-top:12px; font-size:13px;">Lowercase with a hyphen: <code>returns-agent</code>, <code>retention-agent</code>, <code>information-agent</code>. Build all three before you test any.</p>
+
+    <h3 style="font-size:16px; margin:20px 0 4px;">If something goes wrong</h3>
+    <div class="fixes">
+      <div class="fx"><div class="a"><span class="k">It replied but made no file</span><p>It answered like a normal chat.</p></div><div class="b"><span class="k">Type this</span><p>"Create the subagent file now."</p></div></div>
+      <div class="fx"><div class="a"><span class="k">Wrong folder, or you cannot tell</span><p>The name on screen is not yours.</p></div><div class="b"><span class="k">Type this</span><p>"Which folder are you working in?" If it is wrong, reopen the app on the right one.</p></div></div>
+      <div class="fx"><div class="a"><span class="k">Not sure it saved</span><p>You built three, nothing seems to have happened.</p></div><div class="b"><span class="k">Type this</span><p>"What subagents do I have?" If one is missing, send that message again.</p></div></div>
+    </div>
+    <p style="margin-top:12px; font-size:13px;"><b style="color:var(--ink);">None of this needs code.</b> You are talking to it in English, so say what you want more plainly.</p>
   </div>
 
   <!-- PART 3 -->
