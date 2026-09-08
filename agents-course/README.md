@@ -18,6 +18,7 @@ The spine question the whole thing hangs on: **when the situation is ambiguous, 
 | `workshop-90/` | A standalone 90 minute workshop. Sessions 01 to 03, compressed. |
 | `index.html` | **Teaching Desk.** Every file, one page. Bookmark this. |
 | `bookmarks.html` | Import into Chrome for a folder of all 25 links. |
+| `pm-vs-designer.html` | Bonus. Two agents who argue over a design decision. |
 
 Every session folder holds the same three files:
 

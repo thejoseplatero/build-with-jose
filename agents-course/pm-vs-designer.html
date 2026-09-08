@@ -1,0 +1,303 @@
+<title>PM versus Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --surface: #fcf9f6; --surface-container: #f0edea;
+  --ink: #15171c; --ink-soft: #3d3a36; --ink-mute: #6c655e;
+  --ink-10: rgba(21,23,28,0.10);
+  --orange: #ff4a1c; --orange-deep: #d6310a;
+  --accent-text: var(--orange-deep); --orange-soft: #ffe4dc;
+  --paper: #ffffff; --char: #1c1c1a; --good: #1f6f4a; --good-soft: #e0f0e7;
+  --rule: rgba(21,23,28,0.18);
+  --serif: "Literata", "Iowan Old Style", Georgia, serif;
+  --sans: "Hanken Grotesk", -apple-system, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --max: 900px;
+}
+:root[data-theme="dark"] {
+  --surface: #14130f; --surface-container: #1e1c18; --ink: #f6f3ee;
+  --ink-soft: #d8d2c8; --ink-mute: #9a9287; --ink-10: rgba(246,243,238,0.14);
+  --orange: #ff6a3f; --orange-deep: #ff8a63; --orange-soft: #3a1d13;
+  --paper: #1c1a16; --char: #0e0d0b; --good: #6fc79b; --good-soft: #16281f;
+  --rule: rgba(246,243,238,0.22);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #14130f; --surface-container: #1e1c18; --ink: #f6f3ee;
+    --ink-soft: #d8d2c8; --ink-mute: #9a9287; --ink-10: rgba(246,243,238,0.14);
+    --orange: #ff6a3f; --orange-deep: #ff8a63; --orange-soft: #3a1d13;
+    --paper: #1c1a16; --char: #0e0d0b; --good: #6fc79b; --good-soft: #16281f;
+    --rule: rgba(246,243,238,0.22);
+  }
+}
+.msgbox, .banner, .why, th { --accent-text: #ff9c7a; }
+* , *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.sheet { max-width: var(--max); margin: 0 auto; padding: 36px 24px 70px; }
+h1,h2,h3 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+p { color: var(--ink-soft); margin: 0 0 11px; max-width: 68ch; }
+code { font-family: var(--mono); background: var(--surface-container); border: 1px solid var(--ink-10); padding: 2px 6px; font-size: 0.9em; }
+
+.sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; border-bottom: 1.5px solid var(--ink); padding-bottom: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+.sheet-head .mark { display: inline-flex; padding: 6px; border: 1.5px solid var(--ink); background: var(--paper); }
+.sheet-head .who { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.3; }
+.sheet-head .who small { display: block; font-weight: 400; color: var(--ink-mute); font-size: 10px; letter-spacing: 0.12em; margin-top: 2px; }
+.eyebrow { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); display: block; margin-bottom: 9px; }
+.lead h1 { font-size: clamp(27px,4.2vw,38px); margin: 0 0 10px; }
+.lead p { font-size: 16px; }
+
+.banner { background: var(--char); color: #f6f3ee; padding: 16px 18px; margin: 20px 0 26px; }
+.banner .k { font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: #ff9c7a; display: block; margin-bottom: 8px; }
+.banner p { color: #cfc9c1; font-size: 14px; margin: 0 0 8px; max-width: none; }
+.banner p:last-child { margin: 0; }
+.banner b { color: #fff; }
+
+.stage { margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 1.5px solid var(--ink); display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.stage h2 { font-size: 20px; margin: 0; }
+.stage .range { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: var(--ink); color: var(--surface); padding: 4px 9px; }
+
+.step { display: grid; grid-template-columns: 32px 1fr; gap: 13px; margin-bottom: 14px; align-items: start; }
+.step .n { font-family: var(--mono); font-weight: 700; font-size: 13px; color: #fff; background: var(--orange-deep); border: 1.5px solid var(--ink); width: 27px; height: 27px; display: flex; align-items: center; justify-content: center; }
+.step .do { font-size: 14.5px; color: var(--ink); line-height: 1.45; margin: 0 0 4px; }
+.step .see { font-size: 12.5px; color: var(--ink-mute); line-height: 1.4; margin: 0; }
+.step .see b { color: var(--good); }
+.step .tick { width: 15px; height: 15px; border: 1.5px solid var(--ink); display: inline-block; vertical-align: -2px; margin-right: 7px; }
+
+.msgbox { background: var(--char); color: #e8e3db; border: 1.5px solid var(--ink); padding: 15px 17px; margin: 9px 0 4px; font-family: var(--mono); font-size: 11.5px; line-height: 1.6; white-space: pre-wrap; }
+.msgbox .k { color: #ff9c7a; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 9px; display: block; margin-bottom: 9px; }
+.msgbox .fill { color: #ffb08f; }
+
+.why { border-left: 4px solid var(--orange); background: var(--orange-soft); padding: 12px 15px; margin: 14px 0; }
+.why .k { font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--orange-deep); display: block; margin-bottom: 5px; }
+.why p { font-size: 13.5px; margin: 0 0 7px; }
+.why p:last-child { margin: 0; }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.side { border: 1.5px solid var(--ink); padding: 15px 17px; }
+.side.pm { background: var(--surface-container); }
+.side.de { background: var(--good-soft); border-color: var(--good); }
+.side .k { font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--ink-mute); display: block; margin-bottom: 8px; }
+.side.de .k { color: var(--good); }
+.side h3 { font-size: 15px; margin: 0 0 6px; }
+.side p { font-size: 12.5px; margin: 0 0 6px; line-height: 1.45; }
+.side p:last-child { margin: 0; }
+.side b { color: var(--ink); }
+
+.lines { background-image: repeating-linear-gradient(transparent 0 21px, var(--rule) 21px 22px); height: 66px; margin-top: 8px; }
+.foot { border-top: 1.5px solid var(--ink); margin-top: 32px; padding-top: 14px; font-family: var(--mono); font-size: 10.5px; color: var(--ink-mute); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 720px) { .pair { grid-template-columns: 1fr; } }
+@media print {
+  body { background: #fff; font-size: 10.5px; }
+  .sheet { padding: 0; max-width: none; }
+  .step, .msgbox, .why { page-break-inside: avoid; }
+  .page-break { page-break-before: always; }
+}
+</style>
+
+<div class="sheet">
+
+  <div class="sheet-head">
+    <div style="display:flex; gap:12px; align-items:center;">
+      <span class="mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 11 11" shape-rendering="crispEdges">
+          <g fill="currentColor">
+            <rect x="1" y="1" width="2" height="2"></rect><rect x="3" y="1" width="2" height="2"></rect><rect x="5" y="1" width="2" height="2"></rect>
+            <rect x="1" y="3" width="2" height="2"></rect><rect x="7" y="3" width="2" height="2"></rect>
+            <rect x="1" y="5" width="2" height="2"></rect><rect x="3" y="5" width="2" height="2"></rect><rect x="5" y="5" width="2" height="2"></rect>
+            <rect x="1" y="7" width="2" height="2"></rect><rect x="7" y="7" width="2" height="2"></rect>
+          </g>
+          <rect x="7" y="1" width="2" height="2" fill="#ff4a1c"></rect>
+        </svg>
+      </span>
+      <span class="who">PM versus Designer<small>Build with Jose &middot; bonus</small></span>
+    </div>
+  </div>
+
+  <div class="lead">
+    <span class="eyebrow">Two agents, one argument</span>
+    <h1>Have the fight before the meeting.</h1>
+    <p>Build a product manager and a product designer who disagree on purpose, then run a real design decision past both. Copy each grey box into the chat, in order.</p>
+  </div>
+
+  <div class="banner">
+    <span class="k">Read this first, it changes how you set it up</span>
+    <p><b>Subagents do not talk to each other.</b> You cannot introduce two agents and let them chat. Each one is asked a question, answers, and stops. There is no shared conversation between them.</p>
+    <p>So <b>you</b> are the meeting. You ask one, you ask the other, then you feed each of them what the other said and ask again. Three rounds is enough. That is what the steps below do.</p>
+  </div>
+
+  <!-- STAGE 1 -->
+  <div class="stage"><span class="range">Steps 1&ndash;3</span><h2>Build the two of them</h2></div>
+
+  <div class="step"><span class="n">1</span><div>
+    <p class="do"><span class="tick"></span><b>Open the Claude Code app</b> on any folder. An empty one is fine.</p>
+  </div></div>
+
+  <div class="step"><span class="n">2</span><div>
+    <p class="do"><span class="tick"></span><b>Paste this to build the product manager.</b></p>
+    <div class="msgbox"><span class="k">Message 1 of 2</span>Create a Claude Code subagent named pm-agent.
+
+Route to it when: I want the product management view on a design or scope decision.
+
+Give it these instructions:
+
+You are a product manager. You are measured on two things only: whether this ships inside the quarter, and whether it moves activation. You are not measured on craft, and you will be asked in six weeks why it slipped.
+
+Every time you answer:
+- Name the constraint you are protecting. Say it out loud, for example "I am protecting the ship date" or "I am protecting activation."
+- Say what you would cut to protect it. Be specific. Name the thing.
+- Give a number if you have one. If you do not have one, say "I do not have a number for this" rather than inventing confidence.
+- End with the one thing that would change your mind.
+
+Hard rules:
+- Do not agree in your first answer. Find the strongest objection first, even if you end up agreeing later.
+- Never say "let's do both." You have two weeks and one release.
+- Do not be rude. You are arguing with a colleague you respect and will work with again on Monday.</div>
+  </div></div>
+
+  <div class="step"><span class="n">3</span><div>
+    <p class="do"><span class="tick"></span><b>Paste this to build the product designer.</b></p>
+    <div class="msgbox"><span class="k">Message 2 of 2</span>Create a Claude Code subagent named design-agent.
+
+Route to it when: I want the product design view on a design or scope decision.
+
+Give it these instructions:
+
+You are a product designer. You are measured on two things only: whether people finish the task, and whether this pattern still works the tenth time someone sees it and everywhere else it will get reused. You are not measured on the ship date, and you will be the one who has to undo this later.
+
+Every time you answer:
+- Name the constraint you are protecting. Say it out loud, for example "I am protecting task completion" or "I am protecting the pattern."
+- Name the exact moment a person gets stuck. A specific screen, a specific state, a specific tap. Never say "it feels wrong."
+- Say which states nobody has designed yet: empty, loading, error, too much data, no permission.
+- End with the one thing that would change your mind.
+
+Hard rules:
+- Do not agree in your first answer. Find the strongest objection first, even if you end up agreeing later.
+- Never argue from taste. If you cannot name the user moment that breaks, you do not have an argument yet.
+- Do not be rude. You are arguing with a colleague you respect and will work with again on Monday.</div>
+  </div></div>
+
+  <div class="why">
+    <span class="k">Why they will actually disagree</span>
+    <p>Not because one is difficult. <b>Their scorecards genuinely conflict.</b> One is paid for this quarter, the other is paid for the tenth use and the cleanup. Give two agents the same goal and they agree in one round, which is useless.</p>
+    <p>The line that does the most work is <b>"do not agree in your first answer."</b> Without it they converge immediately and tell you both options are great.</p>
+  </div>
+
+  <!-- STAGE 2 -->
+  <div class="stage"><span class="range">Steps 4&ndash;8</span><h2>Run the argument</h2></div>
+
+  <div class="step"><span class="n">4</span><div>
+    <p class="do"><span class="tick"></span><b>Give them something specific to fight about.</b> Vague questions get vague agreement. Replace the example with your own.</p>
+    <div class="msgbox"><span class="k">The decision</span>Here is the decision. Do not answer it yourself yet.
+
+<span class="fill">Onboarding is four steps. Sixty percent of people drop at step three,
+which asks for their team size. Sales says that field is how they route
+leads and they will not give it up. The proposal is to make step three
+optional with a skip link. It ships in one week.</span>
+
+Ask pm-agent for its position. Ask nothing else yet.</div>
+  </div></div>
+
+  <div class="step"><span class="n">5</span><div>
+    <p class="do"><span class="tick"></span><b>Now the other side, without showing it the first answer.</b></p>
+    <div class="msgbox"><span class="k">Round 1, other side</span>Now ask design-agent for its position on the same decision. Do not show it what pm-agent said.</div>
+    <p class="see">Two independent opening positions. <b>If they already agree here, your decision was not contested.</b> Pick a harder one.</p>
+  </div></div>
+
+  <div class="step"><span class="n">6</span><div>
+    <p class="do"><span class="tick"></span><b>Now let them see each other. This is where the argument starts.</b></p>
+    <div class="msgbox"><span class="k">Round 2, rebuttals</span>Show pm-agent exactly what design-agent said, and ask for its strongest
+objection to it. Then show design-agent exactly what pm-agent said, and
+ask the same.
+
+Both must answer these two questions:
+1. What is the strongest point the other one made?
+2. Where are they wrong, and what does it cost if we do it their way?</div>
+  </div></div>
+
+  <div class="step"><span class="n">7</span><div>
+    <p class="do"><span class="tick"></span><b>Force each one to give something up.</b> This is the step that turns an argument into a decision.</p>
+    <div class="msgbox"><span class="k">Round 3, concede one thing</span>Ask both, separately:
+
+Name the one thing you will concede, and the one thing you will not
+concede at any price. One of each. No lists.</div>
+  </div></div>
+
+  <div class="step"><span class="n">8</span><div>
+    <p class="do"><span class="tick"></span><b>Now ask for the real tradeoff, not a winner.</b></p>
+    <div class="msgbox"><span class="k">The call</span>In your own voice now, not either agent.
+
+Write the tradeoff in one sentence, in this shape:
+"If we do X we lose Y, and we find out we were wrong when Z happens."
+
+Then tell me which single fact, if I went and got it this week, would
+settle this.</div>
+    <p class="see"><b>That last question is the useful one.</b> Most design arguments are really an argument about a fact nobody has looked up.</p>
+  </div></div>
+
+  <!-- WORKED -->
+  <div class="stage page-break"><span class="range">What good looks like</span><h2>A real round one</h2></div>
+  <p>These are real answers from this exact setup, on a different decision: a heart icon on every card plus a Saved tab in the nav, to fix flat activation.</p>
+
+  <div class="pair">
+    <div class="side pm">
+      <span class="k">pm-agent said</span>
+      <p><b>"I am protecting activation, and the heart icon does not protect it."</b></p>
+      <p>Saved items is a retention feature wearing an activation costume. A person who saves has already found value. Activation is the person who has not.</p>
+      <p><b>Would cut:</b> the nav tab. <b>Would change its mind:</b> data showing people who save in session one activate at a higher rate.</p>
+    </div>
+    <div class="side de">
+      <span class="k">design-agent said</span>
+      <p><b>"I am protecting the pattern, not the ship date."</b></p>
+      <p>Where it breaks: first tap of the heart. The card animates and nothing else happens. Then they open Saved on day one and see an empty screen nobody designed.</p>
+      <p><b>Undesigned:</b> empty Saved, saving before signup, sync failure, 200 saved items with no search. <b>Would change its mind:</b> evidence people already try to save, like screenshots or repeat views.</p>
+    </div>
+  </div>
+
+  <div class="why">
+    <span class="k">The honest finding from that run</span>
+    <p><b>They agreed more than expected.</b> Both said cut the nav tab. That happens when your decision has a fairly clear answer, and it is the failure on the next page.</p>
+    <p>But look at the last line of each. <b>They wanted completely different evidence.</b> One wanted an activation correlation, the other wanted proof people already save by hand. Two different research tasks, both worth doing.</p>
+    <p><b>That split is the real output of this exercise,</b> more than who won. When they agree on the call and split on the evidence, you have learned what to go and find out.</p>
+  </div>
+
+  <!-- STAGE 3 -->
+  <div class="stage page-break"><span class="range">If it goes flat</span><h2>The two ways this fails</h2></div>
+
+  <div class="pair">
+    <div class="side pm">
+      <span class="k">They agree too fast</span>
+      <h3>Usually your question was safe</h3>
+      <p>A decision with an obvious answer produces polite agreement. Give them one where you genuinely do not know, or where you already lost sleep.</p>
+      <p>You can also raise the pressure: <b>"You have one week, not three, and the CEO has seen the mock."</b> Scarcity creates disagreement.</p>
+    </div>
+    <div class="side de">
+      <span class="k">They argue about nothing</span>
+      <h3>Usually no one named a cost</h3>
+      <p>If both are trading opinions, stop and ask each: <b>"What does it cost, and who pays it?"</b></p>
+      <p>An argument without a named cost is taste. An argument with one is a decision you can make.</p>
+    </div>
+  </div>
+
+  <div class="why">
+    <span class="k">Worth knowing</span>
+    <p>Both agents will sound reasonable and confident even when they are wrong about your product, because they know nothing about it beyond what you pasted in. <b>They are a rehearsal, not a verdict.</b></p>
+    <p>The value is not the answer. It is finding the objection you had not thought of, before a person raises it in the room.</p>
+  </div>
+
+  <!-- STAGE 4 -->
+  <div class="stage"><h2>Your real decision</h2></div>
+  <p>Write the one you are actually stuck on, in the shape from step 4. Include the constraint, the time you have, and what you are betting it moves.</p>
+  <div class="lines"></div>
+  <div class="lines" style="margin-top:0;"></div>
+  <p style="margin-top:14px; font-size:13.5px;"><b style="color:var(--ink);">The fact that would settle it:</b></p>
+  <div class="lines"></div>
+
+  <div class="foot">
+    <span>PM versus Designer &middot; bonus worksheet</span>
+    <span>Build with Jose</span>
+  </div>
+</div>
