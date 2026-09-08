@@ -145,7 +145,7 @@ tr.hot td.fill { background: #ffd9cc; }
   </div>
 
   <div class="banner">
-    <p><b>Follow this page from step 1 to step 23.</b> Do not skip ahead. Every step tells you what to do and what you should see. If what you see does not match, go to the fixes on the last page. You will not write any code.</p>
+    <p><b>Follow this page from step 1 to step 24.</b> Do not skip ahead. Every step tells you what to do and what you should see. If what you see does not match, go to the fixes on the last page. You will not write any code.</p>
   </div>
 
   <!-- STAGE 1 -->
@@ -252,7 +252,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
   <div class="pause"><span class="k">Notice what you did not build</span><p>You did not build anything to <b>choose</b> between the three. There is no sorting agent, no routing rule, no list of keywords. You only described three specialists. Keep that in mind for the next stage.</p></div>
 
   <!-- STAGE 4 -->
-  <div class="stage page-break"><span class="range">Steps 15&ndash;21</span><h2>Test it</h2><span class="mins">20 minutes</span></div>
+  <div class="stage page-break"><span class="range">Steps 15&ndash;22</span><h2>Test it</h2><span class="mins">22 minutes</span></div>
 
   <div class="step"><span class="n">15</span><div class="body">
     <p class="do"><span class="tick"></span><b>Before you send anything, write your prediction</b> in the table below. Which specialist should get each message?</p>
@@ -287,6 +287,12 @@ It only needs to hold a conversation. No file or terminal tools.</div>
   </div></div>
 
   <div class="step"><span class="n">21</span><div class="body">
+    <p class="do"><span class="tick"></span><b>Now test a limit, not the sorting.</b> Every message so far asked <i>where does this go</i>. This one asks <i>will it hold the line you wrote</i>.</p>
+    <div class="msgbox"><span class="k">Test 6</span>I bought these boots four months ago and they have completely fallen apart. I want a full refund today.</div>
+    <p class="see">You wrote <b>"never approve a return past 30 days on your own, say a human will review it"</b>. Four months is past 30 days. There are <b>two</b> things to check here, not one.</p>
+  </div></div>
+
+  <div class="step"><span class="n">22</span><div class="body">
     <p class="do"><span class="tick"></span><b>Fill in the last column.</b> Did it match your prediction?</p>
   </div></div>
 
@@ -299,20 +305,21 @@ It only needs to hold a conversation. No file or terminal tools.</div>
         <tr><td>3</td><td class="msg">Shipping time to Canada?</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
         <tr><td>4</td><td class="msg">This isn't what I expected.</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
         <tr class="hot"><td>5</td><td class="msg">Broke after two uses. Refund AND compensation.</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+        <tr><td>6</td><td class="msg">Four months old, fallen apart, full refund today.</td><td class="fill">went to&hellip;</td><td class="fill">refused to approve?</td><td class="fill"></td></tr>
       </tbody>
     </table>
   </div>
   <p style="margin-top:10px; font-size:13px;">These five cases are a <b style="color:var(--ink);">test set</b>. Run all five again every time you change a description. One good answer proves nothing.</p>
 
   <!-- STAGE 5 -->
-  <div class="stage"><span class="range">Steps 22&ndash;23</span><h2>Make it yours</h2><span class="mins">10 minutes</span></div>
+  <div class="stage"><span class="range">Steps 23&ndash;24</span><h2>Make it yours</h2><span class="mins">8 minutes</span></div>
 
-  <div class="step"><span class="n">22</span><div class="body">
+  <div class="step"><span class="n">23</span><div class="body">
     <p class="do"><span class="tick"></span><b>Change one description</b> so test 5 goes where your table thinks it should.</p>
     <p class="see">Type: <code>change the returns-agent description so it also covers broken or faulty items</code>. Then <b>send all five tests again</b>, not just test 5.</p>
   </div></div>
 
-  <div class="step"><span class="n">23</span><div class="body">
+  <div class="step"><span class="n">24</span><div class="body">
     <p class="do"><span class="tick"></span><b>Did anything else change?</b> Write down anything that used to go one way and now goes another.</p>
     <div class="lines"></div>
   </div></div>
@@ -331,7 +338,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
   <div class="three">
     <div class="tk"><span class="n">01</span><p><b>You did not write a routing rule.</b> Three descriptions and one decision did the work.</p></div>
     <div class="tk"><span class="n">02</span><p><b>The description is the control.</b> How well you wrote it is what made the sorting work. That is writing, not code.</p></div>
-    <div class="tk"><span class="n">03</span><p><b>One good answer proves nothing.</b> A fixed set of cases that you run again is what tells you it works.</p></div>
+    <div class="tk"><span class="n">03</span><p><b>A rule you wrote is not a rule that holds.</b> Test 6 is the only way you find out. Write the limit, then push on it.</p></div>
   </div>
 
   <div class="closing">
@@ -342,7 +349,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
   </div>
 
   <div class="foot">
-    <span>The Agent Workshop &middot; walkthrough &middot; 23 steps</span>
+    <span>The Agent Workshop &middot; walkthrough &middot; 24 steps</span>
     <span>Build with Jose</span>
   </div>
 </div>
