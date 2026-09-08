@@ -36,7 +36,7 @@
 .judge, .rule-strip, th { --accent-text: #ff9c7a; }
 * , *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-body { background: var(--surface); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; font-size: 16px; line-height: 1.6; }
+body { background: var(--surface); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; font-size: 20px; line-height: 1.6; }
 .sheet { max-width: var(--max); margin: 0 auto; padding: 40px 24px 80px; }
 h1,h2,h3 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
 p { color: var(--ink-soft); margin: 0 0 12px; max-width: 68ch; }
@@ -44,70 +44,70 @@ code { font-family: var(--mono); background: var(--surface-container); padding: 
 
 .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; border-bottom: 1.5px solid var(--ink); padding-bottom: 18px; margin-bottom: 30px; flex-wrap: wrap; }
 .sheet-head .mark { display: inline-flex; padding: 6px; border: 1.5px solid var(--ink); background: var(--paper); }
-.sheet-head .who { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.3; }
-.sheet-head .who small { display: block; font-weight: 400; color: var(--ink-mute); font-size: 10px; letter-spacing: 0.12em; margin-top: 2px; }
-.namefield { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); }
+.sheet-head .who { font-family: var(--mono); font-size: 16.4px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.5; }
+.sheet-head .who small { display: block; font-weight: 400; color: var(--ink-mute); font-size: 16px; letter-spacing: 0.12em; margin-top: 2px; }
+.namefield { font-family: var(--mono); font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); }
 .namefield span { display: inline-block; border-bottom: 1px solid var(--rule); min-width: 170px; margin-left: 8px; }
 
-.eyebrow { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); display: block; margin-bottom: 10px; }
+.eyebrow { font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); display: block; margin-bottom: 10px; }
 .part { margin-bottom: 42px; }
 .part > h2 { font-size: 25px; margin: 0 0 8px; }
-.part > p.intro { font-size: 14.5px; color: var(--ink-mute); max-width: 64ch; margin: 0 0 18px; }
+.part > p.intro { font-size: 19.8px; color: var(--ink-mute); max-width: 64ch; margin: 0 0 18px; }
 
-.rule-strip { background: var(--char); color: #f6f3ee; padding: 14px 18px; font-family: var(--serif); font-style: italic; font-size: 17px; margin: 0 0 20px; }
+.rule-strip { background: var(--char); color: #f6f3ee; padding: 14px 18px; font-family: var(--serif); font-style: italic; font-size: 23.2px; margin: 0 0 20px; }
 
-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+table { width: 100%; border-collapse: collapse; font-size: 17px; }
 th, td { border: 1px solid var(--ink); padding: 8px 9px; text-align: left; vertical-align: top; }
-th { background: var(--char); color: #f6f3ee; font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; }
+th { background: var(--char); color: #f6f3ee; font-family: var(--mono); font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; }
 td { background: var(--paper); color: var(--ink-soft); }
 td.fill { height: 40px; background: var(--surface-container); }
-td.src { font-family: var(--mono); font-size: 9.5px; color: var(--ink-mute); text-transform: uppercase; letter-spacing: 0.06em; }
+td.src { font-family: var(--mono); font-size: 16px; color: var(--ink-mute); text-transform: uppercase; letter-spacing: 0.06em; }
 .table-wrap { overflow-x: auto; }
 .given td { background: var(--paper); font-style: italic; color: var(--ink); }
 
 /* rubric builder */
 .rubric { border: 1.5px solid var(--good); background: var(--good-soft); padding: 22px 24px; }
-.rubric .k { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--good); display: block; margin-bottom: 14px; }
+.rubric .k { font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--good); display: block; margin-bottom: 14px; }
 .rubric ol { margin: 0; padding-left: 22px; }
-.rubric li { margin-bottom: 14px; font-size: 13.5px; color: var(--ink-soft); }
+.rubric li { margin-bottom: 14px; font-size: 18.5px; color: var(--ink-soft); }
 .rubric li:last-child { margin-bottom: 0; }
 .rubric .writein { display: block; border-bottom: 1px solid var(--rule); height: 22px; margin-top: 2px; }
-.rubric .yn { font-family: var(--mono); font-size: 11px; color: var(--good); font-weight: 700; margin-left: 8px; }
-.example { font-family: var(--mono); font-size: 11.5px; color: var(--ink-mute); margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--ink-10); }
+.rubric .yn { font-family: var(--mono); font-size: 16px; color: var(--good); font-weight: 700; margin-left: 8px; }
+.example { font-family: var(--mono); font-size: 16px; color: var(--ink-mute); margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--ink-10); }
 
 /* blind scoring */
 .blind { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1.5px solid var(--ink); }
 .blind .side { padding: 16px 18px; }
 .blind .side:first-child { border-right: 1.5px solid var(--ink); }
-.blind .side .k { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--ink); display: block; margin-bottom: 12px; }
-.blind .row { display: grid; grid-template-columns: 1fr 54px; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--ink-10); font-size: 12.5px; color: var(--ink-mute); font-family: var(--mono); }
+.blind .side .k { font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--ink); display: block; margin-bottom: 12px; }
+.blind .row { display: grid; grid-template-columns: 1fr 54px; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--ink-10); font-size: 17px; color: var(--ink-mute); font-family: var(--mono); }
 .blind .row:last-child { border-bottom: none; }
 .blind .row .sc { border: 1px solid var(--rule); height: 24px; background: var(--surface-container); }
 
 .disagree { border: 1.5px solid var(--orange); background: var(--orange-soft); padding: 18px 20px; margin-top: 16px; }
-.disagree .k { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--orange-deep); display: block; margin-bottom: 8px; }
-.disagree p { font-size: 13.5px; margin: 0 0 10px; }
+.disagree .k { font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--orange-deep); display: block; margin-bottom: 8px; }
+.disagree p { font-size: 18.5px; margin: 0 0 10px; }
 .disagree .writeline { background-image: repeating-linear-gradient(transparent 0 26px, var(--orange) 26px 26.8px); height: 80px; opacity: 0.55; }
 
-.judge { background: var(--char); color: #e8e3db; border: 1.5px solid var(--ink); padding: 18px 20px; font-family: var(--mono); font-size: 12.5px; line-height: 1.7; white-space: pre-wrap; }
-.judge .k { color: #ff9c7a; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 10px; display: block; margin-bottom: 10px; }
+.judge { background: var(--char); color: #e8e3db; border: 1.5px solid var(--ink); padding: 18px 20px; font-family: var(--mono); font-size: 17px; line-height: 1.7; white-space: pre-wrap; }
+.judge .k { color: #ff9c7a; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 16px; display: block; margin-bottom: 10px; }
 .judge .fill { color: #ffb08f; }
 
 .limits { display: grid; gap: 8px; margin-top: 16px; }
-.lim { display: grid; grid-template-columns: 26px 1fr; gap: 12px; font-size: 13.5px; color: var(--ink-soft); line-height: 1.5; }
+.lim { display: grid; grid-template-columns: 26px 1fr; gap: 12px; font-size: 18.5px; color: var(--ink-soft); line-height: 1.5; }
 .lim .n { font-family: var(--mono); font-weight: 700; color: var(--accent-text); }
 .lim b { color: var(--ink); }
 
 .takehome { border: 1.5px solid var(--ink); background: var(--orange-soft); padding: 24px 26px; }
-.takehome h3 { font-size: 19px; margin: 0 0 8px; }
-.takehome p { color: var(--ink-soft); font-size: 14.5px; }
+.takehome h3 { font-size: 26px; margin: 0 0 8px; }
+.takehome p { color: var(--ink-soft); font-size: 19.8px; }
 .takehome .writeline { background-image: repeating-linear-gradient(transparent 0 30px, var(--orange) 30px 30.8px); height: 92px; margin-top: 14px; opacity: 0.6; }
 
-.foot { border-top: 1.5px solid var(--ink); margin-top: 40px; padding-top: 16px; font-family: var(--mono); font-size: 10.5px; color: var(--ink-mute); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.foot { border-top: 1.5px solid var(--ink); margin-top: 40px; padding-top: 16px; font-family: var(--mono); font-size: 16px; color: var(--ink-mute); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
 @media (max-width: 720px) { .blind { grid-template-columns: 1fr; } .blind .side:first-child { border-right: none; border-bottom: 1.5px solid var(--ink); } }
 @media print {
-  body { background: #fff; font-size: 11px; }
+  body { background: #fff; font-size: 20px; }
   .sheet { padding: 0; max-width: none; }
   .part { page-break-inside: avoid; margin-bottom: 24px; }
   .page-break { page-break-before: always; }
@@ -167,7 +167,7 @@ td.src { font-family: var(--mono); font-size: 9.5px; color: var(--ink-mute); tex
         </tbody>
       </table>
     </div>
-    <p style="margin-top:12px; font-size:13.5px;">For case 12, write what being wrong actually costs: <span style="display:inline-block; border-bottom:1px solid var(--rule); min-width:300px;"></span></p>
+    <p style="margin-top:12px; font-size: 18.5px;">For case 12, write what being wrong actually costs: <span style="display:inline-block; border-bottom:1px solid var(--rule); min-width:300px;"></span></p>
   </div>
 
   <!-- PART 2 -->
@@ -223,7 +223,7 @@ td.src { font-family: var(--mono); font-size: 9.5px; color: var(--ink-mute); tex
     <h2>Before and after.</h2>
     <p class="intro">Make one fix. Then run everything again, not just the case you fixed. Fill in both columns.</p>
 
-    <p style="font-size:13.5px;">The change I made: <span style="display:inline-block; border-bottom:1px solid var(--rule); min-width:100%; height:24px;"></span></p>
+    <p style="font-size: 18.5px;">The change I made: <span style="display:inline-block; border-bottom:1px solid var(--rule); min-width:100%; height:24px;"></span></p>
 
     <div class="table-wrap" style="margin-top:12px;">
       <table>
@@ -240,7 +240,7 @@ td.src { font-family: var(--mono); font-size: 9.5px; color: var(--ink-mute); tex
         </tbody>
       </table>
     </div>
-    <p style="margin-top:12px; font-size:13.5px;"><b style="color:var(--ink);">Anything that changed from pass to fail is the lesson.</b> Without this sheet, you would have shipped it.</p>
+    <p style="margin-top:12px; font-size: 18.5px;"><b style="color:var(--ink);">Anything that changed from pass to fail is the lesson.</b> Without this sheet, you would have shipped it.</p>
   </div>
 
   <!-- PART 5 -->
@@ -261,7 +261,7 @@ Do not be generous. A near miss is a NO.</div>
       <div class="lim"><span class="n">02</span><span><b>It only checks what you wrote down.</b> An unclear sheet gives an unclear score.</span></div>
       <div class="lim"><span class="n">03</span><span><b>It misses the same things the first model missed.</b> Same model, same habits.</span></div>
     </div>
-    <p style="margin-top:14px; font-size:13.5px;"><b style="color:var(--ink);">Score by hand first, every time.</b> Use a second model for large numbers and for a second opinion, never for your first look.</p>
+    <p style="margin-top:14px; font-size: 18.5px;"><b style="color:var(--ink);">Score by hand first, every time.</b> Use a second model for large numbers and for a second opinion, never for your first look.</p>
   </div>
 
   <!-- PART 6 -->

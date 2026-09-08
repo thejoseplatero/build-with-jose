@@ -35,25 +35,25 @@
 .test-strip { --accent-text: #ff9c7a; }
 * , *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-body { background: var(--surface); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; font-size: 16px; line-height: 1.6; }
+body { background: var(--surface); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; font-size: 20px; line-height: 1.6; }
 .sheet { max-width: var(--max); margin: 0 auto; padding: 40px 24px 80px; }
 h1,h2,h3 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
 p { color: var(--ink-soft); margin: 0 0 12px; max-width: 68ch; }
 .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; border-bottom: 1.5px solid var(--ink); padding-bottom: 18px; margin-bottom: 30px; flex-wrap: wrap; }
 .sheet-head .mark { display: inline-flex; padding: 6px; border: 1.5px solid var(--ink); background: var(--paper); }
-.sheet-head .who { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.3; }
-.sheet-head .who small { display: block; font-weight: 400; color: var(--ink-mute); font-size: 10px; letter-spacing: 0.12em; margin-top: 2px; }
-.namefield { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); }
+.sheet-head .who { font-family: var(--mono); font-size: 16.4px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.5; }
+.sheet-head .who small { display: block; font-weight: 400; color: var(--ink-mute); font-size: 16px; letter-spacing: 0.12em; margin-top: 2px; }
+.namefield { font-family: var(--mono); font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); }
 .namefield span { display: inline-block; border-bottom: 1px solid var(--rule); min-width: 170px; margin-left: 8px; }
-.eyebrow { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); display: block; margin-bottom: 10px; }
+.eyebrow { font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); display: block; margin-bottom: 10px; }
 .part { margin-bottom: 42px; }
 .part > h2 { font-size: 25px; margin: 0 0 8px; }
-.part > p.intro { font-size: 14.5px; color: var(--ink-mute); max-width: 64ch; margin: 0 0 18px; }
+.part > p.intro { font-size: 19.8px; color: var(--ink-mute); max-width: 64ch; margin: 0 0 18px; }
 
 .legend { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-bottom: 18px; }
 .lg { border: 1.5px solid var(--ink); background: var(--paper); padding: 10px 12px; }
-.lg .n { font-family: var(--mono); font-weight: 700; color: var(--accent-text); font-size: 13px; display: block; }
-.lg .t { font-size: 11.5px; color: var(--ink-soft); line-height: 1.35; }
+.lg .n { font-family: var(--mono); font-weight: 700; color: var(--accent-text); font-size: 17.8px; display: block; }
+.lg .t { font-size: 16px; color: var(--ink-soft); line-height: 1.5; }
 
 /* transcript */
 .transcript { border: 1.5px solid var(--ink); background: var(--paper); }
@@ -61,46 +61,46 @@ p { color: var(--ink-soft); margin: 0 0 12px; max-width: 68ch; }
 .tline:last-child { border-bottom: none; }
 .tline .mark-col { border-right: 1px solid var(--ink-10); background: var(--surface-container); }
 .tline .body { padding: 12px 16px; }
-.tline .role { font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--ink-mute); display: block; margin-bottom: 5px; }
+.tline .role { font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--ink-mute); display: block; margin-bottom: 5px; }
 .tline .role.user { color: var(--orange-deep); }
 .tline .role.tool { color: var(--good); }
-.tline .txt { font-size: 13.5px; color: var(--ink-soft); line-height: 1.5; }
-.tline .txt.code { font-family: var(--mono); font-size: 12px; background: var(--surface-container); padding: 8px 10px; border: 1px solid var(--ink-10); display: block; margin-top: 4px; white-space: pre-wrap; }
+.tline .txt { font-size: 18.5px; color: var(--ink-soft); line-height: 1.5; }
+.tline .txt.code { font-family: var(--mono); font-size: 16.4px; background: var(--surface-container); padding: 8px 10px; border: 1px solid var(--ink-10); display: block; margin-top: 4px; white-space: pre-wrap; }
 .tline.usr .body { background: var(--orange-soft); }
 
 .qs { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 14px; }
-.qs li { font-size: 14.5px; color: var(--ink-soft); line-height: 1.5; }
+.qs li { font-size: 19.8px; color: var(--ink-soft); line-height: 1.5; }
 .qs li .writein { display: block; border-bottom: 1px solid var(--rule); height: 24px; margin-top: 6px; }
 
 /* audit */
 .audit { border: 1.5px solid var(--ink); background: var(--paper); padding: 22px 24px; box-shadow: 6px 6px 0 var(--ink); }
-.audit h3 { font-size: 18px; margin: 0 0 6px; }
-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 14px; }
+.audit h3 { font-size: 24.6px; margin: 0 0 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 17px; margin-top: 14px; }
 th, td { border: 1px solid var(--ink); padding: 8px 10px; text-align: left; vertical-align: top; }
-th { background: var(--char); color: #f6f3ee; font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; }
+th { background: var(--char); color: #f6f3ee; font-family: var(--mono); font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; }
 td { background: var(--paper); }
 td.fill { height: 38px; background: var(--surface-container); }
 .table-wrap { overflow-x: auto; }
 .tally { display: flex; align-items: baseline; gap: 14px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--ink-10); flex-wrap: wrap; }
-.tally .lbl { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-mute); }
+.tally .lbl { font-family: var(--mono); font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-mute); }
 .tally .boxbig { border: 1.5px solid var(--orange); background: var(--orange-soft); width: 72px; height: 52px; }
 
 /* sort */
 .sortlist { display: grid; gap: 9px; margin-top: 16px; }
 .sortrow { display: grid; grid-template-columns: 1fr 92px 92px; gap: 10px; align-items: center; border: 1px solid var(--ink-10); background: var(--paper); padding: 12px 14px; }
-.sortrow .s { font-size: 13.5px; color: var(--ink-soft); }
+.sortrow .s { font-size: 18.5px; color: var(--ink-soft); }
 .sortrow .opt { border: 1.5px solid var(--rule); height: 30px; background: var(--surface-container); position: relative; }
-.sortrow .opt::after { content: attr(data-l); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-mute); }
+.sortrow .opt::after { content: attr(data-l); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 16px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-mute); }
 
 .test-strip { background: var(--char); color: #f6f3ee; padding: 24px 26px; text-align: center; }
-.test-strip .k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #ff9c7a; display: block; margin-bottom: 12px; }
-.test-strip p { font-family: var(--serif); font-size: 22px; color: #fff; margin: 0; line-height: 1.35; max-width: none; }
+.test-strip .k { font-family: var(--mono); font-size: 16px; letter-spacing: 0.14em; text-transform: uppercase; color: #ff9c7a; display: block; margin-bottom: 12px; }
+.test-strip p { font-family: var(--serif); font-size: 24.6px; color: #fff; margin: 0; line-height: 1.5; max-width: none; }
 
-.foot { border-top: 1.5px solid var(--ink); margin-top: 40px; padding-top: 16px; font-family: var(--mono); font-size: 10.5px; color: var(--ink-mute); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.foot { border-top: 1.5px solid var(--ink); margin-top: 40px; padding-top: 16px; font-family: var(--mono); font-size: 16px; color: var(--ink-mute); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
 @media (max-width: 720px) { .legend { grid-template-columns: 1fr 1fr; } .sortrow { grid-template-columns: 1fr; } }
 @media print {
-  body { background: #fff; font-size: 11px; }
+  body { background: #fff; font-size: 20px; }
   .sheet { padding: 0; max-width: none; }
   .part { page-break-inside: avoid; margin-bottom: 24px; }
   .page-break { page-break-before: always; }
@@ -274,7 +274,7 @@ SESSION_SECRET=</span>
       <div class="tally">
         <span class="lbl">Decisions the model actually made</span>
         <span class="boxbig"></span>
-        <span class="lbl" style="max-width:34ch; text-transform:none; letter-spacing:0; font-family:var(--sans); font-size:13px;">If this is zero, you built a workflow. That is not a failure. It is a different thing, and often the better one.</span>
+        <span class="lbl" style="max-width:34ch; text-transform:none; letter-spacing:0; font-family:var(--sans); font-size: 17.8px;">If this is zero, you built a workflow. That is not a failure. It is a different thing, and often the better one.</span>
       </div>
     </div>
   </div>
@@ -299,7 +299,7 @@ SESSION_SECRET=</span>
       <span class="k">Take this one question with you</span>
       <p>"When the situation is ambiguous, who chooses?"</p>
     </div>
-    <p style="margin-top:16px; font-size:14px;">Use it on your own work, and on anything sold to you as an agent this year. Ask the seller to show you one decision the model makes that nobody wrote a rule for.</p>
+    <p style="margin-top:16px; font-size: 19.2px;">Use it on your own work, and on anything sold to you as an agent this year. Ask the seller to show you one decision the model makes that nobody wrote a rule for.</p>
   </div>
 
   <div class="foot">

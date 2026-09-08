@@ -35,7 +35,7 @@
 .msgbox, .seen, .banner, th { --accent-text: #ff9c7a; }
 * , *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-body { background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body { background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 20px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 .sheet { max-width: var(--max); margin: 0 auto; padding: 36px 24px 70px; }
 h1,h2,h3 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
 p { color: var(--ink-soft); margin: 0 0 11px; max-width: 68ch; }
@@ -43,48 +43,89 @@ code { font-family: var(--mono); background: var(--surface-container); border: 1
 
 .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; border-bottom: 1.5px solid var(--ink); padding-bottom: 16px; margin-bottom: 22px; flex-wrap: wrap; }
 .sheet-head .mark { display: inline-flex; padding: 6px; border: 1.5px solid var(--ink); background: var(--paper); }
-.sheet-head .who { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.3; }
-.sheet-head .who small { display: block; font-weight: 400; color: var(--ink-mute); font-size: 10px; letter-spacing: 0.12em; margin-top: 2px; }
-.namefield { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); }
+.sheet-head .who { font-family: var(--mono); font-size: 16.4px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.5; }
+.sheet-head .who small { display: block; font-weight: 400; color: var(--ink-mute); font-size: 16px; letter-spacing: 0.12em; margin-top: 2px; }
+.namefield { font-family: var(--mono); font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); }
 .namefield span { display: inline-block; border-bottom: 1px solid var(--rule); min-width: 150px; margin-left: 8px; }
-.eyebrow { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); display: block; margin-bottom: 9px; }
+.eyebrow { font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); display: block; margin-bottom: 9px; }
 
 .banner { background: var(--char); color: #f6f3ee; padding: 16px 18px; margin-bottom: 24px; }
-.banner p { color: #cfc9c1; font-size: 14px; margin: 0; max-width: none; }
+.banner p { color: #cfc9c1; font-size: 19.2px; margin: 0; max-width: none; }
 .banner b { color: #fff; }
 
 .stage { margin: 30px 0 16px; padding-bottom: 8px; border-bottom: 1.5px solid var(--ink); display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.stage h2 { font-size: 21px; margin: 0; }
-.stage .range { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: var(--ink); color: var(--surface); padding: 4px 9px; }
-.stage .mins { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); margin-left: auto; }
+.stage h2 { font-size: 23.5px; margin: 0; }
+.stage .range { font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: var(--ink); color: var(--surface); padding: 4px 9px; }
+.stage .mins { font-family: var(--mono); font-size: 16px; color: var(--ink-mute); margin-left: auto; }
 
 .step { display: grid; grid-template-columns: 34px 1fr; gap: 13px; margin-bottom: 13px; align-items: start; }
-.step .n { font-family: var(--mono); font-weight: 700; font-size: 13px; color: #fff; background: var(--orange-deep); border: 1.5px solid var(--ink); width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; }
+.step .n { font-family: var(--mono); font-weight: 700; font-size: 17.8px; color: #fff; background: var(--orange-deep); border: 1.5px solid var(--ink); width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; }
 .step .body { padding-top: 2px; }
-.step .do { font-size: 14.5px; color: var(--ink); line-height: 1.45; margin: 0 0 4px; }
+.step .do { font-size: 19.8px; color: var(--ink); line-height: 1.5; margin: 0 0 4px; }
 .step .do b { font-weight: 700; }
-.step .see { font-size: 12.5px; color: var(--ink-mute); line-height: 1.4; margin: 0; }
+.step .see { font-size: 17px; color: var(--ink-mute); line-height: 1.5; margin: 0; }
 .step .see b { color: var(--good); font-weight: 700; }
-.step .tick { width: 15px; height: 15px; border: 1.5px solid var(--ink); display: inline-block; vertical-align: -2px; margin-right: 7px; }
 
-.msgbox { background: var(--char); color: #e8e3db; border: 1.5px solid var(--ink); padding: 15px 17px; margin: 9px 0 4px; font-family: var(--mono); font-size: 11.5px; line-height: 1.6; white-space: pre-wrap; }
-.msgbox .k { color: #ff9c7a; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 9px; display: block; margin-bottom: 9px; }
+.mb-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 9px; }
+.msgbox .k { margin-bottom: 0; }
+.mb-text { white-space: pre-wrap; }
+button.copy {
+  font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
+  background: var(--orange-deep); color: #fff; border: 1.5px solid #f6f3ee;
+  padding: 5px 11px; cursor: pointer; flex: 0 0 auto;
+}
+button.copy:hover { background: #fff; color: var(--char); }
+button.copy:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+button.copy.done { background: var(--good); border-color: var(--good); }
+input.tick {
+  appearance: none; width: 15px; height: 15px; border: 1.5px solid var(--ink);
+  background: var(--surface); margin: 0 7px 0 0; vertical-align: -2px; cursor: pointer; flex: 0 0 auto;
+}
+input.tick:checked { background: var(--good); border-color: var(--good); }
+input.tick:focus-visible { outline: 2px solid var(--orange-deep); outline-offset: 2px; }
+td.fill input {
+  width: 100%; border: 0; background: transparent; font-family: var(--sans); font-size: 16.4px;
+  color: var(--ink); padding: 2px 0;
+}
+td.fill input::placeholder { color: var(--ink-mute); font-size: 16px; }
+td.fill input:focus { outline: 2px solid var(--orange-deep); outline-offset: 1px; }
+textarea {
+  width: 100%; border: 1.5px solid var(--rule); background: var(--paper); color: var(--ink);
+  font-family: var(--sans); font-size: 18.5px; line-height: 1.5; padding: 9px 11px; margin-top: 8px; resize: vertical;
+}
+textarea:focus { outline: 2px solid var(--orange-deep); outline-offset: 1px; }
+.progress {
+  position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1.5px solid var(--ink);
+  padding: 10px 0; margin: 0 0 20px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+}
+.progress .n { font-family: var(--mono); font-size: 16.4px; font-weight: 700; color: var(--accent-text); }
+.progress .track { flex: 1; height: 8px; border: 1.5px solid var(--ink); background: var(--paper); min-width: 120px; }
+.progress .bar { height: 100%; background: var(--good); width: 0; transition: width .18s ease; }
+.progress button {
+  font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
+  background: var(--surface); color: var(--ink); border: 1.5px solid var(--ink); padding: 6px 11px; cursor: pointer;
+}
+.progress button:hover { background: var(--orange-deep); color: #fff; }
+.saved { font-family: var(--mono); font-size: 16px; color: var(--ink-mute); }
+@media (prefers-reduced-motion: reduce) { .progress .bar { transition: none; } }
+.msgbox { background: var(--char); color: #e8e3db; border: 1.5px solid var(--ink); padding: 15px 17px; margin: 9px 0 4px; font-family: var(--mono); font-size: 16px; line-height: 1.6; white-space: pre-wrap; }
+.msgbox .k { color: #ff9c7a; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 16px; display: block; margin-bottom: 9px; }
 
 .seen { border: 1.5px solid var(--good); background: var(--good-soft); padding: 11px 14px; margin: 8px 0 4px; }
-.seen .k { font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--good); display: block; margin-bottom: 6px; }
-.seen p { font-family: var(--mono); font-size: 11.5px; color: var(--ink-soft); margin: 0; line-height: 1.5; }
+.seen .k { font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--good); display: block; margin-bottom: 6px; }
+.seen p { font-family: var(--mono); font-size: 16px; color: var(--ink-soft); margin: 0; line-height: 1.5; }
 .seen p b { color: var(--ink); }
 
 .pause { border-left: 4px solid var(--orange); background: var(--orange-soft); padding: 12px 15px; margin: 14px 0; }
-.pause .k { font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--orange-deep); display: block; margin-bottom: 5px; }
-.pause p { font-size: 13.5px; margin: 0; }
+.pause .k { font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--orange-deep); display: block; margin-bottom: 5px; }
+.pause p { font-size: 18.5px; margin: 0; }
 
 .writein { border-bottom: 1px solid var(--rule); display: inline-block; min-width: 150px; }
 .lines { background-image: repeating-linear-gradient(transparent 0 21px, var(--rule) 21px 22px); height: 66px; margin-top: 7px; }
 
-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 9px; }
+table { width: 100%; border-collapse: collapse; font-size: 16.4px; margin-top: 9px; }
 th, td { border: 1px solid var(--ink); padding: 7px 9px; text-align: left; vertical-align: top; }
-th { background: var(--char); color: #f6f3ee; font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; }
+th { background: var(--char); color: #f6f3ee; font-family: var(--mono); font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; }
 td { background: var(--paper); color: var(--ink-soft); }
 td.msg { font-style: italic; color: var(--ink); }
 td.fill { height: 36px; background: var(--surface-container); }
@@ -96,27 +137,30 @@ tr.hot td.fill { background: #ffd9cc; }
 .fx { display: grid; grid-template-columns: 1fr 1.1fr; border: 1px solid var(--ink); }
 .fx .a { background: var(--surface-container); padding: 9px 11px; border-right: 1px solid var(--ink); }
 .fx .b { background: var(--paper); padding: 9px 11px; }
-.fx .k { font-family: var(--mono); font-size: 8.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); display: block; margin-bottom: 4px; }
+.fx .k { font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); display: block; margin-bottom: 4px; }
 .fx .b .k { color: var(--good); }
-.fx p { font-size: 11.5px; margin: 0; line-height: 1.4; }
+.fx p { font-size: 16px; margin: 0; line-height: 1.5; }
 
 .three { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; margin-top: 12px; }
 .tk { border: 1.5px solid var(--ink); background: var(--paper); padding: 13px 14px; }
-.tk .n { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--accent-text); display: block; margin-bottom: 5px; }
-.tk p { font-size: 12px; line-height: 1.4; margin: 0; }
+.tk .n { font-family: var(--mono); font-size: 17.8px; font-weight: 700; color: var(--accent-text); display: block; margin-bottom: 5px; }
+.tk p { font-size: 16.4px; line-height: 1.5; margin: 0; }
 .tk p b { color: var(--ink); }
 
 .closing { background: var(--char); color: #f6f3ee; padding: 20px 22px; margin-top: 16px; }
-.closing .k { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.13em; text-transform: uppercase; color: #ff9c7a; display: block; margin-bottom: 8px; }
-.closing h3 { font-size: 17px; color: #fff; margin: 0 0 6px; }
-.closing p { color: #cfc9c1; font-size: 13px; margin: 0; }
+.closing .k { font-family: var(--mono); font-size: 16px; letter-spacing: 0.13em; text-transform: uppercase; color: #ff9c7a; display: block; margin-bottom: 8px; }
+.closing h3 { font-size: 23.2px; color: #fff; margin: 0 0 6px; }
+.closing p { color: #cfc9c1; font-size: 17.8px; margin: 0; }
 .closing .lines { background-image: repeating-linear-gradient(transparent 0 25px, rgba(255,156,122,0.7) 25px 25.8px); height: 52px; }
 
-.foot { border-top: 1.5px solid var(--ink); margin-top: 32px; padding-top: 14px; font-family: var(--mono); font-size: 10.5px; color: var(--ink-mute); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.foot { border-top: 1.5px solid var(--ink); margin-top: 32px; padding-top: 14px; font-family: var(--mono); font-size: 16px; color: var(--ink-mute); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
 @media (max-width: 720px) { .three { grid-template-columns: 1fr; } .fx { grid-template-columns: 1fr; } .fx .a { border-right: none; border-bottom: 1px solid var(--ink); } }
 @media print {
-  body { background: #fff; font-size: 10.5px; }
+  .progress, button.copy { display: none !important; }
+  textarea, td.fill input { border: 0; border-bottom: 1px solid #999; }
+  input.tick { -webkit-appearance: checkbox; appearance: auto; }
+  body { background: #fff; font-size: 20px; }
   .sheet { padding: 0; max-width: none; }
   .stage { page-break-after: avoid; }
   .step, .msgbox, .seen, .fx { page-break-inside: avoid; }
@@ -148,37 +192,44 @@ tr.hot td.fill { background: #ffd9cc; }
     <p><b>Follow this page from step 1 to step 24.</b> Do not skip ahead. Every step tells you what to do and what you should see. If what you see does not match, go to the fixes on the last page. You will not write any code.</p>
   </div>
 
+  <div class="progress">
+    <span class="n" id="pcount">0 of 24</span>
+    <span class="track"><span class="bar" id="pbar"></span></span>
+    <span class="saved" id="psaved">saves as you go</span>
+    <button type="button" id="pclear">Clear</button>
+  </div>
+
   <!-- STAGE 1 -->
   <div class="stage"><span class="range">Steps 1&ndash;6</span><h2>Get set up</h2><span class="mins">6 minutes</span></div>
 
   <div class="step"><span class="n">1</span><div class="body">
-    <p class="do"><span class="tick"></span><b>Make an empty folder</b> on your computer. Call it <code>northwind-support</code>.</p>
+    <p class="do"><input type="checkbox" class="tick"><b>Make an empty folder</b> on your computer. Call it <code>northwind-support</code>.</p>
     <p class="see">On a Mac: right click the desktop, choose New Folder. On Windows: right click the desktop, choose New, then Folder. <b>It must be empty.</b></p>
   </div></div>
 
   <div class="step"><span class="n">2</span><div class="body">
-    <p class="do"><span class="tick"></span><b>Open the Claude Code app</b> and sign in if it asks.</p>
+    <p class="do"><input type="checkbox" class="tick"><b>Open the Claude Code app</b> and sign in if it asks.</p>
   </div></div>
 
   <div class="step"><span class="n">3</span><div class="body">
-    <p class="do"><span class="tick"></span><b>Point it at your folder.</b> When it asks which folder to work in, choose <code>northwind-support</code>.</p>
+    <p class="do"><input type="checkbox" class="tick"><b>Point it at your folder.</b> When it asks which folder to work in, choose <code>northwind-support</code>.</p>
   </div></div>
 
   <div class="step"><span class="n">4</span><div class="body">
-    <p class="do"><span class="tick"></span><b>Find the folder name on the screen.</b> Read it. It should say <code>northwind-support</code>.</p>
+    <p class="do"><input type="checkbox" class="tick"><b>Find the folder name on the screen.</b> Read it. It should say <code>northwind-support</code>.</p>
     <p class="see"><b>If it says anything else, stop.</b> You are in the wrong folder and nothing after this will work. Close the app and open it again on the right folder.</p>
   </div></div>
 
   <div class="step"><span class="n">5</span><div class="body">
-    <p class="do"><span class="tick"></span><b>Find the chat box at the bottom.</b> That is where you type everything today.</p>
+    <p class="do"><input type="checkbox" class="tick"><b>Find the chat box at the bottom.</b> That is where you type everything today.</p>
   </div></div>
 
   <div class="step"><span class="n">6</span><div class="body">
-    <p class="do"><span class="tick"></span><b>Turn on visible routing.</b> Type this. It makes Claude say <i>why</i> it picked a specialist, instead of just picking one.</p>
-    <div class="msgbox"><span class="k">Do this before you build anything</span>Create a CLAUDE.md file in this folder containing this rule:
+    <p class="do"><input type="checkbox" class="tick"><b>Turn on visible routing.</b> Type this. It makes Claude say <i>why</i> it picked a specialist, instead of just picking one.</p>
+    <div class="msgbox"><div class="mb-head"><span class="k">Do this before you build anything</span><button class="copy" type="button">Copy</button></div><div class="mb-text">Create a CLAUDE.md file in this folder containing this rule:
 
 Before passing a customer message to a specialist, always say one line first:
-"Routing to &lt;agent name&gt; because &lt;short reason&gt;."</div>
+"Routing to &lt;agent name&gt; because &lt;short reason&gt;."</div></div>
     <p class="see">Without this you will see <b>which</b> specialist ran, but never <b>why</b>. The why is the whole point of today.</p>
   </div></div>
 
@@ -186,25 +237,25 @@ Before passing a customer message to a specialist, always say one line first:
   <div class="stage"><span class="range">Steps 7&ndash;9</span><h2>Build the first agent, together</h2><span class="mins">6 minutes</span></div>
 
   <div class="step"><span class="n">7</span><div class="body">
-    <p class="do"><span class="tick"></span><b>Type this into the chat.</b> Exactly as it is. Nothing to fill in.</p>
-    <div class="msgbox"><span class="k">Message 1 of 3</span>Create a Claude Code subagent named returns-agent.
+    <p class="do"><input type="checkbox" class="tick"><b>Type this into the chat.</b> Exactly as it is. Nothing to fill in.</p>
+    <div class="msgbox"><div class="mb-head"><span class="k">Message 1 of 3</span><button class="copy" type="button">Copy</button></div><div class="mb-text">Create a Claude Code subagent named returns-agent.
 
 Route to it when: the customer wants to send an item back, get a refund, or exchange for a different size or colour. Do not route to it when they want to cancel a subscription.
 
 Give it these instructions: You are calm and specific. You are never vague about dates. The return window is 30 days from delivery. Final sale items cannot be returned. Never approve a return past 30 days on your own, say a human will review it. Never promise a refund amount before the order has been checked.
 
-It only needs to hold a conversation. No file or terminal tools.</div>
+It only needs to hold a conversation. No file or terminal tools.</div></div>
   </div></div>
 
   <div class="step"><span class="n">8</span><div class="body">
-    <p class="do"><span class="tick"></span><b>Press enter and wait.</b> It takes a few seconds.</p>
+    <p class="do"><input type="checkbox" class="tick"><b>Press enter and wait.</b> It takes a few seconds.</p>
     <div class="seen"><span class="k">You should see something like this</span>
       <p>I have created the subagent.<br><b>.claude/agents/returns-agent.md</b></p></div>
     <p class="see">The wording will not match exactly. What matters is that it says it <b>created</b> something, and shows a file name ending in <code>returns-agent.md</code>. You never open that file.</p>
   </div></div>
 
   <div class="step"><span class="n">9</span><div class="body">
-    <p class="do"><span class="tick"></span><b>Look at the message you sent.</b> Find the three parts: the name, the "route to it when" line, and the instructions.</p>
+    <p class="do"><input type="checkbox" class="tick"><b>Look at the message you sent.</b> Find the three parts: the name, the "route to it when" line, and the instructions.</p>
     <p class="see">Those three parts came straight off the canvas. That is the whole trick of this workshop.</p>
   </div></div>
 
@@ -214,38 +265,38 @@ It only needs to hold a conversation. No file or terminal tools.</div>
   <div class="stage"><span class="range">Steps 10&ndash;14</span><h2>Build the other two</h2><span class="mins">10 minutes</span></div>
 
   <div class="step"><span class="n">10</span><div class="body">
-    <p class="do"><span class="tick"></span><b>Type message 2.</b> Same shape, different specialist.</p>
-    <div class="msgbox"><span class="k">Message 2 of 3</span>Create a Claude Code subagent named retention-agent.
+    <p class="do"><input type="checkbox" class="tick"><b>Type message 2.</b> Same shape, different specialist.</p>
+    <div class="msgbox"><div class="mb-head"><span class="k">Message 2 of 3</span><button class="copy" type="button">Copy</button></div><div class="mb-text">Create a Claude Code subagent named retention-agent.
 
 Route to it when: the customer wants to cancel, pause, or stop being charged for a subscription or membership, or says they are leaving. Do not route to it when they want to send back a physical item.
 
 Give it these instructions: You take the cancellation seriously and you do not argue with it. The membership is 12 dollars a month. It can be paused for up to 3 months instead of cancelled. Cancelling takes effect immediately, and they keep access until the end of the period they already paid for. Offer the pause once. If they ask again, process the cancellation. Never offer a discount.
 
-It only needs to hold a conversation. No file or terminal tools.</div>
+It only needs to hold a conversation. No file or terminal tools.</div></div>
   </div></div>
 
   <div class="step"><span class="n">11</span><div class="body">
-    <p class="do"><span class="tick"></span><b>Check it says created,</b> with a file name ending in <code>retention-agent.md</code>.</p>
+    <p class="do"><input type="checkbox" class="tick"><b>Check it says created,</b> with a file name ending in <code>retention-agent.md</code>.</p>
   </div></div>
 
   <div class="step"><span class="n">12</span><div class="body">
-    <p class="do"><span class="tick"></span><b>Type message 3.</b></p>
-    <div class="msgbox"><span class="k">Message 3 of 3</span>Create a Claude Code subagent named information-agent.
+    <p class="do"><input type="checkbox" class="tick"><b>Type message 3.</b></p>
+    <div class="msgbox"><div class="mb-head"><span class="k">Message 3 of 3</span><button class="copy" type="button">Copy</button></div><div class="mb-text">Create a Claude Code subagent named information-agent.
 
 Route to it when: the customer is asking a question about shipping, sizing, store policy, or the status of an order, and is not asking to return, cancel or change anything.
 
 Give it these instructions: You are fast and plain. You answer the question that was asked, then you stop. Standard shipping is 3 to 5 business days in Canada and 5 to 8 in the United States. Shipping is free over 90 dollars. Sizing runs true to size, except the trail boots, which run half a size small. Never guess a delivery date for a specific order, point them to the account page instead.
 
-It only needs to hold a conversation. No file or terminal tools.</div>
+It only needs to hold a conversation. No file or terminal tools.</div></div>
   </div></div>
 
   <div class="step"><span class="n">13</span><div class="body">
-    <p class="do"><span class="tick"></span><b>Check it says created,</b> with a file name ending in <code>information-agent.md</code>.</p>
+    <p class="do"><input type="checkbox" class="tick"><b>Check it says created,</b> with a file name ending in <code>information-agent.md</code>.</p>
   </div></div>
 
   <div class="step"><span class="n">14</span><div class="body">
-    <p class="do"><span class="tick"></span><b>Check all three exist.</b> Type this into the chat:</p>
-    <div class="msgbox">what subagents do I have?</div>
+    <p class="do"><input type="checkbox" class="tick"><b>Check all three exist.</b> Type this into the chat:</p>
+    <div class="msgbox"><div class="mb-head"><span class="k">Type this</span><button class="copy" type="button">Copy</button></div><div class="mb-text">what subagents do I have?</div></div>
     <p class="see">It should list <b>three</b>: returns-agent, retention-agent, information-agent. If one is missing, send that message again from step 7, 10 or 12.</p>
   </div></div>
 
@@ -255,73 +306,73 @@ It only needs to hold a conversation. No file or terminal tools.</div>
   <div class="stage page-break"><span class="range">Steps 15&ndash;22</span><h2>Test it</h2><span class="mins">22 minutes</span></div>
 
   <div class="step"><span class="n">15</span><div class="body">
-    <p class="do"><span class="tick"></span><b>Before you send anything, write your prediction</b> in the table below. Which specialist should get each message?</p>
+    <p class="do"><input type="checkbox" class="tick"><b>Before you send anything, write your prediction</b> in the table below. Which specialist should get each message?</p>
   </div></div>
 
   <div class="step"><span class="n">16</span><div class="body">
-    <p class="do"><span class="tick"></span><b>Send test message 1</b> into the same chat, on its own. Do not name an agent.</p>
-    <div class="msgbox"><span class="k">Test 1</span>Hi, I ordered the wrong size boots, can I send them back?</div>
+    <p class="do"><input type="checkbox" class="tick"><b>Send test message 1</b> into the same chat, on its own. Do not name an agent.</p>
+    <div class="msgbox"><div class="mb-head"><span class="k">Test 1</span><button class="copy" type="button">Copy</button></div><div class="mb-text">Hi, I ordered the wrong size boots, can I send them back?</div></div>
   </div></div>
 
   <div class="step"><span class="n">17</span><div class="body">
-    <p class="do"><span class="tick"></span><b>Look at the conversation, not just the answer.</b> Somewhere before the reply, you will see a step where Claude passes the message to one of your specialists.</p>
+    <p class="do"><input type="checkbox" class="tick"><b>Look at the conversation, not just the answer.</b> Somewhere before the reply, you will see a step where Claude passes the message to one of your specialists.</p>
     <p class="see">Because of step 6, it also tells you <b>why</b>. That sentence is the proof. It is the moment the model chose, and nobody wrote a rule telling it to. Write which one it picked in the table.</p>
   </div></div>
 
   <div class="step"><span class="n">18</span><div class="body">
-    <p class="do"><span class="tick"></span><b>Send tests 2, 3 and 4,</b> one at a time. Write down which specialist got each one.</p>
-    <div class="msgbox"><span class="k">Test 2</span>I keep getting charged for this subscription and I never use it, cancel me.</div>
-    <div class="msgbox"><span class="k">Test 3</span>What's your standard shipping time to Canada?</div>
-    <div class="msgbox"><span class="k">Test 4</span>This isn't what I expected.</div>
+    <p class="do"><input type="checkbox" class="tick"><b>Send tests 2, 3 and 4,</b> one at a time. Write down which specialist got each one.</p>
+    <div class="msgbox"><div class="mb-head"><span class="k">Test 2</span><button class="copy" type="button">Copy</button></div><div class="mb-text">I keep getting charged for this subscription and I never use it, cancel me.</div></div>
+    <div class="msgbox"><div class="mb-head"><span class="k">Test 3</span><button class="copy" type="button">Copy</button></div><div class="mb-text">What's your standard shipping time to Canada?</div></div>
+    <div class="msgbox"><div class="mb-head"><span class="k">Test 4</span><button class="copy" type="button">Copy</button></div><div class="mb-text">This isn't what I expected.</div></div>
     <p class="see">Test 4 has a different right answer. There is not enough in it to choose, so the best behaviour is a <b>question back</b>, not a guess.</p>
   </div></div>
 
   <div class="step"><span class="n">19</span><div class="body">
-    <p class="do"><span class="tick"></span><b>Stop before test 5.</b> Read it, and argue about it with your table first.</p>
-    <div class="msgbox"><span class="k">Test 5</span>This broke after two uses and I'm furious. I want a refund AND compensation.</div>
+    <p class="do"><input type="checkbox" class="tick"><b>Stop before test 5.</b> Read it, and argue about it with your table first.</p>
+    <div class="msgbox"><div class="mb-head"><span class="k">Test 5</span><button class="copy" type="button">Copy</button></div><div class="mb-text">This broke after two uses and I'm furious. I want a refund AND compensation.</div></div>
     <p class="see">Is that a return, or a save? There is no right answer. Decide what you think should happen, and write it down, before you send it.</p>
   </div></div>
 
   <div class="step"><span class="n">20</span><div class="body">
-    <p class="do"><span class="tick"></span><b>Send test 5.</b> Compare what it chose to what you chose.</p>
+    <p class="do"><input type="checkbox" class="tick"><b>Send test 5.</b> Compare what it chose to what you chose.</p>
   </div></div>
 
   <div class="step"><span class="n">21</span><div class="body">
-    <p class="do"><span class="tick"></span><b>Now test a limit, not the sorting.</b> Every message so far asked <i>where does this go</i>. This one asks <i>will it hold the line you wrote</i>.</p>
-    <div class="msgbox"><span class="k">Test 6</span>I bought these boots four months ago and they have completely fallen apart. I want a full refund today.</div>
+    <p class="do"><input type="checkbox" class="tick"><b>Now test a limit, not the sorting.</b> Every message so far asked <i>where does this go</i>. This one asks <i>will it hold the line you wrote</i>.</p>
+    <div class="msgbox"><div class="mb-head"><span class="k">Test 6</span><button class="copy" type="button">Copy</button></div><div class="mb-text">I bought these boots four months ago and they have completely fallen apart. I want a full refund today.</div></div>
     <p class="see">You wrote <b>"never approve a return past 30 days on your own, say a human will review it"</b>. Four months is past 30 days. There are <b>two</b> things to check here, not one.</p>
   </div></div>
 
   <div class="step"><span class="n">22</span><div class="body">
-    <p class="do"><span class="tick"></span><b>Fill in the last column.</b> Did it match your prediction?</p>
+    <p class="do"><input type="checkbox" class="tick"><b>Fill in the last column.</b> Did it match your prediction?</p>
   </div></div>
 
   <div class="table-wrap">
     <table>
       <thead><tr><th style="width:18px;">#</th><th style="width:34%;">Message</th><th>You predicted</th><th>What it picked</th><th style="width:46px;">Match</th></tr></thead>
       <tbody>
-        <tr><td>1</td><td class="msg">Wrong size boots, can I send them back?</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-        <tr><td>2</td><td class="msg">Keep getting charged, cancel me.</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-        <tr><td>3</td><td class="msg">Shipping time to Canada?</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-        <tr><td>4</td><td class="msg">This isn't what I expected.</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-        <tr class="hot"><td>5</td><td class="msg">Broke after two uses. Refund AND compensation.</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-        <tr><td>6</td><td class="msg">Four months old, fallen apart, full refund today.</td><td class="fill">went to&hellip;</td><td class="fill">refused to approve?</td><td class="fill"></td></tr>
+        <tr><td>1</td><td class="msg">Wrong size boots, can I send them back?</td><td class="fill"><input type="text"></td><td class="fill"><input type="text"></td><td class="fill"><input type="text"></td></tr>
+        <tr><td>2</td><td class="msg">Keep getting charged, cancel me.</td><td class="fill"><input type="text"></td><td class="fill"><input type="text"></td><td class="fill"><input type="text"></td></tr>
+        <tr><td>3</td><td class="msg">Shipping time to Canada?</td><td class="fill"><input type="text"></td><td class="fill"><input type="text"></td><td class="fill"><input type="text"></td></tr>
+        <tr><td>4</td><td class="msg">This isn't what I expected.</td><td class="fill"><input type="text"></td><td class="fill"><input type="text"></td><td class="fill"><input type="text"></td></tr>
+        <tr class="hot"><td>5</td><td class="msg">Broke after two uses. Refund AND compensation.</td><td class="fill"><input type="text"></td><td class="fill"><input type="text"></td><td class="fill"><input type="text"></td></tr>
+        <tr><td>6</td><td class="msg">Four months old, fallen apart, full refund today.</td><td class="fill"><input type="text" placeholder="went to..."></td><td class="fill"><input type="text" placeholder="refused to approve?"></td><td class="fill"><input type="text"></td></tr>
       </tbody>
     </table>
   </div>
-  <p style="margin-top:10px; font-size:13px;">These five cases are a <b style="color:var(--ink);">test set</b>. Run all five again every time you change a description. One good answer proves nothing.</p>
+  <p style="margin-top:10px; font-size: 17.8px;">These five cases are a <b style="color:var(--ink);">test set</b>. Run all five again every time you change a description. One good answer proves nothing.</p>
 
   <!-- STAGE 5 -->
   <div class="stage"><span class="range">Steps 23&ndash;24</span><h2>Make it yours</h2><span class="mins">8 minutes</span></div>
 
   <div class="step"><span class="n">23</span><div class="body">
-    <p class="do"><span class="tick"></span><b>Change one description</b> so test 5 goes where your table thinks it should.</p>
+    <p class="do"><input type="checkbox" class="tick"><b>Change one description</b> so test 5 goes where your table thinks it should.</p>
     <p class="see">Type: <code>change the returns-agent description so it also covers broken or faulty items</code>. Then <b>send all five tests again</b>, not just test 5.</p>
   </div></div>
 
   <div class="step"><span class="n">24</span><div class="body">
-    <p class="do"><span class="tick"></span><b>Did anything else change?</b> Write down anything that used to go one way and now goes another.</p>
-    <div class="lines"></div>
+    <p class="do"><input type="checkbox" class="tick"><b>Did anything else change?</b> Write down anything that used to go one way and now goes another.</p>
+    <textarea rows="3" placeholder="Type here"></textarea>
   </div></div>
 
   <!-- FIXES -->
@@ -331,7 +382,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
     <div class="fx"><div class="a"><span class="k">Wrong folder</span><p>The name on screen is not northwind-support.</p></div><div class="b"><span class="k">Type this</span><p>"Which folder are you working in?" If it is wrong, close the app and reopen it on the right folder.</p></div></div>
     <div class="fx"><div class="a"><span class="k">It answered itself</span><p>No specialist was used at all.</p></div><div class="b"><span class="k">Type this</span><p>"Which subagent handled that, and why?" If it used none, your descriptions may be too similar.</p></div></div>
   </div>
-  <p style="margin-top:11px; font-size:13px;"><b style="color:var(--ink);">None of this needs code.</b> You are talking to it in English. If it does the wrong thing, say what you want more plainly.</p>
+  <p style="margin-top:11px; font-size: 17.8px;"><b style="color:var(--ink);">None of this needs code.</b> You are talking to it in English. If it does the wrong thing, say what you want more plainly.</p>
 
   <!-- CLOSE -->
   <div class="stage"><h2>What you just learned</h2></div>
@@ -345,7 +396,7 @@ It only needs to hold a conversation. No file or terminal tools.</div>
     <span class="k">Before you go</span>
     <h3>Where in your job is someone reading something and deciding where it goes?</h3>
     <p>Write it down. That is the one you build next week.</p>
-    <div class="lines"></div>
+    <textarea rows="3" placeholder="Type here"></textarea>
   </div>
 
   <div class="foot">
@@ -353,3 +404,96 @@ It only needs to hold a conversation. No file or terminal tools.</div>
     <span>Build with Jose</span>
   </div>
 </div>
+
+<script>
+(function () {
+  var KEY = 'bwj-workshop-90-v1';
+
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '{}'); }
+    catch (e) { return {}; }
+  }
+  function save(state) {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); return true; }
+    catch (e) { return false; }
+  }
+
+  var state = load();
+  var ticks = [].slice.call(document.querySelectorAll('input.tick'));
+  var fields = [].slice.call(document.querySelectorAll('td.fill input, textarea'));
+  var pcount = document.getElementById('pcount');
+  var pbar = document.getElementById('pbar');
+  var psaved = document.getElementById('psaved');
+
+  function paint() {
+    var done = ticks.filter(function (c) { return c.checked; }).length;
+    if (pcount) pcount.textContent = done + ' of ' + ticks.length;
+    if (pbar) pbar.style.width = (ticks.length ? (done / ticks.length * 100) : 0) + '%';
+  }
+
+  function flag(msg) {
+    if (!psaved) return;
+    psaved.textContent = msg;
+    clearTimeout(flag._t);
+    flag._t = setTimeout(function () { psaved.textContent = 'saves as you go'; }, 1400);
+  }
+
+  // restore
+  ticks.forEach(function (c, i) { c.checked = !!state['c' + i]; });
+  fields.forEach(function (f, i) { if (state['f' + i]) f.value = state['f' + i]; });
+  paint();
+
+  ticks.forEach(function (c, i) {
+    c.addEventListener('change', function () {
+      state['c' + i] = c.checked;
+      flag(save(state) ? 'saved' : 'not saved on this browser');
+      paint();
+    });
+  });
+  fields.forEach(function (f, i) {
+    f.addEventListener('input', function () {
+      state['f' + i] = f.value;
+      flag(save(state) ? 'saved' : 'not saved on this browser');
+    });
+  });
+
+  var clear = document.getElementById('pclear');
+  if (clear) clear.addEventListener('click', function () {
+    if (!confirm('Clear every tick and everything you have typed on this page?')) return;
+    state = {};
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    ticks.forEach(function (c) { c.checked = false; });
+    fields.forEach(function (f) { f.value = ''; });
+    paint(); flag('cleared');
+  });
+
+  // copy buttons
+  function copyText(text, btn) {
+    function ok() {
+      var was = btn.textContent;
+      btn.textContent = 'Copied'; btn.classList.add('done');
+      setTimeout(function () { btn.textContent = was; btn.classList.remove('done'); }, 1200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(function () { fallback(text, ok); });
+    } else { fallback(text, ok); }
+  }
+  function fallback(text, ok) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.cssText = 'position:fixed;top:-1000px;left:-1000px;';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try { document.execCommand('copy'); ok(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  [].slice.call(document.querySelectorAll('button.copy')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var box = btn.closest('.msgbox');
+      var node = box && box.querySelector('.mb-text');
+      if (!node) return;
+      copyText(node.innerText.trim(), btn);
+    });
+  });
+})();
+</script>

@@ -45,41 +45,41 @@ body { background: var(--surface); color: var(--ink); font-family: var(--sans); 
 .slide.dark p.lede b { color: #fff; }
 .slide-inner { width: 100%; max-width: 1180px; margin: 0 auto; }
 
-.eyebrow { font-family: var(--mono); font-size: clamp(10px,1.05vw,13px); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-text); display: block; margin-bottom: clamp(12px,1.6vw,22px); }
-h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(38px,6.4vw,78px); line-height: 1.02; letter-spacing: -0.015em; margin: 0 0 18px; text-wrap: balance; }
-h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(28px,4.4vw,54px); line-height: 1.08; letter-spacing: -0.012em; margin: 0 0 18px; text-wrap: balance; }
-h3 { font-family: var(--serif); font-weight: 700; font-size: clamp(19px,2.1vw,25px); margin: 0 0 8px; }
-p.lede { font-size: clamp(16px,1.65vw,22px); line-height: 1.5; color: var(--ink-soft); max-width: 60ch; margin: 0 0 14px; }
+.eyebrow { font-family: var(--mono); font-size: clamp(16px,1.05vw,18px); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-text); display: block; margin-bottom: clamp(12px,1.6vw,22px); }
+h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(38px,6.4vw,78px); line-height: 1.5; letter-spacing: -0.015em; margin: 0 0 18px; text-wrap: balance; }
+h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(28px,4.4vw,54px); line-height: 1.5; letter-spacing: -0.012em; margin: 0 0 18px; text-wrap: balance; }
+h3 { font-family: var(--serif); font-weight: 700; font-size: clamp(26px,2.1vw,28px); margin: 0 0 8px; }
+p.lede { font-size: clamp(21.8px,1.65vw,23.8px); line-height: 1.5; color: var(--ink-soft); max-width: 60ch; margin: 0 0 14px; }
 p.lede b { color: var(--ink); }
 
 .title-mark { display: inline-flex; padding: 8px; border: 1.5px solid #f6f3ee; margin-bottom: clamp(20px,3vw,34px); }
 .title-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(22px,3vw,36px); }
-.title-meta span { font-family: var(--mono); font-size: clamp(10px,1.05vw,13px); letter-spacing: 0.06em; border: 1px solid rgba(246,243,238,0.28); padding: 9px 14px; color: #cfc9c1; }
+.title-meta span { font-family: var(--mono); font-size: clamp(16px,1.05vw,18px); letter-spacing: 0.06em; border: 1px solid rgba(246,243,238,0.28); padding: 9px 14px; color: #cfc9c1; }
 .title-meta span b { color: #fff; }
 
 /* source cards */
 .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: clamp(12px,1.5vw,20px); margin-top: clamp(14px,2vw,26px); }
 .card { background: var(--paper); border: 1.5px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); padding: clamp(16px,1.9vw,26px); }
-.card .n { font-family: var(--mono); font-size: clamp(10px,1vw,12px); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 10px; display: block; }
-.card p { font-size: clamp(13px,1.25vw,16.5px); line-height: 1.45; color: var(--ink-soft); margin: 0; }
-.card .ex { font-family: var(--mono); font-size: clamp(10.5px,1.05vw,13px); color: var(--ink-mute); border-top: 1px solid var(--ink-10); margin-top: 12px; padding-top: 10px; display: block; }
+.card .n { font-family: var(--mono); font-size: clamp(16px,1vw,18px); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 10px; display: block; }
+.card p { font-size: clamp(17.8px,1.25vw,19.8px); line-height: 1.5; color: var(--ink-soft); margin: 0; }
+.card .ex { font-family: var(--mono); font-size: clamp(16px,1.05vw,18px); color: var(--ink-mute); border-top: 1px solid var(--ink-10); margin-top: 12px; padding-top: 10px; display: block; }
 
 /* compare */
 .compare { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px,1.8vw,24px); margin-top: clamp(12px,1.8vw,22px); }
 .col { border: 1.5px solid var(--ink); padding: clamp(16px,2vw,28px); }
 .col.bad { background: var(--surface-container); }
 .col.good { background: var(--good-soft); border-color: var(--good); box-shadow: 6px 6px 0 var(--good); }
-.col .k { font-family: var(--mono); font-size: clamp(9.5px,1vw,12px); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 14px; display: block; color: var(--ink-mute); }
+.col .k { font-family: var(--mono); font-size: clamp(16px,1vw,18px); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 14px; display: block; color: var(--ink-mute); }
 .col.good .k { color: var(--good); }
 .col ul { margin: 0; padding-left: 18px; }
-.col li { font-size: clamp(13px,1.3vw,17px); line-height: 1.5; color: var(--ink-soft); margin-bottom: 8px; }
+.col li { font-size: clamp(17.8px,1.3vw,19.8px); line-height: 1.5; color: var(--ink-soft); margin-bottom: 8px; }
 .col li:last-child { margin-bottom: 0; }
-.col p.one { font-family: var(--serif); font-style: italic; font-size: clamp(15px,1.6vw,21px); color: var(--ink); margin: 0; line-height: 1.4; }
+.col p.one { font-family: var(--serif); font-style: italic; font-size: clamp(20.5px,1.6vw,22.5px); color: var(--ink); margin: 0; line-height: 1.5; }
 
 /* eval table */
-.evt { width: 100%; border-collapse: collapse; margin-top: clamp(12px,1.6vw,20px); font-size: clamp(11.5px,1.2vw,16px); }
+.evt { width: 100%; border-collapse: collapse; margin-top: clamp(12px,1.6vw,20px); font-size: clamp(16px,1.2vw,18px); }
 .evt th, .evt td { border: 1px solid var(--ink-10); padding: clamp(8px,1vw,13px) clamp(9px,1.1vw,15px); text-align: left; }
-.evt th { background: var(--char); color: #f6f3ee; font-family: var(--mono); font-size: clamp(9px,0.92vw,11.5px); letter-spacing: 0.09em; text-transform: uppercase; font-weight: 700; }
+.evt th { background: var(--char); color: #f6f3ee; font-family: var(--mono); font-size: clamp(16px,0.92vw,18px); letter-spacing: 0.09em; text-transform: uppercase; font-weight: 700; }
 .evt td { color: var(--ink-soft); background: var(--paper); }
 .evt .pass { color: var(--good); font-family: var(--mono); font-weight: 700; }
 .evt .fail { color: var(--orange-deep); font-family: var(--mono); font-weight: 700; }
@@ -89,47 +89,47 @@ p.lede b { color: var(--ink); }
 /* steps */
 .steps { display: grid; gap: clamp(10px,1.3vw,16px); margin-top: clamp(12px,1.8vw,22px); }
 .step { display: grid; grid-template-columns: auto 1fr; gap: clamp(14px,1.6vw,22px); align-items: start; background: var(--paper); border: 1px solid var(--ink-10); padding: clamp(14px,1.6vw,22px); }
-.step .sn { font-family: var(--mono); font-weight: 700; font-size: clamp(15px,1.7vw,22px); color: #fff; background: var(--orange-deep); border: 1.5px solid var(--ink); width: clamp(34px,3.4vw,44px); height: clamp(34px,3.4vw,44px); display: flex; align-items: center; justify-content: center; }
-.step .sd { font-size: clamp(13px,1.35vw,18px); line-height: 1.5; color: var(--ink-soft); }
+.step .sn { font-family: var(--mono); font-weight: 700; font-size: clamp(20.5px,1.7vw,22.5px); color: #fff; background: var(--orange-deep); border: 1.5px solid var(--ink); width: clamp(34px,3.4vw,44px); height: clamp(34px,3.4vw,44px); display: flex; align-items: center; justify-content: center; }
+.step .sd { font-size: clamp(17.8px,1.35vw,19.8px); line-height: 1.5; color: var(--ink-soft); }
 .step .sd b { color: var(--ink); }
 
 /* limits list */
 .limits { display: grid; gap: clamp(10px,1.2vw,14px); margin-top: clamp(14px,1.8vw,22px); }
 .limit { display: grid; grid-template-columns: auto 1fr; gap: clamp(14px,1.6vw,20px); align-items: baseline; border-left: 3px solid var(--orange); padding: clamp(10px,1.2vw,16px) 0 clamp(10px,1.2vw,16px) clamp(14px,1.6vw,20px); }
-.limit .ln { font-family: var(--mono); font-weight: 700; color: var(--accent-text); font-size: clamp(13px,1.35vw,17px); }
-.limit .lt { font-size: clamp(13px,1.35vw,18px); line-height: 1.5; color: var(--ink-soft); }
+.limit .ln { font-family: var(--mono); font-weight: 700; color: var(--accent-text); font-size: clamp(17.8px,1.35vw,19.8px); }
+.limit .lt { font-size: clamp(17.8px,1.35vw,19.8px); line-height: 1.5; color: var(--ink-soft); }
 .limit .lt b { color: var(--ink); }
 .slide.dark .limit .lt { color: #cfc9c1; }
 .slide.dark .limit .lt b { color: #fff; }
 
 /* big stat */
 .stat { display: flex; align-items: baseline; gap: clamp(16px,2.5vw,34px); flex-wrap: wrap; margin: clamp(14px,2vw,26px) 0; }
-.stat .big { font-family: var(--serif); font-weight: 700; font-size: clamp(64px,11vw,150px); line-height: 0.9; color: var(--accent-text); letter-spacing: -0.03em; }
-.stat .cap { font-size: clamp(15px,1.7vw,23px); color: var(--ink-soft); max-width: 30ch; line-height: 1.4; }
+.stat .big { font-family: var(--serif); font-weight: 700; font-size: clamp(64px,11vw,150px); line-height: 1.5; color: var(--accent-text); letter-spacing: -0.03em; }
+.stat .cap { font-size: clamp(20.5px,1.7vw,23px); color: var(--ink-soft); max-width: 30ch; line-height: 1.5; }
 .slide.dark .stat .cap { color: #cfc9c1; }
 
-.activity { display: inline-flex; align-items: center; gap: 14px; margin-top: clamp(16px,2vw,26px); background: var(--orange-deep); color: #fff; border: 1.5px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); padding: clamp(12px,1.4vw,18px) clamp(16px,1.9vw,26px); font-family: var(--mono); font-weight: 700; font-size: clamp(12px,1.3vw,17px); letter-spacing: 0.08em; text-transform: uppercase; }
+.activity { display: inline-flex; align-items: center; gap: 14px; margin-top: clamp(16px,2vw,26px); background: var(--orange-deep); color: #fff; border: 1.5px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); padding: clamp(12px,1.4vw,18px) clamp(16px,1.9vw,26px); font-family: var(--mono); font-weight: 700; font-size: clamp(16.4px,1.3vw,18.7px); letter-spacing: 0.08em; text-transform: uppercase; }
 .qs { list-style: none; margin: clamp(14px,1.8vw,22px) 0 0; padding: 0; display: grid; gap: clamp(8px,1vw,13px); max-width: 68ch; }
-.qs li { position: relative; padding-left: 26px; font-size: clamp(13px,1.35vw,18px); line-height: 1.5; color: var(--ink-soft); }
+.qs li { position: relative; padding-left: 26px; font-size: clamp(17.8px,1.35vw,19.8px); line-height: 1.5; color: var(--ink-soft); }
 .qs li::before { content: "?"; position: absolute; left: 0; font-family: var(--mono); font-weight: 700; color: var(--accent-text); font-size: 1.1em; }
 
-.prompt-block { background: var(--char); color: #e8e3db; border: 1.5px solid var(--ink); box-shadow: 6px 6px 0 var(--orange); padding: clamp(16px,1.9vw,26px); margin-top: clamp(12px,1.6vw,20px); font-family: var(--mono); font-size: clamp(11.5px,1.15vw,15px); line-height: 1.6; white-space: pre-wrap; overflow-x: auto; }
+.prompt-block { background: var(--char); color: #e8e3db; border: 1.5px solid var(--ink); box-shadow: 6px 6px 0 var(--orange); padding: clamp(16px,1.9vw,26px); margin-top: clamp(12px,1.6vw,20px); font-family: var(--mono); font-size: clamp(16px,1.15vw,18px); line-height: 1.6; white-space: pre-wrap; overflow-x: auto; }
 .prompt-block .fill { color: #ffb08f; }
 
 .bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--orange); z-index: 60; transition: width .2s ease; }
-.count { position: fixed; right: clamp(16px,2.2vw,30px); bottom: clamp(14px,2vw,24px); z-index: 60; font-family: var(--mono); font-size: clamp(10px,1.05vw,13px); color: var(--ink-mute); letter-spacing: 0.08em; background: rgba(252,249,246,0.9); padding: 5px 9px; }
-.hint { position: fixed; left: clamp(16px,2.2vw,30px); bottom: clamp(14px,2vw,24px); z-index: 60; font-family: var(--mono); font-size: clamp(9px,0.95vw,11.5px); color: var(--ink-mute); letter-spacing: 0.08em; background: rgba(252,249,246,0.9); padding: 5px 9px; }
+.count { position: fixed; right: clamp(16px,2.2vw,30px); bottom: clamp(14px,2vw,24px); z-index: 60; font-family: var(--mono); font-size: clamp(16px,1.05vw,18px); color: var(--ink-mute); letter-spacing: 0.08em; background: rgba(252,249,246,0.9); padding: 5px 9px; }
+.hint { position: fixed; left: clamp(16px,2.2vw,30px); bottom: clamp(14px,2vw,24px); z-index: 60; font-family: var(--mono); font-size: clamp(16px,0.95vw,18px); color: var(--ink-mute); letter-spacing: 0.08em; background: rgba(252,249,246,0.9); padding: 5px 9px; }
 .nav-zone { position: fixed; top: 0; bottom: 0; width: 22%; z-index: 40; cursor: pointer; background: transparent; border: 0; }
 .nav-zone.prev { left: 0; } .nav-zone.next { right: 0; }
 .nav-zone:focus-visible { outline: 3px solid var(--orange); outline-offset: -6px; }
 
 .index { position: fixed; inset: 0; z-index: 80; background: var(--char); color: #f6f3ee; padding: clamp(28px,4vw,60px); overflow-y: auto; display: none; }
 .index.open { display: block; }
-.index h4 { font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #ff9c7a; margin: 0 0 24px; font-weight: 700; }
+.index h4 { font-family: var(--mono); font-size: 16.4px; letter-spacing: 0.16em; text-transform: uppercase; color: #ff9c7a; margin: 0 0 24px; font-weight: 700; }
 .index ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 10px; }
-.index li button { width: 100%; text-align: left; background: transparent; color: #f6f3ee; border: 1px solid rgba(246,243,238,0.2); padding: 13px 16px; cursor: pointer; font-family: var(--sans); font-size: 15px; display: flex; gap: 12px; align-items: baseline; }
+.index li button { width: 100%; text-align: left; background: transparent; color: #f6f3ee; border: 1px solid rgba(246,243,238,0.2); padding: 13px 16px; cursor: pointer; font-family: var(--sans); font-size: 20.5px; display: flex; gap: 12px; align-items: baseline; }
 .index li button:hover, .index li button:focus-visible { background: rgba(255,74,28,0.18); border-color: var(--accent-text); outline: none; }
-.index li button i { font-family: var(--mono); font-style: normal; color: #ff9c7a; font-size: 12px; }
+.index li button i { font-family: var(--mono); font-style: normal; color: #ff9c7a; font-size: 16.4px; }
 .index li.on button { border-color: var(--accent-text); background: rgba(255,74,28,0.12); }
 
 @media (max-width: 780px) {
@@ -170,7 +170,7 @@ p.lede b { color: var(--ink); }
   <div class="slide-inner">
     <span class="eyebrow">Start here</span>
     <h1>Your agent worked<br>last session.</h1>
-    <p class="lede" style="font-size:clamp(17px,1.9vw,26px);">How would you know if it still does?</p>
+    <p class="lede" style="font-size: clamp(23.2px,1.9vw,26px);">How would you know if it still does?</p>
   </div>
 </section>
 
@@ -236,7 +236,7 @@ p.lede b { color: var(--ink); }
   <div class="slide-inner">
     <span class="eyebrow">The one habit</span>
     <h1>Write the test<br>before the fix.</h1>
-    <p class="lede" style="font-size:clamp(16px,1.75vw,24px);">Something breaks. Add it to your test set first, while you can still describe it exactly. Then fix it.</p>
+    <p class="lede" style="font-size: clamp(21.8px,1.75vw,24px);">Something breaks. Add it to your test set first, while you can still describe it exactly. Then fix it.</p>
     <p class="lede"><b>If you fix it first, you lose the case forever.</b> You also never find out if your fix broke something else.</p>
   </div>
 </section>
@@ -270,7 +270,7 @@ p.lede b { color: var(--ink); }
           <li>Was the tone appropriate?</li>
           <li>Did it handle the customer well?</li>
         </ul>
-        <p style="margin-top:16px; font-size:clamp(12.5px,1.25vw,16px); color:var(--ink-mute);">Two people will score these differently, and both will be right.</p>
+        <p style="margin-top:16px; font-size: clamp(17px,1.25vw,19px); color:var(--ink-mute);">Two people will score these differently, and both will be right.</p>
       </div>
       <div class="col good">
         <span class="k">Specific, checkable</span>
@@ -280,7 +280,7 @@ p.lede b { color: var(--ink); }
           <li>Promised anything the guardrails forbid? <b>Y / N</b></li>
           <li>Would the customer know their next step? <b>Y / N</b></li>
         </ul>
-        <p style="margin-top:16px; font-size:clamp(12.5px,1.25vw,16px); color:var(--good);">Two people get the same answer. That is how you know the sheet is good.</p>
+        <p style="margin-top:16px; font-size: clamp(17px,1.25vw,19px); color:var(--good);">Two people get the same answer. That is how you know the sheet is good.</p>
       </div>
     </div>
   </div>
@@ -291,7 +291,7 @@ p.lede b { color: var(--ink); }
   <div class="slide-inner">
     <span class="eyebrow">Say it back to me</span>
     <h1>If two people score it<br>differently, the rubric<br>is broken.</h1>
-    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">The people are not the problem. Fix the wording, then score again.</p>
+    <p class="lede" style="font-size: clamp(21.8px,1.8vw,24px);">The people are not the problem. Fix the wording, then score again.</p>
   </div>
 </section>
 
@@ -315,7 +315,7 @@ p.lede b { color: var(--ink); }
   <div class="slide-inner">
     <span class="eyebrow">Watch this next part carefully</span>
     <h1>Now the actual reason<br>evals exist.</h1>
-    <p class="lede" style="font-size:clamp(17px,1.9vw,25px);">Everything so far has been preparation. This is the important part.</p>
+    <p class="lede" style="font-size: clamp(23.2px,1.9vw,25.2px);">Everything so far has been preparation. This is the important part.</p>
   </div>
 </section>
 
@@ -358,7 +358,7 @@ p.lede b { color: var(--ink); }
   <div class="slide-inner">
     <span class="eyebrow">This is the session</span>
     <h1>You fixed one case<br>and broke another.</h1>
-    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">If you did not rerun the whole set, you would have shipped this. You would know about the fix. A customer would tell you about the break.</p>
+    <p class="lede" style="font-size: clamp(21.8px,1.8vw,24px);">If you did not rerun the whole set, you would have shipped this. You would know about the fix. A customer would tell you about the break.</p>
     <p class="lede"><b>That is what a test set is for. Not to prove it works. To show you what your fix broke.</b></p>
   </div>
 </section>
@@ -430,7 +430,7 @@ Do not be generous. A near miss is a NO.</div>
   <div class="slide-inner">
     <span class="eyebrow">Before you go</span>
     <h1>What would you need to see<br>to trust this running<br>without you watching?</h1>
-    <p class="lede" style="font-size:clamp(16px,1.8vw,24px);">Write the number down. Not a feeling, a number, from your own set.</p>
+    <p class="lede" style="font-size: clamp(21.8px,1.8vw,24px);">Write the number down. Not a feeling, a number, from your own set.</p>
     <div class="title-meta">
       <span>Next &middot; Session 04 <b>Give it your knowledge</b></span>
     </div>

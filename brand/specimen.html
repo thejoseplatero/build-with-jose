@@ -17,50 +17,50 @@
   header.top { border-bottom: var(--border); padding: 20px 0; margin-bottom: 8px; }
   header.top .wrap { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:12px; }
   header.top h1 { font-family: var(--serif); font-size: 26px; margin:0; }
-  header.top .meta { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); letter-spacing:.08em; }
+  header.top .meta { font-family: var(--mono); font-size: 16px; color: var(--ink-mute); letter-spacing:.08em; }
 
   section { padding: 44px 0; border-top: 1px solid var(--ink-10); }
   section:first-of-type { border-top:none; }
-  .eyebrow { font-family: var(--mono); font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color: var(--accent-text); display:block; margin-bottom:12px; }
+  .eyebrow { font-family: var(--mono); font-size: 16px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color: var(--accent-text); display:block; margin-bottom:12px; }
   h2 { font-family: var(--serif); font-size: 28px; margin:0 0 8px; }
-  .note { color: var(--ink-mute); font-size:14px; max-width: var(--max-read); margin:0 0 22px; }
+  .note { color: var(--ink-mute); font-size: 19.2px; max-width: var(--max-read); margin:0 0 22px; }
 
   /* swatches */
   .sw-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(190px,1fr)); gap:12px; }
   .sw { border: 1px solid var(--ink-10); background: var(--paper); }
   .sw .chip { height:70px; border-bottom:1px solid var(--ink-10); }
-  .sw .lbl { padding:10px 12px; font-family: var(--mono); font-size:11px; line-height:1.5; }
+  .sw .lbl { padding:10px 12px; font-family: var(--mono); font-size: 16px; line-height:1.5; }
   .sw .lbl b { display:block; color: var(--ink); font-weight:700; }
   .sw .lbl span { color: var(--ink-mute); }
 
   /* type scale */
   .ts > div { padding: 12px 0; border-bottom: 1px solid var(--ink-10); display:grid; grid-template-columns: 190px 1fr; gap:20px; align-items:baseline; }
-  .ts .tag { font-family: var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color: var(--ink-mute); }
-  .d1 { font-family: var(--serif); font-weight:700; font-size:52px; line-height:1.05; letter-spacing:-.015em; }
-  .d2 { font-family: var(--serif); font-weight:700; font-size:34px; line-height:1.12; }
-  .d3 { font-family: var(--serif); font-weight:700; font-size:21px; }
-  .bd { font-size:16px; color: var(--ink-soft); }
-  .cap { font-size:14px; color: var(--ink-mute); }
-  .lb { font-family: var(--mono); font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color: var(--accent-text); }
+  .ts .tag { font-family: var(--mono); font-size: 16px; letter-spacing:.1em; text-transform:uppercase; color: var(--ink-mute); }
+  .d1 { font-family: var(--serif); font-weight:700; font-size: 52px; line-height: 1.5; letter-spacing:-.015em; }
+  .d2 { font-family: var(--serif); font-weight:700; font-size: 34px; line-height: 1.5; }
+  .d3 { font-family: var(--serif); font-weight:700; font-size: 23.5px; }
+  .bd { font-size: 21.8px; color: var(--ink-soft); }
+  .cap { font-size: 19.2px; color: var(--ink-mute); }
+  .lb { font-family: var(--mono); font-size: 16px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color: var(--accent-text); }
 
   /* buttons */
   .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:14px 22px;
          background: var(--orange-deep); color:#fff; border: var(--border); font-family: var(--mono);
-         font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+         font-size: 16.4px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
          cursor:pointer; text-decoration:none; box-shadow: var(--shadow); border-radius: var(--radius);
          transition: transform .12s ease, box-shadow .12s ease; }
   .btn:hover { transform: translate(-2px,-2px); box-shadow: var(--shadow-hover); }
   .btn:focus-visible { outline: 3px solid var(--orange-deep); outline-offset:3px; }
   .btn.ghost { background:transparent; color: var(--ink); box-shadow:none; }
   .btn.ghost:hover { transform:none; box-shadow:none; background: var(--ink-06); }
-  .btn.sm { padding:10px 16px; font-size:10.5px; box-shadow: 3px 3px 0 var(--ink); }
+  .btn.sm { padding:10px 16px; font-size: 16px; box-shadow: 3px 3px 0 var(--ink); }
   .row { display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
 
   /* cards */
   .cards { display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
   .card { background: var(--paper); border:1px solid var(--ink-10); padding:20px 22px; }
-  .card h3 { font-family: var(--serif); font-size:18px; margin:0 0 6px; }
-  .card p { font-size:14px; color: var(--ink-soft); margin:0; }
+  .card h3 { font-family: var(--serif); font-size: 24.6px; margin:0 0 6px; }
+  .card p { font-size: 19.2px; color: var(--ink-soft); margin:0; }
   .card.hero { border: var(--border); box-shadow: var(--shadow-accent); }
 
   /* dark */
@@ -76,13 +76,13 @@
   /* rules demo */
   .rules { display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
   .rule { border: var(--border); background: var(--paper); padding:20px; }
-  .rule .n { font-family: var(--mono); font-size:22px; font-weight:700; color: var(--orange); display:block; margin-bottom:8px; }
-  .rule b { display:block; font-family: var(--serif); font-size:16px; margin-bottom:5px; }
-  .rule span { font-size:13px; color: var(--ink-soft); }
+  .rule .n { font-family: var(--mono); font-size: 24.6px; font-weight:700; color: var(--orange); display:block; margin-bottom:8px; }
+  .rule b { display:block; font-family: var(--serif); font-size: 21.8px; margin-bottom:5px; }
+  .rule span { font-size: 17.8px; color: var(--ink-soft); }
   .wrong { border:1.5px dashed var(--ink-10); background: var(--surface-container); padding:20px; }
-  .wrong b { display:block; font-family: var(--serif); font-size:16px; margin-bottom:5px; color: var(--ink-mute); }
-  .wrong span { font-size:13px; color: var(--ink-mute); }
-  .wrong .demo { border-radius:10px; box-shadow: 0 6px 18px rgba(0,0,0,.18); border:1px solid #ddd; background:#fff; padding:12px; margin-top:12px; font-size:12px; color:var(--ink-mute); }
+  .wrong b { display:block; font-family: var(--serif); font-size: 21.8px; margin-bottom:5px; color: var(--ink-mute); }
+  .wrong span { font-size: 17.8px; color: var(--ink-mute); }
+  .wrong .demo { border-radius:10px; box-shadow: 0 6px 18px rgba(0,0,0,.18); border:1px solid #ddd; background:#fff; padding:12px; margin-top:12px; font-size: 16.4px; color:var(--ink-mute); }
 
   /* canvases */
   .canv { display:flex; gap:20px; flex-wrap:wrap; align-items:flex-end; }
@@ -91,9 +91,9 @@
   .canv .safe { position:absolute; inset:9%; border:1.5px dashed var(--orange-on-dark); }
   .canv .c45 { width:180px; height:225px; }
   .canv .c916 { width:150px; height:266px; }
-  .canv figcaption { font-family: var(--mono); font-size:10.5px; color: var(--ink-mute); margin-top:8px; letter-spacing:.06em; }
+  .canv figcaption { font-family: var(--mono); font-size: 16px; color: var(--ink-mute); margin-top:8px; letter-spacing:.06em; }
 
-  footer { border-top: var(--border); padding:26px 0 60px; font-family: var(--mono); font-size:11px; color: var(--ink-mute); }
+  footer { border-top: var(--border); padding:26px 0 60px; font-family: var(--mono); font-size: 16px; color: var(--ink-mute); }
 </style>
 </head>
 <body>
@@ -196,13 +196,13 @@
   <span class="eyebrow">Accessibility</span>
   <h2>Measured, not asserted.</h2>
   <p class="note">WCAG 2.1 ratios against the real token values. Two pairs failed on every page and are now fixed.</p>
-  <table style="width:100%; border-collapse:collapse; font-size:13.5px;">
+  <table style="width:100%; border-collapse:collapse; font-size: 18.5px;">
     <thead><tr>
-      <th style="text-align:left; border:1px solid var(--ink); background:var(--char); color:var(--ink-inverse); font-family:var(--mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; padding:9px 11px;">Pair</th>
-      <th style="text-align:left; border:1px solid var(--ink); background:var(--char); color:var(--ink-inverse); font-family:var(--mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; padding:9px 11px;">Ratio</th>
-      <th style="text-align:left; border:1px solid var(--ink); background:var(--char); color:var(--ink-inverse); font-family:var(--mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; padding:9px 11px;">AA 4.5</th>
+      <th style="text-align:left; border:1px solid var(--ink); background:var(--char); color:var(--ink-inverse); font-family:var(--mono); font-size: 16px; letter-spacing:.08em; text-transform:uppercase; padding:9px 11px;">Pair</th>
+      <th style="text-align:left; border:1px solid var(--ink); background:var(--char); color:var(--ink-inverse); font-family:var(--mono); font-size: 16px; letter-spacing:.08em; text-transform:uppercase; padding:9px 11px;">Ratio</th>
+      <th style="text-align:left; border:1px solid var(--ink); background:var(--char); color:var(--ink-inverse); font-family:var(--mono); font-size: 16px; letter-spacing:.08em; text-transform:uppercase; padding:9px 11px;">AA 4.5</th>
     </tr></thead>
-    <tbody style="font-family:var(--mono); font-size:12.5px;">
+    <tbody style="font-family:var(--mono); font-size: 17px;">
       <tr><td style="border:1px solid var(--ink-10); padding:8px 11px;">--ink on --surface</td><td style="border:1px solid var(--ink-10); padding:8px 11px;">17.09</td><td style="border:1px solid var(--ink-10); padding:8px 11px; color:var(--good); font-weight:700;">PASS</td></tr>
       <tr><td style="border:1px solid var(--ink-10); padding:8px 11px;">--ink-mute on --surface</td><td style="border:1px solid var(--ink-10); padding:8px 11px;">5.47</td><td style="border:1px solid var(--ink-10); padding:8px 11px; color:var(--good); font-weight:700;">PASS</td></tr>
       <tr style="background:var(--orange-soft);"><td style="border:1px solid var(--ink-10); padding:8px 11px;">--orange as text on --surface</td><td style="border:1px solid var(--ink-10); padding:8px 11px;">3.20</td><td style="border:1px solid var(--ink-10); padding:8px 11px; color:var(--orange-deep); font-weight:700;">FAIL &rarr; use --accent-text</td></tr>

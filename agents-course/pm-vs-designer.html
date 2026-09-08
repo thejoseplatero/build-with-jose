@@ -35,7 +35,7 @@
 .msgbox, .banner, .why, th { --accent-text: #ff9c7a; }
 * , *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-body { background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body { background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 20px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 .sheet { max-width: var(--max); margin: 0 auto; padding: 36px 24px 70px; }
 h1,h2,h3 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
 p { color: var(--ink-soft); margin: 0 0 11px; max-width: 68ch; }
@@ -43,55 +43,55 @@ code { font-family: var(--mono); background: var(--surface-container); border: 1
 
 .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; border-bottom: 1.5px solid var(--ink); padding-bottom: 16px; margin-bottom: 20px; flex-wrap: wrap; }
 .sheet-head .mark { display: inline-flex; padding: 6px; border: 1.5px solid var(--ink); background: var(--paper); }
-.sheet-head .who { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.3; }
-.sheet-head .who small { display: block; font-weight: 400; color: var(--ink-mute); font-size: 10px; letter-spacing: 0.12em; margin-top: 2px; }
-.eyebrow { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); display: block; margin-bottom: 9px; }
+.sheet-head .who { font-family: var(--mono); font-size: 16.4px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.5; }
+.sheet-head .who small { display: block; font-weight: 400; color: var(--ink-mute); font-size: 16px; letter-spacing: 0.12em; margin-top: 2px; }
+.eyebrow { font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); display: block; margin-bottom: 9px; }
 .lead h1 { font-size: clamp(27px,4.2vw,38px); margin: 0 0 10px; }
-.lead p { font-size: 16px; }
+.lead p { font-size: 21.8px; }
 
 .banner { background: var(--char); color: #f6f3ee; padding: 16px 18px; margin: 20px 0 26px; }
-.banner .k { font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: #ff9c7a; display: block; margin-bottom: 8px; }
-.banner p { color: #cfc9c1; font-size: 14px; margin: 0 0 8px; max-width: none; }
+.banner .k { font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: #ff9c7a; display: block; margin-bottom: 8px; }
+.banner p { color: #cfc9c1; font-size: 19.2px; margin: 0 0 8px; max-width: none; }
 .banner p:last-child { margin: 0; }
 .banner b { color: #fff; }
 
 .stage { margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 1.5px solid var(--ink); display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.stage h2 { font-size: 20px; margin: 0; }
-.stage .range { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: var(--ink); color: var(--surface); padding: 4px 9px; }
+.stage h2 { font-size: 22.4px; margin: 0; }
+.stage .range { font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: var(--ink); color: var(--surface); padding: 4px 9px; }
 
 .step { display: grid; grid-template-columns: 32px 1fr; gap: 13px; margin-bottom: 14px; align-items: start; }
-.step .n { font-family: var(--mono); font-weight: 700; font-size: 13px; color: #fff; background: var(--orange-deep); border: 1.5px solid var(--ink); width: 27px; height: 27px; display: flex; align-items: center; justify-content: center; }
-.step .do { font-size: 14.5px; color: var(--ink); line-height: 1.45; margin: 0 0 4px; }
-.step .see { font-size: 12.5px; color: var(--ink-mute); line-height: 1.4; margin: 0; }
+.step .n { font-family: var(--mono); font-weight: 700; font-size: 17.8px; color: #fff; background: var(--orange-deep); border: 1.5px solid var(--ink); width: 27px; height: 27px; display: flex; align-items: center; justify-content: center; }
+.step .do { font-size: 19.8px; color: var(--ink); line-height: 1.5; margin: 0 0 4px; }
+.step .see { font-size: 17px; color: var(--ink-mute); line-height: 1.5; margin: 0; }
 .step .see b { color: var(--good); }
 .step .tick { width: 15px; height: 15px; border: 1.5px solid var(--ink); display: inline-block; vertical-align: -2px; margin-right: 7px; }
 
-.msgbox { background: var(--char); color: #e8e3db; border: 1.5px solid var(--ink); padding: 15px 17px; margin: 9px 0 4px; font-family: var(--mono); font-size: 11.5px; line-height: 1.6; white-space: pre-wrap; }
-.msgbox .k { color: #ff9c7a; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 9px; display: block; margin-bottom: 9px; }
+.msgbox { background: var(--char); color: #e8e3db; border: 1.5px solid var(--ink); padding: 15px 17px; margin: 9px 0 4px; font-family: var(--mono); font-size: 16px; line-height: 1.6; white-space: pre-wrap; }
+.msgbox .k { color: #ff9c7a; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 16px; display: block; margin-bottom: 9px; }
 .msgbox .fill { color: #ffb08f; }
 
 .why { border-left: 4px solid var(--orange); background: var(--orange-soft); padding: 12px 15px; margin: 14px 0; }
-.why .k { font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--orange-deep); display: block; margin-bottom: 5px; }
-.why p { font-size: 13.5px; margin: 0 0 7px; }
+.why .k { font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--orange-deep); display: block; margin-bottom: 5px; }
+.why p { font-size: 18.5px; margin: 0 0 7px; }
 .why p:last-child { margin: 0; }
 
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
 .side { border: 1.5px solid var(--ink); padding: 15px 17px; }
 .side.pm { background: var(--surface-container); }
 .side.de { background: var(--good-soft); border-color: var(--good); }
-.side .k { font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--ink-mute); display: block; margin-bottom: 8px; }
+.side .k { font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--ink-mute); display: block; margin-bottom: 8px; }
 .side.de .k { color: var(--good); }
-.side h3 { font-size: 15px; margin: 0 0 6px; }
-.side p { font-size: 12.5px; margin: 0 0 6px; line-height: 1.45; }
+.side h3 { font-size: 20.5px; margin: 0 0 6px; }
+.side p { font-size: 17px; margin: 0 0 6px; line-height: 1.5; }
 .side p:last-child { margin: 0; }
 .side b { color: var(--ink); }
 
 .lines { background-image: repeating-linear-gradient(transparent 0 21px, var(--rule) 21px 22px); height: 66px; margin-top: 8px; }
-.foot { border-top: 1.5px solid var(--ink); margin-top: 32px; padding-top: 14px; font-family: var(--mono); font-size: 10.5px; color: var(--ink-mute); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.foot { border-top: 1.5px solid var(--ink); margin-top: 32px; padding-top: 14px; font-family: var(--mono); font-size: 16px; color: var(--ink-mute); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
 @media (max-width: 720px) { .pair { grid-template-columns: 1fr; } }
 @media print {
-  body { background: #fff; font-size: 10.5px; }
+  body { background: #fff; font-size: 20px; }
   .sheet { padding: 0; max-width: none; }
   .step, .msgbox, .why { page-break-inside: avoid; }
   .page-break { page-break-before: always; }
@@ -293,7 +293,7 @@ settle this.</div>
   <p>Write the one you are actually stuck on, in the shape from step 4. Include the constraint, the time you have, and what you are betting it moves.</p>
   <div class="lines"></div>
   <div class="lines" style="margin-top:0;"></div>
-  <p style="margin-top:14px; font-size:13.5px;"><b style="color:var(--ink);">The fact that would settle it:</b></p>
+  <p style="margin-top:14px; font-size: 18.5px;"><b style="color:var(--ink);">The fact that would settle it:</b></p>
   <div class="lines"></div>
 
   <div class="foot">
