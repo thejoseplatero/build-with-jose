@@ -104,6 +104,40 @@ p { color: var(--ink-soft); margin: 0 0 12px; max-width: 68ch; }
 .closing .k { font-family: var(--mono); font-size: 16px; letter-spacing: 0.14em; text-transform: uppercase; color: #ff9c7a; display: block; margin-bottom: 12px; }
 .closing p { font-family: var(--serif); font-size: 24.6px; color: #fff; margin: 0; line-height: 1.5; max-width: 56ch; }
 
+.mb-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.paste .k { margin-bottom: 0; }
+.mb-text { white-space: pre-wrap; }
+button.copy {
+  font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  background: var(--orange-deep); color: #fff; border: 1.5px solid #f6f3ee;
+  padding: 6px 13px; cursor: pointer; flex: 0 0 auto;
+}
+button.copy:hover { background: #fff; color: var(--char); }
+button.copy:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+button.copy.done { background: var(--good); border-color: var(--good); }
+textarea {
+  width: 100%; border: 1.5px solid var(--rule); background: var(--paper); color: var(--ink);
+  font-family: var(--sans); font-size: 17px; line-height: 1.5; padding: 10px 12px; margin-top: 8px; resize: vertical;
+}
+textarea:focus { outline: 2px solid var(--orange-deep); outline-offset: 1px; }
+input.wi {
+  width: 100%; border: 0; border-bottom: 1.5px solid var(--rule); background: transparent;
+  font-family: var(--sans); font-size: 17px; color: var(--ink); padding: 6px 2px;
+}
+input.wi.big { font-size: 19px; }
+input.wi::placeholder { color: var(--ink-mute); }
+input.wi:focus { outline: none; border-bottom-color: var(--orange-deep); }
+.savebar {
+  position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1.5px solid var(--ink);
+  padding: 11px 0; margin-bottom: 20px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+}
+.savebar .t { font-family: var(--mono); font-size: 16px; font-weight: 700; color: var(--accent-text); }
+.savebar .s { font-family: var(--mono); font-size: 16px; color: var(--ink-mute); margin-left: auto; }
+.savebar button {
+  font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  background: var(--surface); color: var(--ink); border: 1.5px solid var(--ink); padding: 7px 13px; cursor: pointer;
+}
+.savebar button:hover { background: var(--orange-deep); color: #fff; }
 .foot { border-top: 1.5px solid var(--ink); margin-top: 40px; padding-top: 16px; font-family: var(--mono); font-size: 16px; color: var(--ink-mute); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
 @media (max-width: 720px) { .loopgrid, .drift { grid-template-columns: 1fr; } .arc { grid-template-columns: 1fr 1fr; } }
@@ -136,6 +170,12 @@ p { color: var(--ink-soft); margin: 0 0 12px; max-width: 68ch; }
     <div class="namefield">Name<span></span></div>
   </div>
 
+  <div class="savebar">
+    <span class="t">Loop engineering worksheet</span>
+    <span class="s" id="ssaved">saves as you type</span>
+    <button type="button" id="sclear">Clear</button>
+  </div>
+
   <!-- PART 1 -->
   <div class="part">
     <span class="eyebrow">Part 1 &middot; 22 minutes</span>
@@ -144,7 +184,7 @@ p { color: var(--ink-soft); margin: 0 0 12px; max-width: 68ch; }
 
     <div class="onesentence">
       <span class="k">The job, in one sentence</span>
-      <div class="big"></div>
+      <input type="text" class="wi big" placeholder="One sentence. If it takes two, it is two loops.">
       <p>If it takes two sentences, it is two loops, or it is too big. Cut it now, not later.</p>
     </div>
 
@@ -153,37 +193,37 @@ p { color: var(--ink-soft); margin: 0 0 12px; max-width: 68ch; }
         <span class="n">01</span>
         <h3>Trigger</h3>
         <span class="hint">What starts a run, without a person typing?</span>
-        <div class="lines"></div>
+        <textarea rows="3" placeholder="Type here"></textarea>
       </div>
       <div class="lbox">
         <span class="n">02</span>
         <h3>Isolation</h3>
         <span class="hint">Where does it work, so two runs cannot overwrite each other?</span>
-        <div class="lines"></div>
+        <textarea rows="3" placeholder="Type here"></textarea>
       </div>
       <div class="lbox">
         <span class="n">03</span>
         <h3>Written rules</h3>
         <span class="hint">Which of your rules must it not have to guess?</span>
-        <div class="lines"></div>
+        <textarea rows="3" placeholder="Type here"></textarea>
       </div>
       <div class="lbox">
         <span class="n">04</span>
         <h3>Reach</h3>
         <span class="hint">What outside the folder does it need to touch?</span>
-        <div class="lines"></div>
+        <textarea rows="3" placeholder="Type here"></textarea>
       </div>
       <div class="lbox checker">
         <span class="n">05 &middot; the one people skip</span>
         <h3>The checker</h3>
         <span class="hint">A separate agent, with its own instructions and no memory of the work. What exactly should it look for?</span>
-        <div class="lines"></div>
+        <textarea rows="3" placeholder="Type here"></textarea>
       </div>
       <div class="lbox state">
         <span class="n">Underneath all five</span>
         <h3>State</h3>
         <span class="hint">Where does it write down what it did, so the next run starts from the last one?</span>
-        <div class="lines"></div>
+        <textarea rows="3" placeholder="Type here"></textarea>
       </div>
     </div>
   </div>
@@ -193,7 +233,7 @@ p { color: var(--ink-soft); margin: 0 0 12px; max-width: 68ch; }
     <span class="eyebrow">Part 2 &middot; the checker</span>
     <h2>Build it second, and build it separate.</h2>
     <p class="intro">Adding "and check your work" to the first agent is not a real check. It is the same thinking checking itself.</p>
-    <div class="paste"><span class="k">Starting point for your checker</span>You are reviewing work produced by another agent. You did not
+    <div class="paste"><div class="mb-head"><span class="k">Starting point for your checker</span><button class="copy" type="button">Copy</button></div><div class="mb-text">You are reviewing work produced by another agent. You did not
 produce it and you have no stake in it being correct.
 
 Your only job is to find what is wrong with it.
@@ -201,11 +241,11 @@ Your only job is to find what is wrong with it.
 Check specifically: <span class="fill">[the things that would actually hurt if wrong]</span>
 
 List every problem you find. If you find none, say so plainly,
-but look properly first. Do not be generous.</div>
+but look properly first. Do not be generous.</div></div>
     <p style="margin-top:14px; font-size: 18.5px;"><b style="color:var(--ink);">Then run the whole thing twice.</b> Feed run one's output into run two and look for drift.</p>
     <div class="drift">
-      <div class="dcol"><span class="k">Run one produced</span><div class="lines"></div></div>
-      <div class="dcol"><span class="k">Run two produced</span><div class="lines"></div></div>
+      <div class="dcol"><span class="k">Run one produced</span><textarea rows="3" placeholder="Type here"></textarea></div>
+      <div class="dcol"><span class="k">Run two produced</span><textarea rows="3" placeholder="Type here"></textarea></div>
     </div>
     <p style="margin-top:12px; font-size: 18.5px;">Did anything drift? <span style="display:inline-block; border-bottom:1px solid var(--rule); min-width:340px;"></span></p>
   </div>
@@ -227,10 +267,10 @@ but look properly first. Do not be generous.</div>
       <h3>I will not hand these to an unattended loop.</h3>
       <p class="sub">Write the date on it. Look at it again in six months. It will change. Notice which way.</p>
 
-      <div class="lrow"><span class="n">01</span><div class="fields"><div class="what"></div><span class="lbl">the decision</span><div class="why"></div><span class="lbl">because</span></div></div>
-      <div class="lrow"><span class="n">02</span><div class="fields"><div class="what"></div><span class="lbl">the decision</span><div class="why"></div><span class="lbl">because</span></div></div>
-      <div class="lrow"><span class="n">03</span><div class="fields"><div class="what"></div><span class="lbl">the decision</span><div class="why"></div><span class="lbl">because</span></div></div>
-      <div class="lrow" style="margin-bottom:0;"><span class="n">04</span><div class="fields"><div class="what"></div><span class="lbl">the decision</span><div class="why"></div><span class="lbl">because</span></div></div>
+      <div class="lrow"><span class="n">01</span><div class="fields"><input type="text" class="wi" placeholder="the decision"><span class="lbl">the decision</span><input type="text" class="wi" placeholder="because..."><span class="lbl">because</span></div></div>
+      <div class="lrow"><span class="n">02</span><div class="fields"><input type="text" class="wi" placeholder="the decision"><span class="lbl">the decision</span><input type="text" class="wi" placeholder="because..."><span class="lbl">because</span></div></div>
+      <div class="lrow"><span class="n">03</span><div class="fields"><input type="text" class="wi" placeholder="the decision"><span class="lbl">the decision</span><input type="text" class="wi" placeholder="because..."><span class="lbl">because</span></div></div>
+      <div class="lrow" style="margin-bottom:0;"><span class="n">04</span><div class="fields"><input type="text" class="wi" placeholder="the decision"><span class="lbl">the decision</span><input type="text" class="wi" placeholder="because..."><span class="lbl">because</span></div></div>
 
       <p style="margin-top:22px; font-family:var(--mono); font-size: 16px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-mute);">Written on <span style="display:inline-block; border-bottom:1px solid var(--rule); min-width:130px;"></span></p>
     </div>
@@ -260,3 +300,58 @@ but look properly first. Do not be generous.</div>
   </div>
 
 </div>
+<script>
+(function () {
+  var KEY = 'bwj-loop-worksheet-v1', saved;
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { saved = {}; }
+  function put() { try { localStorage.setItem(KEY, JSON.stringify(saved)); return true; } catch (e) { return false; } }
+
+  var flag = document.getElementById('ssaved');
+  function note(m) {
+    if (!flag) return;
+    flag.textContent = m; clearTimeout(note._t);
+    note._t = setTimeout(function () { flag.textContent = 'saves as you type'; }, 1400);
+  }
+
+  var fields = [].slice.call(document.querySelectorAll('textarea, input.wi'));
+  fields.forEach(function (f, i) {
+    if (saved['f' + i]) f.value = saved['f' + i];
+    f.addEventListener('input', function () {
+      saved['f' + i] = f.value;
+      note(put() ? 'saved' : 'not saved on this browser');
+    });
+  });
+
+  var clear = document.getElementById('sclear');
+  if (clear) clear.addEventListener('click', function () {
+    if (!confirm('Clear everything you have typed on this page?')) return;
+    saved = {};
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    fields.forEach(function (f) { f.value = ''; });
+    note('cleared');
+  });
+
+  function copyText(text, btn) {
+    function ok() {
+      var was = btn.textContent; btn.textContent = 'Copied'; btn.classList.add('done');
+      setTimeout(function () { btn.textContent = was; btn.classList.remove('done'); }, 1200);
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.cssText = 'position:fixed;top:-1000px;';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); ok(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(fallback);
+    } else { fallback(); }
+  }
+  [].slice.call(document.querySelectorAll('button.copy')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      var n = b.closest('.paste').querySelector('.mb-text');
+      if (n) copyText(n.innerText.trim(), b);
+    });
+  });
+})();
+</script>
