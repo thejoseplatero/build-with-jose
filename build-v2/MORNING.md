@@ -32,3 +32,7 @@ You said: "Put it live when you think I'll be amazed like jaw drop on substance 
 - **Checked:** prices and seat tiers against both Luma pages (2 early bird and 3 regular each), desktop and mobile, reduced motion (still frames, no movement), no company or employer names, nothing from `_run/` deployed. Story QA passed, 102 of 102.
 - `/build/workshop` redirects to `/build/#seats`. `/build/system` is unchanged, except its buttons now point to the seats.
 - **One mismatch:** Luma doesn't show "sales close Jan 14". The page keeps it from your earlier copy. Cut it if it's no longer true.
+
+## Dec 19, 3:40pm: v3 live (story `42902b7`, source `245130c`)
+- What changed: the hero leads with the hiring-side read, and the stack shows the real files you walk out with. A new reframes section crosses out five beliefs and shows each reframe on a real kit line. The offer box leads with the reframes and the live Q&A. Every link out opens in a new tab.
+- Checked live: Luma prices and links match ($299/$349 and $199/$249), all 11 outside links open in a new tab, no employer or company names, desktop and mobile with no overflow, no script errors.

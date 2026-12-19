@@ -647,16 +647,16 @@ def workshop_redirect():
 <html lang="en"><head><meta charset="utf-8"><title>Job OS workshop</title>
 <meta name="robots" content="noindex"><link rel="canonical" href="https://joseplatero.com/build/">
 <meta http-equiv="refresh" content="0; url=../#seats">
-<script>location.replace('../' + ({'#agenda':'#stack','#faq':'#faq'}[location.hash] || '#seats'));</script>
+<script>location.replace('../' + ({'#agenda':'#morning','#faq':'#faq'}[location.hash] || '#seats'));</script>
 </head><body><p><a href="../#seats">The workshop dates are on the Build page.</a></p></body></html>
 ''')
     return out
 
 if __name__ == "__main__":
     import importlib.util, sys
-    import _front
-    CSS += _front.CSS
-    for f in (_front.front(page), workshop_redirect()):
+    import _front, _sales
+    CSS += _front.CSS + _sales.CSS
+    for f in (_sales.front(page), workshop_redirect()):
         print("wrote", f.relative_to(ROOT))
     sp = HERE / "_system.py"
     if sp.exists():
