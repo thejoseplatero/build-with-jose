@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Build with Jose: run your job search like a product</title>
-<meta name="description" content="Run your job search like a product. Free ideas, the Job OS kits at work on a real job post, and a small January workshop with Jose.">
+<title>Job OS workshop: run your job search like a product</title>
+<meta name="description" content="One morning, five people. Leave with an AI job search system running on your own laptop. Sat Jan 16 in Toronto or Sun Jan 17 online, 10am to 2pm.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://joseplatero.com/build/">
-<meta property="og:title" content="Build with Jose: run your job search like a product">
-<meta property="og:description" content="Run your job search like a product. Free ideas, the Job OS kits at work on a real job post, and a small January workshop with Jose.">
+<meta property="og:title" content="Job OS workshop: run your job search like a product">
+<meta property="og:description" content="One morning, five people. Leave with an AI job search system running on your own laptop. Sat Jan 16 in Toronto or Sun Jan 17 online, 10am to 2pm.">
 <meta property="og:site_name" content="Build with Jose">
 <meta property="og:image" content="https://joseplatero.com/build/og-build.jpg">
 <meta property="og:image:width" content="1200">
@@ -364,6 +364,152 @@ footer a{color:var(--ink)}
   .btn:hover,.btn:active,a.path:hover,.jstep:hover{transform:none}
 }
 
+/* ---------- sales front door ---------- */
+.s-hero{padding:48px 0 64px}
+.s-grid{display:grid;grid-template-columns:1fr 1.02fr;gap:52px;align-items:center}
+@media(max-width:980px){.s-grid{grid-template-columns:1fr;gap:36px}}
+.s-hero h1{font-size:clamp(44px,6vw,78px);line-height:.98;letter-spacing:-.025em}
+.s-sub{margin-top:20px;font-size:21px;line-height:1.45;color:var(--ink-soft);max-width:30ch}
+.s-sub b{color:var(--ink)}
+.seats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+@media(max-width:520px){.seats{grid-template-columns:1fr}}
+.seat{display:flex;flex-direction:column;gap:6px;border:var(--border);background:var(--paper);padding:16px 16px 18px;box-shadow:var(--shadow);text-decoration:none;transition:transform .12s ease,box-shadow .12s ease}
+.seat:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-hover)}
+.seat .w{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute)}
+.seat .d{font-family:var(--serif);font-size:22px;font-weight:700}
+.seat .p{font-family:var(--serif);font-size:34px;font-weight:700;line-height:1}
+.seat .p small{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--ink-mute)}
+.seat .e{font-size:13px;color:var(--ink-mute)}
+.seat .go{margin-top:8px;background:var(--orange-deep);color:#fff;border:1.5px solid var(--ink);font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:11px 12px;text-align:center}
+.s-fine{margin-top:16px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
+
+/* the terminal */
+.term{background:var(--char);color:var(--ink-inverse);border:1.5px solid var(--ink);box-shadow:8px 8px 0 var(--orange);height:470px;display:flex;flex-direction:column}
+@media(max-width:520px){.term{height:440px}}
+.term-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--char-line);font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--ink-inverse-mute)}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:#3a3934;display:inline-block}
+.term-bar span{margin-left:8px}
+.term-body{padding:20px 22px 24px;font-family:var(--mono);font-size:14.5px;line-height:1.6;flex:1}
+.term .cmd{color:var(--ink-inverse)}
+.term .cmd::before{content:"> ";color:var(--orange-on-dark)}
+.term .caret{display:inline-block;width:9px;height:17px;background:var(--orange-on-dark);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.term .blk{transition:opacity .5s ease}
+.term .blk.old{opacity:.42}
+.term .blk+.blk{margin-top:22px;padding-top:18px;border-top:1px dashed var(--char-line)}
+.term-body{overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.term .ln{margin-top:12px;font-family:var(--serif);font-size:18px;line-height:1.45;color:var(--ink-inverse);opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease}
+.term .ln.on{opacity:1;transform:none}
+.term .x{background:var(--ink-inverse-mute);color:var(--ink-inverse-mute)}
+.term-foot{display:flex;gap:6px;padding:0 22px 18px}
+.term-foot b{flex:1;height:3px;background:#3a3934}
+.term-foot b.on{background:var(--orange-on-dark)}
+.term-note{margin-top:12px;font-size:13px;color:var(--ink-mute)}
+
+/* walk out with */
+.wow{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:900px){.wow{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.wow{grid-template-columns:1fr}}
+.wo{border-top:3px solid var(--ink);padding-top:14px}
+.wo b{display:block;font-family:var(--serif);font-size:21px;line-height:1.2}
+.wo span{display:block;margin-top:6px;color:var(--ink-soft);font-size:15px}
+
+/* real output in motion */
+.reel{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+@media(max-width:900px){.reel{grid-template-columns:1fr}}
+.frame{border:var(--border);background:var(--paper);box-shadow:var(--shadow)}
+.frame .fb{display:flex;gap:6px;padding:9px 12px;border-bottom:1.5px solid var(--ink);background:var(--surface-container)}
+.frame .fb i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink)}
+.frame .win{height:400px;overflow:hidden;position:relative}
+.frame .win img{width:100%;height:auto;display:block}
+.frame .scroll img{animation:pan 22s ease-in-out infinite alternate}
+@keyframes pan{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-100% + 400px))}}
+.frame .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#FBF6EF;opacity:0;animation:fade 18s infinite}
+.frame .slides img:nth-child(1){animation-delay:0s}.frame .slides img:nth-child(2){animation-delay:3s}
+.frame .slides img:nth-child(3){animation-delay:6s}.frame .slides img:nth-child(4){animation-delay:9s}
+.frame .slides img:nth-child(5){animation-delay:12s}.frame .slides img:nth-child(6){animation-delay:15s}
+@keyframes fade{0%{opacity:0}3%,16%{opacity:1}19%,100%{opacity:0}}
+.frame figcaption{padding:12px 14px;font-size:14px}
+.frame figcaption code{font-family:var(--mono);font-weight:700;font-size:13px}
+
+/* the morning */
+.morning{display:grid;grid-template-columns:repeat(5,1fr);border:var(--border);background:var(--paper)}
+@media(max-width:900px){.morning{grid-template-columns:1fr}}
+.mo{padding:18px 18px 22px;border-left:1px solid var(--ink-10);position:relative}
+.mo:first-child{border-left:0}
+@media(max-width:900px){.mo{border-left:0;border-top:1px solid var(--ink-10)}.mo:first-child{border-top:0}}
+.mo .pix{height:32px;margin-bottom:12px}
+.morning.seen .pix rect{opacity:1;transform:none}
+.mo .t{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--ink-mute)}
+.mo b{display:block;font-family:var(--serif);font-size:20px;margin-top:6px}
+.mo span{display:block;margin-top:4px;font-size:14.5px;color:var(--ink-soft)}
+.mo::after{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--orange);transition:width .6s ease}
+.morning.seen .mo::after{width:100%}
+.morning.seen .mo:nth-child(2)::after{transition-delay:.25s}.morning.seen .mo:nth-child(3)::after{transition-delay:.5s}
+.morning.seen .mo:nth-child(4)::after{transition-delay:.75s}.morning.seen .mo:nth-child(5)::after{transition-delay:1s}
+
+.s-close{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:center}
+@media(max-width:820px){.s-close{grid-template-columns:1fr}}
+.me{display:flex;gap:18px;align-items:center}
+.me img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:var(--border)}
+.me p{color:var(--ink-soft);max-width:52ch}
+.me b{color:var(--ink)}
+.quiet-links{display:flex;gap:26px;flex-wrap:wrap;margin-top:8px}
+
+/* tickets */
+.seat{flex-direction:row;padding:0;gap:0;position:relative;overflow:visible}
+.tk-main{display:flex;flex-direction:column;gap:5px;padding:16px 16px 0;flex:1;min-width:0}
+.tk-main .m{font-size:14px;color:var(--ink-soft);margin-top:-4px}
+.seat .go{margin-top:auto !important}
+.seat .e{margin-bottom:10px}
+.tk-stub{width:58px;flex:0 0 58px;border-left:2px dashed var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 0;background:var(--surface-low)}
+.tk-stub .adm{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-mute)}
+.tk-stub .bar{width:34px;height:40px}
+.seat::before,.seat::after{content:"";position:absolute;right:50px;width:16px;height:16px;border-radius:50%;background:var(--surface);border:1.5px solid var(--ink)}
+.seat::before{top:-9px;clip-path:inset(50% 0 0 0)}
+.seat::after{bottom:-9px;clip-path:inset(0 0 50% 0)}
+.seat .go{margin:10px -16px 0;border-width:1.5px 0 0;display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.seat .go i{font-style:normal;font-family:var(--sans);transition:transform .15s ease}
+.seat:hover .go i{transform:translateX(4px)}
+.seat:hover{transform:translate(-2px,-2px) rotate(-.6deg)}
+/* pixel icons */
+.pix{display:block;margin-bottom:14px;height:56px;width:auto}
+.pix rect{opacity:0;transform:scale(.4);transform-box:fill-box;transform-origin:center;transition:opacity .25s ease,transform .25s ease;transition-delay:var(--d)}
+.wow.seen .pix rect{opacity:1;transform:none}
+/* the ring */
+.ring-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}
+@media(max-width:900px){.ring-grid{grid-template-columns:1fr}}
+.ring{width:100%;height:auto;max-height:560px;overflow:visible}
+.rtrack{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 6}
+.rdot{fill:var(--orange)}
+.orbit{transform-origin:260px 260px;animation:orbit 16s linear infinite}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.rcore{fill:var(--char);stroke:var(--ink);stroke-width:1.5}
+.rcore-k{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.16em;fill:var(--orange-on-dark)}
+.rcore-c{font-family:var(--mono);font-size:28px;font-weight:700;fill:var(--ink-inverse)}
+.rbox{fill:var(--paper);stroke:var(--ink);stroke-width:1.5;transition:fill .2s ease}
+.rnum{font-family:var(--mono);font-size:11px;font-weight:700;fill:var(--ink);pointer-events:none}
+.rlab{font-family:var(--serif);font-size:19px;font-weight:700;fill:var(--ink)}
+.rn:hover .rbox,.rn:focus .rbox{fill:var(--orange)}
+@media(max-width:600px){.rlab{font-size:27px}.rnum{font-size:13px}.rcore-c{font-size:34px}.rcore-k{font-size:13px}}
+.rbox{animation:lit 16s linear infinite;animation-delay:calc(var(--i) * 2s - .5s)}
+@keyframes lit{0%,9%{fill:var(--orange)}13%,100%{fill:var(--paper)}}
+@media (prefers-reduced-motion: reduce){
+  .orbit{animation:none}
+  .rbox{animation:none}
+  .pix rect{opacity:1;transform:none;transition:none}
+  .seat:hover{transform:none}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .seat{transition:none}.seat:hover{transform:none}
+  .term .caret{animation:none}
+  .term .ln{opacity:1;transform:none;transition:none}
+  .frame .scroll img{animation:none}
+  .frame .slides img{animation:none;opacity:0}.frame .slides img:first-child{opacity:1}
+  .mo::after{transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -371,126 +517,160 @@ footer a{color:var(--ink)}
 <header class="top">
   <div class="wrap top-row">
     <a class="brand" href="./" aria-label="Build with Jose home"><span class="brand-mark"><svg width="22" height="22" viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><g fill="#15171c"><rect x="1" y="1" width="2" height="2"/><rect x="3" y="1" width="2" height="2"/><rect x="5" y="1" width="2" height="2"/><rect x="1" y="3" width="2" height="2"/><rect x="7" y="3" width="2" height="2"/><rect x="1" y="5" width="2" height="2"/><rect x="3" y="5" width="2" height="2"/><rect x="5" y="5" width="2" height="2"/><rect x="1" y="7" width="2" height="2"/><rect x="7" y="7" width="2" height="2"/></g><rect x="7" y="1" width="2" height="2" fill="#ff4a1c"/></svg></span><span>Build with Jose</span></a>
-    <nav class="primary" aria-label="Primary"><a href="./#ideas">The Ideas</a><a href="system/">The System</a><a href="workshop/">The Workshop</a></nav>
-    <a class="btn" href="workshop/#dates">Jan 16 · Jan 17</a>
+    <nav class="primary" aria-label="Primary"><a href="./#seats">The Workshop</a><a href="system/">The System</a><a href="https://loopsandletters.substack.com/">Free Ideas</a></nav>
+    <a class="btn" href="./#seats">Get A Seat</a>
   </div>
 </header>
 <main id="main">
 
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-grid">
+<section class="s-hero">
+  <div class="wrap s-grid">
     <div>
-    <span class="eyebrow">From The Hiring Side</span>
-    <h1>Run your job search like a product.</h1>
-    <p class="lede">I hire product, design and marketing people. Most of what I get sent is written for the wrong reader. This is the frame I would use if I were looking today.</p>
-    <div class="who"><img src="jose.jpg" alt="" width="56" height="56"><div><b>Jose Platero</b><span>Director of Product, Design &amp; MarTech. I read applications every week.</span></div></div>
-    <p class="hero-cta"><a class="btn" href="#paths">Pick a way in</a></p>
+      <span class="eyebrow">Job OS · A Workshop In January</span>
+      <h1>Run your job search like a product.</h1>
+      <p class="s-sub">One morning, five people. You leave with <b>an AI job search system</b> running on your own laptop, pointed at your real targets.</p>
+      <div class="seats"><a class="seat" href="https://luma.com/743dr3f5" rel="noopener" aria-label="Get a seat: Sat Jan 16, Toronto, In person, from 299 dollars CAD"><span class="tk-main"><span class="w">Toronto</span><span class="d">Sat Jan 16</span><span class="m">In person</span><span class="p">$299 <small>CAD</small></span><span class="e">First 2 seats · then $349</span><span class="go">Get a seat <i aria-hidden="true">→</i></span></span><span class="tk-stub" aria-hidden="true"><span class="adm">Admit one · 10 to 2</span><svg class="bar" viewBox="0 0 65 40" preserveAspectRatio="none" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="0" width="1" height="40" fill="var(--ink)"/><rect x="5" y="0" width="3" height="40" fill="var(--ink)"/><rect x="9" y="0" width="1" height="40" fill="var(--ink)"/><rect x="11" y="0" width="2" height="40" fill="var(--ink)"/><rect x="18" y="0" width="1" height="40" fill="var(--ink)"/><rect x="20" y="0" width="2" height="40" fill="var(--ink)"/><rect x="23" y="0" width="3" height="40" fill="var(--ink)"/><rect x="29" y="0" width="2" height="40" fill="var(--ink)"/><rect x="32" y="0" width="3" height="40" fill="var(--ink)"/><rect x="36" y="0" width="1" height="40" fill="var(--ink)"/><rect x="41" y="0" width="3" height="40" fill="var(--ink)"/><rect x="45" y="0" width="1" height="40" fill="var(--ink)"/><rect x="47" y="0" width="2" height="40" fill="var(--ink)"/><rect x="54" y="0" width="1" height="40" fill="var(--ink)"/><rect x="56" y="0" width="2" height="40" fill="var(--ink)"/><rect x="59" y="0" width="3" height="40" fill="var(--ink)"/></svg></span></a><a class="seat" href="https://luma.com/txduhxnz" rel="noopener" aria-label="Get a seat: Sun Jan 17, Online, Live, from 199 dollars CAD"><span class="tk-main"><span class="w">Online</span><span class="d">Sun Jan 17</span><span class="m">Live</span><span class="p">$199 <small>CAD</small></span><span class="e">First 2 seats · then $249</span><span class="go">Get a seat <i aria-hidden="true">→</i></span></span><span class="tk-stub" aria-hidden="true"><span class="adm">Admit one · 10 to 2</span><svg class="bar" viewBox="0 0 65 40" preserveAspectRatio="none" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="0" width="1" height="40" fill="var(--ink)"/><rect x="6" y="0" width="2" height="40" fill="var(--ink)"/><rect x="9" y="0" width="1" height="40" fill="var(--ink)"/><rect x="11" y="0" width="3" height="40" fill="var(--ink)"/><rect x="18" y="0" width="1" height="40" fill="var(--ink)"/><rect x="20" y="0" width="3" height="40" fill="var(--ink)"/><rect x="24" y="0" width="2" height="40" fill="var(--ink)"/><rect x="29" y="0" width="3" height="40" fill="var(--ink)"/><rect x="33" y="0" width="2" height="40" fill="var(--ink)"/><rect x="36" y="0" width="1" height="40" fill="var(--ink)"/><rect x="42" y="0" width="2" height="40" fill="var(--ink)"/><rect x="45" y="0" width="1" height="40" fill="var(--ink)"/><rect x="47" y="0" width="3" height="40" fill="var(--ink)"/><rect x="54" y="0" width="1" height="40" fill="var(--ink)"/><rect x="56" y="0" width="3" height="40" fill="var(--ink)"/><rect x="60" y="0" width="2" height="40" fill="var(--ink)"/></svg></span></a></div><p class="s-fine">10am to 2pm · 5 seats each · sales close Jan 14</p>
     </div>
-    <div class="model" aria-label="The frame, in five lines"><div class="model-row"><span class="n">01</span><h3>You are the product.</h3><p>What you have already solved is what you sell. Your title is only the shelf it sits on.</p></div><div class="model-row"><span class="n">02</span><h3>The hiring team is the user.</h3><p>Write for them, not about you. They read you on a phone, between two meetings.</p></div><div class="model-row"><span class="n">03</span><h3>A job post is the team telling you what they are losing.</h3><p>Read it for the loss first. Then the requirements make sense.</p></div><div class="model-row"><span class="n">04</span><h3>Each interviewer is a different user.</h3><p>One true story. A different weight in each room.</p></div><div class="model-row"><span class="n">05</span><h3>A few people you keep up with, not a blast.</h3><p>Know them properly. Bring them something before you ever ask.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="rule" id="paths">
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">Three Ways In</span>
-      <h2>Read it, run it, or build it with me.</h2>
-      <p>Start where you are. The ideas are free. The system is the same thinking, turned into kits you run on your own laptop. The workshop is one morning where we set it up on your real search.</p>
-    </div>
-    <div class="paths">
-      <a class="path" href="#ideas">
-        <span class="tag">Free · Substack</span>
-        <h3>The Ideas</h3>
-        <p>How the other side reads you. Short posts, written from my seat. Read them first. If they land, the rest will make sense.</p>
-        <span class="go">Read the ideas</span>
-      </a>
-      <a class="path lead" href="system/">
-        <span class="tag">Job OS · 25 kits</span>
-        <h3>The System</h3>
-        <p>Eight stages and a daily loop, from picking targets to the offer call. See every kit at work on one real job post and a made-up candidate.</p>
-        <span class="go">See it work</span>
-      </a>
-      <a class="path" href="workshop/">
-        <span class="tag">Jan 16 · Jan 17</span>
-        <h3>The Workshop</h3>
-        <p>One morning, five people, your own search. Toronto in person on Saturday, or online on Sunday. You leave with the system running.</p>
-        <span class="go">See the dates</span>
-      </a>
+    <div>
+      <div class="term" aria-label="Real output from the Job OS kits, playing one at a time">
+        <div class="term-bar"><i></i><i></i><i></i><span>job-os · real output</span></div>
+        <div class="term-body" id="termBody"></div>
+        <div class="term-foot" id="termFoot"><b></b><b></b><b></b><b></b><b></b><b></b></div>
+      </div>
+      <p class="term-note">Real lines from the kits, run on a real job post with a made-up candidate. Company names blacked out.</p>
     </div>
   </div>
 </section>
 
-<section class="rule" id="ideas">
+<section class="rule">
   <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">The Ideas · Free</span>
-      <h2>Start with how the other side reads you.</h2>
-      <p>Each post takes one line from the frame above and works it through. No signup wall.</p>
+    <div class="head"><span class="eyebrow">You Walk Out With</span><h2>Your search, set up in four hours.</h2></div>
+    <div class="wow" id="wowRow">
+      <div class="wo"><svg class="pix" viewBox="0 0 72 72" width="72" height="72" aria-hidden="true" shape-rendering="crispEdges"><rect x="16" y="0" width="8" height="8" fill="var(--ink)" style="--d:0ms"/><rect x="24" y="0" width="8" height="8" fill="var(--ink)" style="--d:18ms"/><rect x="32" y="0" width="8" height="8" fill="var(--ink)" style="--d:36ms"/><rect x="40" y="0" width="8" height="8" fill="var(--ink)" style="--d:54ms"/><rect x="48" y="0" width="8" height="8" fill="var(--ink)" style="--d:72ms"/><rect x="8" y="8" width="8" height="8" fill="var(--ink)" style="--d:90ms"/><rect x="56" y="8" width="8" height="8" fill="var(--ink)" style="--d:108ms"/><rect x="0" y="16" width="8" height="8" fill="var(--ink)" style="--d:126ms"/><rect x="24" y="16" width="8" height="8" fill="var(--ink)" style="--d:144ms"/><rect x="32" y="16" width="8" height="8" fill="var(--ink)" style="--d:162ms"/><rect x="40" y="16" width="8" height="8" fill="var(--ink)" style="--d:180ms"/><rect x="64" y="16" width="8" height="8" fill="var(--ink)" style="--d:198ms"/><rect x="0" y="24" width="8" height="8" fill="var(--ink)" style="--d:216ms"/><rect x="16" y="24" width="8" height="8" fill="var(--ink)" style="--d:234ms"/><rect x="48" y="24" width="8" height="8" fill="var(--ink)" style="--d:252ms"/><rect x="64" y="24" width="8" height="8" fill="var(--ink)" style="--d:270ms"/><rect x="0" y="32" width="8" height="8" fill="var(--ink)" style="--d:288ms"/><rect x="16" y="32" width="8" height="8" fill="var(--ink)" style="--d:306ms"/><rect x="32" y="32" width="8" height="8" fill="var(--orange)" style="--d:324ms"/><rect x="48" y="32" width="8" height="8" fill="var(--ink)" style="--d:342ms"/><rect x="64" y="32" width="8" height="8" fill="var(--ink)" style="--d:360ms"/><rect x="0" y="40" width="8" height="8" fill="var(--ink)" style="--d:378ms"/><rect x="16" y="40" width="8" height="8" fill="var(--ink)" style="--d:396ms"/><rect x="48" y="40" width="8" height="8" fill="var(--ink)" style="--d:414ms"/><rect x="64" y="40" width="8" height="8" fill="var(--ink)" style="--d:432ms"/><rect x="0" y="48" width="8" height="8" fill="var(--ink)" style="--d:450ms"/><rect x="24" y="48" width="8" height="8" fill="var(--ink)" style="--d:468ms"/><rect x="32" y="48" width="8" height="8" fill="var(--ink)" style="--d:486ms"/><rect x="40" y="48" width="8" height="8" fill="var(--ink)" style="--d:504ms"/><rect x="64" y="48" width="8" height="8" fill="var(--ink)" style="--d:522ms"/><rect x="8" y="56" width="8" height="8" fill="var(--ink)" style="--d:540ms"/><rect x="56" y="56" width="8" height="8" fill="var(--ink)" style="--d:558ms"/><rect x="16" y="64" width="8" height="8" fill="var(--ink)" style="--d:576ms"/><rect x="24" y="64" width="8" height="8" fill="var(--ink)" style="--d:594ms"/><rect x="32" y="64" width="8" height="8" fill="var(--ink)" style="--d:612ms"/><rect x="40" y="64" width="8" height="8" fill="var(--ink)" style="--d:630ms"/><rect x="48" y="64" width="8" height="8" fill="var(--ink)" style="--d:648ms"/></svg><b>5 to 10 targets</b><span>Each with a reason, and the problem you would fix.</span></div>
+      <div class="wo"><svg class="pix" viewBox="0 0 72 72" width="72" height="72" aria-hidden="true" shape-rendering="crispEdges"><rect x="8" y="0" width="8" height="8" fill="var(--ink)" style="--d:0ms"/><rect x="16" y="0" width="8" height="8" fill="var(--ink)" style="--d:18ms"/><rect x="24" y="0" width="8" height="8" fill="var(--ink)" style="--d:36ms"/><rect x="32" y="0" width="8" height="8" fill="var(--ink)" style="--d:54ms"/><rect x="40" y="0" width="8" height="8" fill="var(--ink)" style="--d:72ms"/><rect x="48" y="0" width="8" height="8" fill="var(--ink)" style="--d:90ms"/><rect x="56" y="0" width="8" height="8" fill="var(--ink)" style="--d:108ms"/><rect x="8" y="8" width="8" height="8" fill="var(--ink)" style="--d:126ms"/><rect x="56" y="8" width="8" height="8" fill="var(--ink)" style="--d:144ms"/><rect x="8" y="16" width="8" height="8" fill="var(--ink)" style="--d:162ms"/><rect x="24" y="16" width="8" height="8" fill="var(--orange)" style="--d:180ms"/><rect x="32" y="16" width="8" height="8" fill="var(--orange)" style="--d:198ms"/><rect x="40" y="16" width="8" height="8" fill="var(--orange)" style="--d:216ms"/><rect x="56" y="16" width="8" height="8" fill="var(--ink)" style="--d:234ms"/><rect x="8" y="24" width="8" height="8" fill="var(--ink)" style="--d:252ms"/><rect x="56" y="24" width="8" height="8" fill="var(--ink)" style="--d:270ms"/><rect x="8" y="32" width="8" height="8" fill="var(--ink)" style="--d:288ms"/><rect x="24" y="32" width="8" height="8" fill="var(--ink)" style="--d:306ms"/><rect x="32" y="32" width="8" height="8" fill="var(--ink)" style="--d:324ms"/><rect x="40" y="32" width="8" height="8" fill="var(--ink)" style="--d:342ms"/><rect x="56" y="32" width="8" height="8" fill="var(--ink)" style="--d:360ms"/><rect x="8" y="40" width="8" height="8" fill="var(--ink)" style="--d:378ms"/><rect x="56" y="40" width="8" height="8" fill="var(--ink)" style="--d:396ms"/><rect x="8" y="48" width="8" height="8" fill="var(--ink)" style="--d:414ms"/><rect x="24" y="48" width="8" height="8" fill="var(--ink)" style="--d:432ms"/><rect x="32" y="48" width="8" height="8" fill="var(--ink)" style="--d:450ms"/><rect x="40" y="48" width="8" height="8" fill="var(--ink)" style="--d:468ms"/><rect x="56" y="48" width="8" height="8" fill="var(--ink)" style="--d:486ms"/><rect x="8" y="56" width="8" height="8" fill="var(--ink)" style="--d:504ms"/><rect x="56" y="56" width="8" height="8" fill="var(--ink)" style="--d:522ms"/><rect x="8" y="64" width="8" height="8" fill="var(--ink)" style="--d:540ms"/><rect x="16" y="64" width="8" height="8" fill="var(--ink)" style="--d:558ms"/><rect x="24" y="64" width="8" height="8" fill="var(--ink)" style="--d:576ms"/><rect x="32" y="64" width="8" height="8" fill="var(--ink)" style="--d:594ms"/><rect x="40" y="64" width="8" height="8" fill="var(--ink)" style="--d:612ms"/><rect x="48" y="64" width="8" height="8" fill="var(--ink)" style="--d:630ms"/><rect x="56" y="64" width="8" height="8" fill="var(--ink)" style="--d:648ms"/></svg><b>Your resume, read</b><span>The way a hiring manager reads it. Rewrite started.</span></div>
+      <div class="wo"><svg class="pix" viewBox="0 0 88 48" width="88" height="48" aria-hidden="true" shape-rendering="crispEdges"><rect x="8" y="8" width="8" height="8" fill="var(--ink)" style="--d:0ms"/><rect x="40" y="8" width="8" height="8" fill="var(--orange)" style="--d:18ms"/><rect x="72" y="8" width="8" height="8" fill="var(--ink)" style="--d:36ms"/><rect x="0" y="24" width="8" height="8" fill="var(--ink)" style="--d:54ms"/><rect x="8" y="24" width="8" height="8" fill="var(--ink)" style="--d:72ms"/><rect x="16" y="24" width="8" height="8" fill="var(--ink)" style="--d:90ms"/><rect x="32" y="24" width="8" height="8" fill="var(--orange)" style="--d:108ms"/><rect x="40" y="24" width="8" height="8" fill="var(--orange)" style="--d:126ms"/><rect x="48" y="24" width="8" height="8" fill="var(--orange)" style="--d:144ms"/><rect x="64" y="24" width="8" height="8" fill="var(--ink)" style="--d:162ms"/><rect x="72" y="24" width="8" height="8" fill="var(--ink)" style="--d:180ms"/><rect x="80" y="24" width="8" height="8" fill="var(--ink)" style="--d:198ms"/><rect x="0" y="32" width="8" height="8" fill="var(--ink)" style="--d:216ms"/><rect x="8" y="32" width="8" height="8" fill="var(--ink)" style="--d:234ms"/><rect x="16" y="32" width="8" height="8" fill="var(--ink)" style="--d:252ms"/><rect x="32" y="32" width="8" height="8" fill="var(--orange)" style="--d:270ms"/><rect x="40" y="32" width="8" height="8" fill="var(--orange)" style="--d:288ms"/><rect x="48" y="32" width="8" height="8" fill="var(--orange)" style="--d:306ms"/><rect x="64" y="32" width="8" height="8" fill="var(--ink)" style="--d:324ms"/><rect x="72" y="32" width="8" height="8" fill="var(--ink)" style="--d:342ms"/><rect x="80" y="32" width="8" height="8" fill="var(--ink)" style="--d:360ms"/><rect x="0" y="40" width="8" height="8" fill="var(--ink)" style="--d:378ms"/><rect x="8" y="40" width="8" height="8" fill="var(--ink)" style="--d:396ms"/><rect x="16" y="40" width="8" height="8" fill="var(--ink)" style="--d:414ms"/><rect x="32" y="40" width="8" height="8" fill="var(--orange)" style="--d:432ms"/><rect x="40" y="40" width="8" height="8" fill="var(--orange)" style="--d:450ms"/><rect x="48" y="40" width="8" height="8" fill="var(--orange)" style="--d:468ms"/><rect x="64" y="40" width="8" height="8" fill="var(--ink)" style="--d:486ms"/><rect x="72" y="40" width="8" height="8" fill="var(--ink)" style="--d:504ms"/><rect x="80" y="40" width="8" height="8" fill="var(--ink)" style="--d:522ms"/></svg><b>Three people</b><span>You already know. A first note to each, about them.</span></div>
+      <div class="wo"><svg class="pix" viewBox="0 0 72 72" width="72" height="72" aria-hidden="true" shape-rendering="crispEdges"><rect x="24" y="0" width="8" height="8" fill="var(--orange)" style="--d:0ms"/><rect x="32" y="0" width="8" height="8" fill="var(--orange)" style="--d:18ms"/><rect x="40" y="0" width="8" height="8" fill="var(--orange)" style="--d:36ms"/><rect x="8" y="8" width="8" height="8" fill="var(--ink)" style="--d:54ms"/><rect x="16" y="8" width="8" height="8" fill="var(--ink)" style="--d:72ms"/><rect x="24" y="8" width="8" height="8" fill="var(--ink)" style="--d:90ms"/><rect x="32" y="8" width="8" height="8" fill="var(--ink)" style="--d:108ms"/><rect x="40" y="8" width="8" height="8" fill="var(--ink)" style="--d:126ms"/><rect x="48" y="8" width="8" height="8" fill="var(--ink)" style="--d:144ms"/><rect x="56" y="8" width="8" height="8" fill="var(--ink)" style="--d:162ms"/><rect x="8" y="16" width="8" height="8" fill="var(--ink)" style="--d:180ms"/><rect x="56" y="16" width="8" height="8" fill="var(--ink)" style="--d:198ms"/><rect x="8" y="24" width="8" height="8" fill="var(--ink)" style="--d:216ms"/><rect x="16" y="24" width="8" height="8" fill="var(--orange)" style="--d:234ms"/><rect x="32" y="24" width="8" height="8" fill="var(--ink)" style="--d:252ms"/><rect x="40" y="24" width="8" height="8" fill="var(--ink)" style="--d:270ms"/><rect x="56" y="24" width="8" height="8" fill="var(--ink)" style="--d:288ms"/><rect x="8" y="32" width="8" height="8" fill="var(--ink)" style="--d:306ms"/><rect x="56" y="32" width="8" height="8" fill="var(--ink)" style="--d:324ms"/><rect x="8" y="40" width="8" height="8" fill="var(--ink)" style="--d:342ms"/><rect x="16" y="40" width="8" height="8" fill="var(--orange)" style="--d:360ms"/><rect x="32" y="40" width="8" height="8" fill="var(--ink)" style="--d:378ms"/><rect x="40" y="40" width="8" height="8" fill="var(--ink)" style="--d:396ms"/><rect x="56" y="40" width="8" height="8" fill="var(--ink)" style="--d:414ms"/><rect x="8" y="48" width="8" height="8" fill="var(--ink)" style="--d:432ms"/><rect x="56" y="48" width="8" height="8" fill="var(--ink)" style="--d:450ms"/><rect x="8" y="56" width="8" height="8" fill="var(--ink)" style="--d:468ms"/><rect x="16" y="56" width="8" height="8" fill="var(--orange)" style="--d:486ms"/><rect x="32" y="56" width="8" height="8" fill="var(--ink)" style="--d:504ms"/><rect x="40" y="56" width="8" height="8" fill="var(--ink)" style="--d:522ms"/><rect x="56" y="56" width="8" height="8" fill="var(--ink)" style="--d:540ms"/><rect x="8" y="64" width="8" height="8" fill="var(--ink)" style="--d:558ms"/><rect x="16" y="64" width="8" height="8" fill="var(--ink)" style="--d:576ms"/><rect x="24" y="64" width="8" height="8" fill="var(--ink)" style="--d:594ms"/><rect x="32" y="64" width="8" height="8" fill="var(--ink)" style="--d:612ms"/><rect x="40" y="64" width="8" height="8" fill="var(--ink)" style="--d:630ms"/><rect x="48" y="64" width="8" height="8" fill="var(--ink)" style="--d:648ms"/><rect x="56" y="64" width="8" height="8" fill="var(--ink)" style="--d:666ms"/></svg><b>A prep sheet</b><span>For your next interview, round by round.</span></div>
     </div>
-    <div class="ideas-list">
-      <article class="idea">
-        <span class="meta">Lines 01 to 04 · Dec 18, 2026</span>
-        <h3>You are the product. The interviewer is your user.</h3>
-        <p>How to read a job post as a loss report, and prep each interview round like user research.</p>
-        <a class="arrow" href="https://loopsandletters.substack.com/p/you-are-the-product-the-interviewer" rel="noopener">Read it free ↗</a>
-      </article>
-      <article class="idea">
-        <span class="meta">The reader · Aug 10, 2026</span>
-        <h3>I'm the person who never wrote back.</h3>
-        <p>Why strong people hear nothing back, from the person who reads the pile.</p>
-        <a class="arrow" href="https://loopsandletters.substack.com/p/im-the-person-who-never-wrote-back" rel="noopener">Read it free ↗</a>
-      </article>
-      <article class="idea soon">
-        <span class="meta">Line 05 · Coming soon</span>
-        <h3>Networking is a warm circle, not a blast.</h3>
-        <p>Go deep with a few people you already know, and bring them something before you ask.</p>
-      </article>
-      <article class="idea soon">
-        <span class="meta">Line 02 · Coming soon</span>
-        <h3>Write for someone reading on a phone.</h3>
-        <p>If answering you takes them twenty minutes of work, it waits. Then it sinks.</p>
-      </article>
-    </div>
-    <p style="margin-top:28px"><a class="arrow" href="https://loopsandletters.substack.com/subscribe" rel="noopener">Get new posts by email ↗</a></p>
   </div>
 </section>
 
-<section class="dark journey" id="peek">
+<section class="rule ring-sec">
+  <div class="wrap ring-grid">
+    <div>
+      <span class="eyebrow">The System · Job OS</span>
+      <h2 style="font-size:clamp(30px,3.6vw,46px);line-height:1.05">Eight stages. One loop.</h2>
+      <p class="s-sub" style="max-width:34ch">25 kits in one folder, one shared memory. Every morning, one command tells you the next move.</p>
+      <p style="margin-top:22px"><a class="arrow" href="system/">See every stage at work</a></p>
+    </div>
+    <div><svg class="ring" viewBox="-110 -30 740 580" role="img" aria-label="Eight stages around one daily loop: Set Up, Aim, Position, Get Found, Get Answered, Connect, Interviews, Offer. Every morning, /today.">
+  <circle cx="260" cy="260" r="190" class="rtrack"/>
+  <g class="orbit"><circle cx="260" cy="70" r="7" class="rdot"/></g>
+  <rect x="168" y="210" width="184" height="100" class="rcore"/>
+  <text x="260" y="248" text-anchor="middle" class="rcore-k">EVERY MORNING</text>
+  <text x="260" y="284" text-anchor="middle" class="rcore-c">/today</text>
+  <a href="system/#setup" class="rn" style="--i:0"><rect x="244.0" y="54.0" width="32" height="32" class="rbox"/><text x="260.0" y="75.0" text-anchor="middle" class="rnum">01</text><text x="260.0" y="44.0" text-anchor="middle" class="rlab">Set Up</text></a><a href="system/#aim" class="rn" style="--i:1"><rect x="378.4" y="109.6" width="32" height="32" class="rbox"/><text x="394.4" y="130.6" text-anchor="middle" class="rnum">02</text><text x="428.4" y="130.6" text-anchor="start" class="rlab">Aim</text></a><a href="system/#position" class="rn" style="--i:2"><rect x="434.0" y="244.0" width="32" height="32" class="rbox"/><text x="450.0" y="265.0" text-anchor="middle" class="rnum">03</text><text x="484.0" y="265.0" text-anchor="start" class="rlab">Position</text></a><a href="system/#found" class="rn" style="--i:3"><rect x="378.4" y="378.4" width="32" height="32" class="rbox"/><text x="394.4" y="399.4" text-anchor="middle" class="rnum">04</text><text x="428.4" y="399.4" text-anchor="start" class="rlab">Get Found</text></a><a href="system/#answered" class="rn" style="--i:4"><rect x="244.0" y="434.0" width="32" height="32" class="rbox"/><text x="260.0" y="455.0" text-anchor="middle" class="rnum">05</text><text x="260.0" y="486.0" text-anchor="middle" class="rlab">Get Answered</text></a><a href="system/#connect" class="rn" style="--i:5"><rect x="109.6" y="378.4" width="32" height="32" class="rbox"/><text x="125.6" y="399.4" text-anchor="middle" class="rnum">06</text><text x="91.6" y="399.4" text-anchor="end" class="rlab">Connect</text></a><a href="system/#interviews" class="rn" style="--i:6"><rect x="54.0" y="244.0" width="32" height="32" class="rbox"/><text x="70.0" y="265.0" text-anchor="middle" class="rnum">07</text><text x="36.0" y="265.0" text-anchor="end" class="rlab">Interviews</text></a><a href="system/#offer" class="rn" style="--i:7"><rect x="109.6" y="109.6" width="32" height="32" class="rbox"/><text x="125.6" y="130.6" text-anchor="middle" class="rnum">08</text><text x="91.6" y="130.6" text-anchor="end" class="rlab">Offer</text></a>
+</svg></div>
+  </div>
+</section>
+
+<section class="rule">
   <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">Real Output · Not A Mock-Up</span>
-      <h2>One real job post, through the whole system.</h2>
-      <p>A real public post and a made-up candidate. Each step is one line, copied from what the kit wrote. The company name is blacked out.</p>
+    <div class="head"><span class="eyebrow">Real Output · Not Slides</span><h2>What the kits make.</h2></div>
+    <div class="reel">
+      <figure class="frame" style="margin:0"><div class="fb"><i></i><i></i><i></i></div>
+        <div class="win scroll"><img src="system/img/my-job-os.png" alt="A real my-job-os page built by the /launch kit" width="2200" height="3000"></div>
+        <figcaption><code>/launch</code> · your whole system on one page</figcaption></figure>
+      <figure class="frame" style="margin:0"><div class="fb"><i></i><i></i><i></i></div>
+        <div class="win scroll"><img src="system/img/tailor.png" alt="A real tailored resume, each change with its reason" width="1800" height="2500"></div>
+        <figcaption><code>/tailor</code> · every change says why</figcaption></figure>
+      <figure class="frame" style="margin:0"><div class="fb"><i></i><i></i><i></i></div>
+        <div class="win slides"><img src="system/img/carousel-1.png" alt="Carousel slide 1 of 6" width="720" height="900"><img src="system/img/carousel-2.png" alt="Carousel slide 2 of 6" width="720" height="900"><img src="system/img/carousel-3.png" alt="Carousel slide 3 of 6" width="720" height="900"><img src="system/img/carousel-4.png" alt="Carousel slide 4 of 6" width="720" height="900"><img src="system/img/carousel-5.png" alt="Carousel slide 5 of 6" width="720" height="900"><img src="system/img/carousel-6.png" alt="Carousel slide 6 of 6" width="720" height="900"></div>
+        <figcaption><code>/teaser-video</code> · one true story, six slides</figcaption></figure>
+    </div>
+    <p style="margin-top:26px"><a class="arrow" href="system/">See all 25 kits at work</a></p>
+  </div>
+</section>
+
+<section class="rule" id="morning">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">10am To 2pm</span><h2>The morning.</h2></div>
+    <div class="morning" id="morningRow">
+      <div class="mo"><svg class="pix" viewBox="0 0 45 45" width="45" height="45" aria-hidden="true" shape-rendering="crispEdges"><rect x="10" y="0" width="5" height="5" fill="var(--ink)" style="--d:0ms"/><rect x="15" y="0" width="5" height="5" fill="var(--ink)" style="--d:18ms"/><rect x="20" y="0" width="5" height="5" fill="var(--ink)" style="--d:36ms"/><rect x="25" y="0" width="5" height="5" fill="var(--ink)" style="--d:54ms"/><rect x="30" y="0" width="5" height="5" fill="var(--ink)" style="--d:72ms"/><rect x="5" y="5" width="5" height="5" fill="var(--ink)" style="--d:90ms"/><rect x="35" y="5" width="5" height="5" fill="var(--ink)" style="--d:108ms"/><rect x="0" y="10" width="5" height="5" fill="var(--ink)" style="--d:126ms"/><rect x="15" y="10" width="5" height="5" fill="var(--ink)" style="--d:144ms"/><rect x="20" y="10" width="5" height="5" fill="var(--ink)" style="--d:162ms"/><rect x="25" y="10" width="5" height="5" fill="var(--ink)" style="--d:180ms"/><rect x="40" y="10" width="5" height="5" fill="var(--ink)" style="--d:198ms"/><rect x="0" y="15" width="5" height="5" fill="var(--ink)" style="--d:216ms"/><rect x="10" y="15" width="5" height="5" fill="var(--ink)" style="--d:234ms"/><rect x="30" y="15" width="5" height="5" fill="var(--ink)" style="--d:252ms"/><rect x="40" y="15" width="5" height="5" fill="var(--ink)" style="--d:270ms"/><rect x="0" y="20" width="5" height="5" fill="var(--ink)" style="--d:288ms"/><rect x="10" y="20" width="5" height="5" fill="var(--ink)" style="--d:306ms"/><rect x="20" y="20" width="5" height="5" fill="var(--orange)" style="--d:324ms"/><rect x="30" y="20" width="5" height="5" fill="var(--ink)" style="--d:342ms"/><rect x="40" y="20" width="5" height="5" fill="var(--ink)" style="--d:360ms"/><rect x="0" y="25" width="5" height="5" fill="var(--ink)" style="--d:378ms"/><rect x="10" y="25" width="5" height="5" fill="var(--ink)" style="--d:396ms"/><rect x="30" y="25" width="5" height="5" fill="var(--ink)" style="--d:414ms"/><rect x="40" y="25" width="5" height="5" fill="var(--ink)" style="--d:432ms"/><rect x="0" y="30" width="5" height="5" fill="var(--ink)" style="--d:450ms"/><rect x="15" y="30" width="5" height="5" fill="var(--ink)" style="--d:468ms"/><rect x="20" y="30" width="5" height="5" fill="var(--ink)" style="--d:486ms"/><rect x="25" y="30" width="5" height="5" fill="var(--ink)" style="--d:504ms"/><rect x="40" y="30" width="5" height="5" fill="var(--ink)" style="--d:522ms"/><rect x="5" y="35" width="5" height="5" fill="var(--ink)" style="--d:540ms"/><rect x="35" y="35" width="5" height="5" fill="var(--ink)" style="--d:558ms"/><rect x="10" y="40" width="5" height="5" fill="var(--ink)" style="--d:576ms"/><rect x="15" y="40" width="5" height="5" fill="var(--ink)" style="--d:594ms"/><rect x="20" y="40" width="5" height="5" fill="var(--ink)" style="--d:612ms"/><rect x="25" y="40" width="5" height="5" fill="var(--ink)" style="--d:630ms"/><rect x="30" y="40" width="5" height="5" fill="var(--ink)" style="--d:648ms"/></svg><span class="t">01</span><b>Aim</b><span>Pick your targets.</span></div>
+      <div class="mo"><svg class="pix" viewBox="0 0 45 45" width="45" height="45" aria-hidden="true" shape-rendering="crispEdges"><rect x="5" y="0" width="5" height="5" fill="var(--ink)" style="--d:0ms"/><rect x="10" y="0" width="5" height="5" fill="var(--ink)" style="--d:18ms"/><rect x="15" y="0" width="5" height="5" fill="var(--ink)" style="--d:36ms"/><rect x="20" y="0" width="5" height="5" fill="var(--ink)" style="--d:54ms"/><rect x="25" y="0" width="5" height="5" fill="var(--ink)" style="--d:72ms"/><rect x="30" y="0" width="5" height="5" fill="var(--ink)" style="--d:90ms"/><rect x="35" y="0" width="5" height="5" fill="var(--ink)" style="--d:108ms"/><rect x="5" y="5" width="5" height="5" fill="var(--ink)" style="--d:126ms"/><rect x="35" y="5" width="5" height="5" fill="var(--ink)" style="--d:144ms"/><rect x="5" y="10" width="5" height="5" fill="var(--ink)" style="--d:162ms"/><rect x="15" y="10" width="5" height="5" fill="var(--orange)" style="--d:180ms"/><rect x="20" y="10" width="5" height="5" fill="var(--orange)" style="--d:198ms"/><rect x="25" y="10" width="5" height="5" fill="var(--orange)" style="--d:216ms"/><rect x="35" y="10" width="5" height="5" fill="var(--ink)" style="--d:234ms"/><rect x="5" y="15" width="5" height="5" fill="var(--ink)" style="--d:252ms"/><rect x="35" y="15" width="5" height="5" fill="var(--ink)" style="--d:270ms"/><rect x="5" y="20" width="5" height="5" fill="var(--ink)" style="--d:288ms"/><rect x="15" y="20" width="5" height="5" fill="var(--ink)" style="--d:306ms"/><rect x="20" y="20" width="5" height="5" fill="var(--ink)" style="--d:324ms"/><rect x="25" y="20" width="5" height="5" fill="var(--ink)" style="--d:342ms"/><rect x="35" y="20" width="5" height="5" fill="var(--ink)" style="--d:360ms"/><rect x="5" y="25" width="5" height="5" fill="var(--ink)" style="--d:378ms"/><rect x="35" y="25" width="5" height="5" fill="var(--ink)" style="--d:396ms"/><rect x="5" y="30" width="5" height="5" fill="var(--ink)" style="--d:414ms"/><rect x="15" y="30" width="5" height="5" fill="var(--ink)" style="--d:432ms"/><rect x="20" y="30" width="5" height="5" fill="var(--ink)" style="--d:450ms"/><rect x="25" y="30" width="5" height="5" fill="var(--ink)" style="--d:468ms"/><rect x="35" y="30" width="5" height="5" fill="var(--ink)" style="--d:486ms"/><rect x="5" y="35" width="5" height="5" fill="var(--ink)" style="--d:504ms"/><rect x="35" y="35" width="5" height="5" fill="var(--ink)" style="--d:522ms"/><rect x="5" y="40" width="5" height="5" fill="var(--ink)" style="--d:540ms"/><rect x="10" y="40" width="5" height="5" fill="var(--ink)" style="--d:558ms"/><rect x="15" y="40" width="5" height="5" fill="var(--ink)" style="--d:576ms"/><rect x="20" y="40" width="5" height="5" fill="var(--ink)" style="--d:594ms"/><rect x="25" y="40" width="5" height="5" fill="var(--ink)" style="--d:612ms"/><rect x="30" y="40" width="5" height="5" fill="var(--ink)" style="--d:630ms"/><rect x="35" y="40" width="5" height="5" fill="var(--ink)" style="--d:648ms"/></svg><span class="t">02</span><b>Get Answered</b><span>Fix your resume.</span></div>
+      <div class="mo"><svg class="pix" viewBox="0 0 55 30" width="55" height="30" aria-hidden="true" shape-rendering="crispEdges"><rect x="5" y="5" width="5" height="5" fill="var(--ink)" style="--d:0ms"/><rect x="25" y="5" width="5" height="5" fill="var(--orange)" style="--d:18ms"/><rect x="45" y="5" width="5" height="5" fill="var(--ink)" style="--d:36ms"/><rect x="0" y="15" width="5" height="5" fill="var(--ink)" style="--d:54ms"/><rect x="5" y="15" width="5" height="5" fill="var(--ink)" style="--d:72ms"/><rect x="10" y="15" width="5" height="5" fill="var(--ink)" style="--d:90ms"/><rect x="20" y="15" width="5" height="5" fill="var(--orange)" style="--d:108ms"/><rect x="25" y="15" width="5" height="5" fill="var(--orange)" style="--d:126ms"/><rect x="30" y="15" width="5" height="5" fill="var(--orange)" style="--d:144ms"/><rect x="40" y="15" width="5" height="5" fill="var(--ink)" style="--d:162ms"/><rect x="45" y="15" width="5" height="5" fill="var(--ink)" style="--d:180ms"/><rect x="50" y="15" width="5" height="5" fill="var(--ink)" style="--d:198ms"/><rect x="0" y="20" width="5" height="5" fill="var(--ink)" style="--d:216ms"/><rect x="5" y="20" width="5" height="5" fill="var(--ink)" style="--d:234ms"/><rect x="10" y="20" width="5" height="5" fill="var(--ink)" style="--d:252ms"/><rect x="20" y="20" width="5" height="5" fill="var(--orange)" style="--d:270ms"/><rect x="25" y="20" width="5" height="5" fill="var(--orange)" style="--d:288ms"/><rect x="30" y="20" width="5" height="5" fill="var(--orange)" style="--d:306ms"/><rect x="40" y="20" width="5" height="5" fill="var(--ink)" style="--d:324ms"/><rect x="45" y="20" width="5" height="5" fill="var(--ink)" style="--d:342ms"/><rect x="50" y="20" width="5" height="5" fill="var(--ink)" style="--d:360ms"/><rect x="0" y="25" width="5" height="5" fill="var(--ink)" style="--d:378ms"/><rect x="5" y="25" width="5" height="5" fill="var(--ink)" style="--d:396ms"/><rect x="10" y="25" width="5" height="5" fill="var(--ink)" style="--d:414ms"/><rect x="20" y="25" width="5" height="5" fill="var(--orange)" style="--d:432ms"/><rect x="25" y="25" width="5" height="5" fill="var(--orange)" style="--d:450ms"/><rect x="30" y="25" width="5" height="5" fill="var(--orange)" style="--d:468ms"/><rect x="40" y="25" width="5" height="5" fill="var(--ink)" style="--d:486ms"/><rect x="45" y="25" width="5" height="5" fill="var(--ink)" style="--d:504ms"/><rect x="50" y="25" width="5" height="5" fill="var(--ink)" style="--d:522ms"/></svg><span class="t">03</span><b>Connect</b><span>Three people, three notes.</span></div>
+      <div class="mo"><svg class="pix" viewBox="0 0 45 45" width="45" height="45" aria-hidden="true" shape-rendering="crispEdges"><rect x="15" y="0" width="5" height="5" fill="var(--orange)" style="--d:0ms"/><rect x="20" y="0" width="5" height="5" fill="var(--orange)" style="--d:18ms"/><rect x="25" y="0" width="5" height="5" fill="var(--orange)" style="--d:36ms"/><rect x="5" y="5" width="5" height="5" fill="var(--ink)" style="--d:54ms"/><rect x="10" y="5" width="5" height="5" fill="var(--ink)" style="--d:72ms"/><rect x="15" y="5" width="5" height="5" fill="var(--ink)" style="--d:90ms"/><rect x="20" y="5" width="5" height="5" fill="var(--ink)" style="--d:108ms"/><rect x="25" y="5" width="5" height="5" fill="var(--ink)" style="--d:126ms"/><rect x="30" y="5" width="5" height="5" fill="var(--ink)" style="--d:144ms"/><rect x="35" y="5" width="5" height="5" fill="var(--ink)" style="--d:162ms"/><rect x="5" y="10" width="5" height="5" fill="var(--ink)" style="--d:180ms"/><rect x="35" y="10" width="5" height="5" fill="var(--ink)" style="--d:198ms"/><rect x="5" y="15" width="5" height="5" fill="var(--ink)" style="--d:216ms"/><rect x="10" y="15" width="5" height="5" fill="var(--orange)" style="--d:234ms"/><rect x="20" y="15" width="5" height="5" fill="var(--ink)" style="--d:252ms"/><rect x="25" y="15" width="5" height="5" fill="var(--ink)" style="--d:270ms"/><rect x="35" y="15" width="5" height="5" fill="var(--ink)" style="--d:288ms"/><rect x="5" y="20" width="5" height="5" fill="var(--ink)" style="--d:306ms"/><rect x="35" y="20" width="5" height="5" fill="var(--ink)" style="--d:324ms"/><rect x="5" y="25" width="5" height="5" fill="var(--ink)" style="--d:342ms"/><rect x="10" y="25" width="5" height="5" fill="var(--orange)" style="--d:360ms"/><rect x="20" y="25" width="5" height="5" fill="var(--ink)" style="--d:378ms"/><rect x="25" y="25" width="5" height="5" fill="var(--ink)" style="--d:396ms"/><rect x="35" y="25" width="5" height="5" fill="var(--ink)" style="--d:414ms"/><rect x="5" y="30" width="5" height="5" fill="var(--ink)" style="--d:432ms"/><rect x="35" y="30" width="5" height="5" fill="var(--ink)" style="--d:450ms"/><rect x="5" y="35" width="5" height="5" fill="var(--ink)" style="--d:468ms"/><rect x="10" y="35" width="5" height="5" fill="var(--orange)" style="--d:486ms"/><rect x="20" y="35" width="5" height="5" fill="var(--ink)" style="--d:504ms"/><rect x="25" y="35" width="5" height="5" fill="var(--ink)" style="--d:522ms"/><rect x="35" y="35" width="5" height="5" fill="var(--ink)" style="--d:540ms"/><rect x="5" y="40" width="5" height="5" fill="var(--ink)" style="--d:558ms"/><rect x="10" y="40" width="5" height="5" fill="var(--ink)" style="--d:576ms"/><rect x="15" y="40" width="5" height="5" fill="var(--ink)" style="--d:594ms"/><rect x="20" y="40" width="5" height="5" fill="var(--ink)" style="--d:612ms"/><rect x="25" y="40" width="5" height="5" fill="var(--ink)" style="--d:630ms"/><rect x="30" y="40" width="5" height="5" fill="var(--ink)" style="--d:648ms"/><rect x="35" y="40" width="5" height="5" fill="var(--ink)" style="--d:666ms"/></svg><span class="t">04</span><b>Interviews</b><span>Prep one real round.</span></div>
+      <div class="mo"><svg class="pix" viewBox="0 0 45 30" width="45" height="30" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="5" width="5" height="5" fill="var(--ink)" style="--d:0ms"/><rect x="5" y="5" width="5" height="5" fill="var(--ink)" style="--d:18ms"/><rect x="5" y="10" width="5" height="5" fill="var(--ink)" style="--d:36ms"/><rect x="10" y="10" width="5" height="5" fill="var(--ink)" style="--d:54ms"/><rect x="10" y="15" width="5" height="5" fill="var(--ink)" style="--d:72ms"/><rect x="15" y="15" width="5" height="5" fill="var(--ink)" style="--d:90ms"/><rect x="5" y="20" width="5" height="5" fill="var(--ink)" style="--d:108ms"/><rect x="10" y="20" width="5" height="5" fill="var(--ink)" style="--d:126ms"/><rect x="0" y="25" width="5" height="5" fill="var(--ink)" style="--d:144ms"/><rect x="5" y="25" width="5" height="5" fill="var(--ink)" style="--d:162ms"/><rect x="20" y="25" width="5" height="5" fill="var(--orange)" style="--d:180ms"/><rect x="25" y="25" width="5" height="5" fill="var(--orange)" style="--d:198ms"/><rect x="30" y="25" width="5" height="5" fill="var(--orange)" style="--d:216ms"/><rect x="35" y="25" width="5" height="5" fill="var(--orange)" style="--d:234ms"/><rect x="40" y="25" width="5" height="5" fill="var(--orange)" style="--d:252ms"/></svg><span class="t">05</span><b>Launch</b><span>Your system, running.</span></div>
     </div>
   </div>
-  <div class="jtrack" role="list"><a class="jstep" href="system/#aim"><span class="jn">01</span><code>/aim</code><span class="jq">Rank: 1 of 7. Skill 5, Market 5, Pull 5</span></a><a class="jstep" href="system/#interviews"><span class="jn">02</span><code>/dossier</code><span class="jq">Auditors will not rely on AI output they cannot defend. STRONG</span></a><a class="jstep" href="system/#answered"><span class="jn">03</span><code>/decode</code><span class="jq">The job in one sentence: be the auditor inside the product team, so the AI that audit firms build on this platform holds up in an audit file.</span></a><a class="jstep" href="system/#answered"><span class="jn">04</span><code>/match</code><span class="jq">Verdict: worth it, because the record shows a direct fit on two of the top three pains …</span></a><a class="jstep" href="system/#answered"><span class="jn">05</span><code>/tailor</code><span class="jq">Worth tailoring. The top three signals are strong matches, and the biggest gap, partners, is one you can name first.</span></a><a class="jstep" href="system/#connect"><span class="jn">06</span><code>/coffee</code><span class="jq">From a partner's seat, what makes you trust an audit software company?</span></a><a class="jstep" href="system/#interviews"><span class="jn">07</span><code>/chemistry</code><span class="jq">The one habit to fix: Say the result first, in the record's exact words, before any context.</span></a><a class="jstep" href="system/#interviews"><span class="jn">08</span><code>/prep</code><span class="jq">The real goal of this round: show you can tell an auditor's request from an auditor's need …</span></a><a class="jstep" href="system/#interviews"><span class="jn">09</span><code>/case</code><span class="jq">She named that second number herself in step 4. It was the guardrail all along.</span></a><a class="jstep" href="system/#offer"><span class="jn">10</span><code>/offer</code><span class="jq">… I am asking for a base salary of CAD 128,000.</span></a></div>
-  <div class="wrap"><p style="margin-top:22px"><a class="btn" href="system/">See every stage</a></p></div>
+</section>
+
+<section class="rule" id="seats">
+  <div class="wrap s-close">
+    <div>
+      <span class="eyebrow">Two Mornings · Five Seats Each</span>
+      <h2 style="font-size:clamp(30px,3.6vw,44px)">Pick your morning.</h2>
+      <div class="seats" style="max-width:600px"><a class="seat" href="https://luma.com/743dr3f5" rel="noopener" aria-label="Get a seat: Sat Jan 16, Toronto, In person, from 299 dollars CAD"><span class="tk-main"><span class="w">Toronto</span><span class="d">Sat Jan 16</span><span class="m">In person</span><span class="p">$299 <small>CAD</small></span><span class="e">First 2 seats · then $349</span><span class="go">Get a seat <i aria-hidden="true">→</i></span></span><span class="tk-stub" aria-hidden="true"><span class="adm">Admit one · 10 to 2</span><svg class="bar" viewBox="0 0 65 40" preserveAspectRatio="none" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="0" width="1" height="40" fill="var(--ink)"/><rect x="5" y="0" width="3" height="40" fill="var(--ink)"/><rect x="9" y="0" width="1" height="40" fill="var(--ink)"/><rect x="11" y="0" width="2" height="40" fill="var(--ink)"/><rect x="18" y="0" width="1" height="40" fill="var(--ink)"/><rect x="20" y="0" width="2" height="40" fill="var(--ink)"/><rect x="23" y="0" width="3" height="40" fill="var(--ink)"/><rect x="29" y="0" width="2" height="40" fill="var(--ink)"/><rect x="32" y="0" width="3" height="40" fill="var(--ink)"/><rect x="36" y="0" width="1" height="40" fill="var(--ink)"/><rect x="41" y="0" width="3" height="40" fill="var(--ink)"/><rect x="45" y="0" width="1" height="40" fill="var(--ink)"/><rect x="47" y="0" width="2" height="40" fill="var(--ink)"/><rect x="54" y="0" width="1" height="40" fill="var(--ink)"/><rect x="56" y="0" width="2" height="40" fill="var(--ink)"/><rect x="59" y="0" width="3" height="40" fill="var(--ink)"/></svg></span></a><a class="seat" href="https://luma.com/txduhxnz" rel="noopener" aria-label="Get a seat: Sun Jan 17, Online, Live, from 199 dollars CAD"><span class="tk-main"><span class="w">Online</span><span class="d">Sun Jan 17</span><span class="m">Live</span><span class="p">$199 <small>CAD</small></span><span class="e">First 2 seats · then $249</span><span class="go">Get a seat <i aria-hidden="true">→</i></span></span><span class="tk-stub" aria-hidden="true"><span class="adm">Admit one · 10 to 2</span><svg class="bar" viewBox="0 0 65 40" preserveAspectRatio="none" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="0" width="1" height="40" fill="var(--ink)"/><rect x="6" y="0" width="2" height="40" fill="var(--ink)"/><rect x="9" y="0" width="1" height="40" fill="var(--ink)"/><rect x="11" y="0" width="3" height="40" fill="var(--ink)"/><rect x="18" y="0" width="1" height="40" fill="var(--ink)"/><rect x="20" y="0" width="3" height="40" fill="var(--ink)"/><rect x="24" y="0" width="2" height="40" fill="var(--ink)"/><rect x="29" y="0" width="3" height="40" fill="var(--ink)"/><rect x="33" y="0" width="2" height="40" fill="var(--ink)"/><rect x="36" y="0" width="1" height="40" fill="var(--ink)"/><rect x="42" y="0" width="2" height="40" fill="var(--ink)"/><rect x="45" y="0" width="1" height="40" fill="var(--ink)"/><rect x="47" y="0" width="3" height="40" fill="var(--ink)"/><rect x="54" y="0" width="1" height="40" fill="var(--ink)"/><rect x="56" y="0" width="3" height="40" fill="var(--ink)"/><rect x="60" y="0" width="2" height="40" fill="var(--ink)"/></svg></span></a></div>
+      <p class="term-note">You need a laptop and a paid Claude plan, about $20 USD a month. No code.</p>
+    </div>
+    <div class="me">
+      <img src="jose.jpg" alt="Jose Platero" width="76" height="76">
+      <p><b>Jose Platero.</b> I hire product, design and marketing people, and I read applications every week. Not sure it fits? <a href="https://www.linkedin.com/in/joseplatero" rel="noopener">Message me and we'll do 15 minutes first.</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="rule faq" id="faq">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Questions</span></div>
+    <details><summary>Who is it for?</summary><div class="ans">Anyone job hunting. Switching careers, coming back, a first job, or trained somewhere else.</div></details>
+    <details><summary>Will it get me a job?</summary><div class="ans">No one can promise that. You leave with the system built. The job comes from running it in the weeks after.</div></details>
+    <details><summary>Do I need to code?</summary><div class="ans">No. If you can write an email, you can run it. I send a setup guide when you register.</div></details>
+    <p class="quiet-links" style="margin-top:28px"><a class="arrow" href="https://loopsandletters.substack.com/p/you-are-the-product-the-interviewer" rel="noopener">Read the free idea first ↗</a> <a class="arrow" href="https://loopsandletters.substack.com/p/im-the-person-who-never-wrote-back" rel="noopener">Why you hear nothing back ↗</a></p>
+  </div>
 </section>
 
 <script>
-/* Old /build anchors moved to their own pages. Send old links there. */
 (() => {
-  const moved = {"#price": "workshop/#dates", "#agenda": "workshop/#agenda", "#faq": "workshop/#faq",
-    "#room": "workshop/", "#outcomes": "workshop/", "#cta": "workshop/#dates", "#interviews": "system/#interviews",
-    "#kits": "system/#box", "#machine": "system/#answered", "#founder": "#about"};
-  const to = moved[location.hash];
-  if (to) location.replace(to);
+  const moved = {"#price": "#seats", "#dates": "#seats", "#cta": "#seats", "#room": "#seats", "#outcomes": "#seats", "#founder": "#seats",
+    "#agenda": "#morning", "#kits": "system/#box", "#interviews": "system/#interviews", "#machine": "system/#answered"};
+  if (moved[location.hash]) location.replace(moved[location.hash]);
+})();
+(() => {
+  const beats = [{"cmd": "/aim", "lines": ["Rank: 1 of 7. Skill 5, Market 5, Pull 5", "First move: Apply to Product Manager, Assurance Platform on <span class=\"x\" aria-label=\"company hidden\">XXXXXXXXXX</span> own board by Tuesday, December 22."]}, {"cmd": "/decode", "lines": ["The job in one sentence:", "be the auditor inside the product team, so the AI that audit firms build on this platform holds up in an audit file."]}, {"cmd": "/tailor", "lines": ["moved up to first because signal 1:", "'help define what AI-assisted audit should look like, what makes sense methodologically'. Same words."]}, {"cmd": "/chemistry practice", "lines": ["Bent fact, so the whole answer scores 0.", "The one habit to fix: Say the result first, in the record's exact words, before any context."]}, {"cmd": "/offer", "lines": ["The equity has no number at all, so it cannot be counted and needs a question before anything else."]}, {"cmd": "/today", "lines": ["Do this first: /circle draft Priya", "You owe her a short write-up on the human review step, promised in 2026-10."]}];
+  const body = document.getElementById('termBody');
+  const bars = [...document.querySelectorAll('#termFoot b')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const block = (b) => {
+    const d = document.createElement('div'); d.className = 'blk';
+    d.innerHTML = '<div class="cmd"></div>' + b.lines.map(l => '<p class="ln">' + l + '</p>').join('');
+    body.appendChild(d);
+    const all = body.querySelectorAll('.blk');
+    all.forEach((x, j) => x.classList.toggle('old', j < all.length - 1));
+    if (all.length > 2) all[0].remove();
+    return d;
+  };
+  const mark = i => bars.forEach((x, j) => x.classList.toggle('on', j <= i));
+  if (still) {
+    [0, 1].forEach(i => { const d = block(beats[i]); d.querySelector('.cmd').textContent = beats[i].cmd; d.querySelectorAll('.ln').forEach(l => l.classList.add('on')); });
+    mark(1); return;
+  }
+  (async () => {
+    for (let i = 0; ; i = (i + 1) % beats.length) {
+      const b = beats[i]; const d = block(b); mark(i);
+      const cmd = d.querySelector('.cmd'); const caret = document.createElement('span'); caret.className = 'caret';
+      for (let k = 1; k <= b.cmd.length; k++) { cmd.textContent = b.cmd.slice(0, k); cmd.appendChild(caret); await wait(70); }
+      await wait(400); caret.remove();
+      for (const ln of d.querySelectorAll('.ln')) { ln.classList.add('on'); await wait(900); }
+      await wait(3400);
+    }
+  })();
+  const wow = document.getElementById('wowRow');
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { wow.classList.add('seen'); o.disconnect(); } }), {threshold: .3}).observe(wow);
+  const row = document.getElementById('morningRow');
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { row.classList.add('seen'); o.disconnect(); } }), {threshold: .4}).observe(row);
 })();
 </script>
-<section class="rule" id="about">
-  <div class="wrap about">
-    <img src="jose.jpg" alt="Jose Platero" width="798" height="1200">
-    <div>
-      <span class="eyebrow">Who Is Writing This</span>
-      <h2>Hi, I'm Jose. I sit on the hiring side.</h2>
-      <p>I lead product and design teams, and I read applications every week. Most strong people I pass on are not weak. They are written for the wrong reader.</p>
-      <p>My family came to Canada from El Salvador when I was three. I watched my parents start from zero, so I know what it costs to be good at something in a place that cannot see it yet.</p>
-      <p>This is for anyone job hunting: switching careers, coming back after a break, a first job, or trained somewhere else. The frame is the same. What changes is your proof.</p>
-    </div>
-  </div>
-</section>
 
 </main>
 <footer>

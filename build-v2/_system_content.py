@@ -37,7 +37,7 @@ def outro():
       <h2>One morning to set this up on your own search.</h2>
       <p>Your post, your resume, your people. Five seats in Toronto on Jan 16, five online on Jan 17. Or start free with the ideas.</p>
     </div>
-    <p class="more"><a class="btn" href="../workshop/">See the workshop</a> <a class="btn ghost" href="../#ideas">Read the ideas</a></p>
+    <p class="more"><a class="btn" href="../#seats">Get a seat</a> <a class="btn ghost" href="https://loopsandletters.substack.com/">Read the free ideas</a></p>
   </div>
 </section>"""
 

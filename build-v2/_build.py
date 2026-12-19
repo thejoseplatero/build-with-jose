@@ -310,9 +310,9 @@ footer a{color:var(--ink)}
 def page(path_out, *, title, desc, canonical, current, body, depth):
     up = "../" * depth
     nav = [("/build/", "Home", "home", up or "./"),
-           ("/build/#ideas", "The Ideas", "ideas", (up or "./") + "#ideas"),
+           ("/build/#seats", "The Workshop", "workshop", (up or "./") + "#seats"),
            ("/build/system/", "The System", "system", up + "system/"),
-           ("/build/workshop/", "The Workshop", "workshop", up + "workshop/")]
+           ("substack", "Free Ideas", "ideas", "https://loopsandletters.substack.com/")]
     cur = ' aria-current="page"'
     links = "".join(
         f'<a href="{href}"{cur if key == current else ""}>{label}</a>'
@@ -347,7 +347,7 @@ def page(path_out, *, title, desc, canonical, current, body, depth):
   <div class="wrap top-row">
     <a class="brand" href="{up or './'}" aria-label="Build with Jose home"><span class="brand-mark">{MARK}</span><span>Build with Jose</span></a>
     <nav class="primary" aria-label="Primary">{links}</nav>
-    <a class="btn" href="{up}workshop/#dates">Jan 16 · Jan 17</a>
+    <a class="btn" href="{up or './'}#seats">Get A Seat</a>
   </div>
 </header>
 <main id="main">
@@ -632,9 +632,23 @@ def workshop():
                 desc="One morning on your own job search with Jose. Sat Jan 16 in Toronto or Sun Jan 17 online, 10am to 2pm, five seats each.",
                 canonical="https://joseplatero.com/build/workshop/", current="workshop", body=body, depth=1)
 
+def workshop_redirect():
+    """The workshop is the front door now. Keep the old URL working."""
+    out = HERE / "workshop" / "index.html"
+    out.write_text('''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Job OS workshop</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="https://joseplatero.com/build/">
+<meta http-equiv="refresh" content="0; url=../#seats">
+<script>location.replace('../' + ({'#agenda':'#morning','#faq':'#faq'}[location.hash] || '#seats'));</script>
+</head><body><p><a href="../#seats">The workshop dates are on the Build page.</a></p></body></html>
+''')
+    return out
+
 if __name__ == "__main__":
     import importlib.util, sys
-    for f in (front(), workshop()):
+    import _front
+    CSS += _front.CSS
+    for f in (_front.front(page), workshop_redirect()):
         print("wrote", f.relative_to(ROOT))
     sp = HERE / "_system.py"
     if sp.exists():
