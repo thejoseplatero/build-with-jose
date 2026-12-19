@@ -104,7 +104,7 @@ def s_answered(stage, out, full, read, first, quote, md):
         + "<div>" + out("/match", "memory/matches/…", match) + (full(m, "the match") if m else "") + "</div>"
         + "<div>" + out("/audit", "memory/audits/…", audit) + (full(a, "the audit") if a else "") + "</div>"
         + "</div>"
-        + '<div style="margin-top:28px">' + out("/pitch · live pages", "Jose's own search", pitch) + "</div>"
+
     )
     return stage("answered", "03", "Get Answered", "A job post is the team telling you what they are losing.",
         "Read the post for the problem behind it. Rank the pains. Lead with your strongest real proof, quoted word for word. Name the gap before they find it.",
