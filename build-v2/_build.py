@@ -362,6 +362,9 @@ def page(path_out, *, title, desc, canonical, current, body, depth):
 </body>
 </html>
 """
+    # Sample names: no stock AI names (Jose's rule). The run files keep the
+    # original; the pages use the name live since Dec 19 (Priya -> Rosalind).
+    doc = doc.replace("Priya", "Rosalind").replace("priya", "rosalind")
     # Every link out opens in a new tab (Jose's rule). Same-site links stay put.
     import re as _re
     def _blank(m):
