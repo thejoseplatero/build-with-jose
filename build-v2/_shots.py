@@ -25,6 +25,7 @@ SHOTS = [
     ("resume/2026-12-18-caseware.html", "tailor.png", 900, 1250, "Northfold"),
     ("resume/2026-12-18-rewrite.html", "rewrite.png", 900, 1250),
     ("/private/tmp/claude-501/s/747101681171/scratchpad/ana/my-job-os.html", "my-job-os.png", 1100, 1500),
+    ("prep/2026-12-18-caseware-hiring-manager.html", "prep.png", 1000, 1400),
 ]
 
 def patterns():

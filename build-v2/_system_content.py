@@ -93,9 +93,9 @@ def s_answered(stage, out, full, read, first, quote, md):
         "<h4>Fix 3 of 3</h4><p>The journal entry guidance is the proof that you shaped how a whole firm audits, not just that you did audits. Right now it sits at the very bottom of the page.</p>"
     )
     pitch = (
-        "<div class='more'><a class='arrow' href='/pointclickcare' rel='noopener'>/pointclickcare ↗</a>"
-        "<a class='arrow' href='/affirm' rel='noopener'>/affirm ↗</a>"
-        "<a class='arrow' href='/thomsonreuters' rel='noopener'>/thomsonreuters ↗</a></div>"
+        "<div class='more'><a class='arrow' href='/pointclickcare' target='_blank' rel='noopener'>/pointclickcare ↗</a>"
+        "<a class='arrow' href='/affirm' target='_blank' rel='noopener'>/affirm ↗</a>"
+        "<a class='arrow' href='/thomsonreuters' target='_blank' rel='noopener'>/thomsonreuters ↗</a></div>"
         "<p class='note'>Pitch pages built with <code>/pitch</code> for Jose's own search, live on this site. Not part of Ana's run.</p>"
     )
     m = first("matches/*.md"); a = first("audits/*.md")

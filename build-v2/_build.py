@@ -362,6 +362,14 @@ def page(path_out, *, title, desc, canonical, current, body, depth):
 </body>
 </html>
 """
+    # Every link out opens in a new tab (Jose's rule). Same-site links stay put.
+    import re as _re
+    def _blank(m):
+        tag = m.group(0)
+        if "target=" in tag: return tag
+        tag = tag.replace(' rel="noopener"', "")
+        return tag[:-1] + ' target="_blank" rel="noopener">'
+    doc = _re.sub(r'<a\b[^>]*\bhref="https?://[^"]*"[^>]*>', _blank, doc)
     out = HERE / path_out
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(doc)
@@ -639,7 +647,7 @@ def workshop_redirect():
 <html lang="en"><head><meta charset="utf-8"><title>Job OS workshop</title>
 <meta name="robots" content="noindex"><link rel="canonical" href="https://joseplatero.com/build/">
 <meta http-equiv="refresh" content="0; url=../#seats">
-<script>location.replace('../' + ({'#agenda':'#morning','#faq':'#faq'}[location.hash] || '#seats'));</script>
+<script>location.replace('../' + ({'#agenda':'#stack','#faq':'#faq'}[location.hash] || '#seats'));</script>
 </head><body><p><a href="../#seats">The workshop dates are on the Build page.</a></p></body></html>
 ''')
     return out

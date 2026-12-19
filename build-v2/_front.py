@@ -85,16 +85,82 @@ def ring():
   {''.join(nodes)}
 </svg>"""
 
+
+# What you walk out with: (step, title, file you keep, still or None, real lines, icon)
+STACK = [
+    ("01 · Aim", "A ranked target list", "memory/target-list.md", "system/img/target-list.png",
+     ["Rank: 1 of 7. Skill 5, Market 5, Pull 5",
+      "MindBridge builds AI that flags unusual journal entries for audit teams, and you wrote your old firm's guidance for testing journal entries before you moved into product."], "target"),
+    ("02 · Get Answered", "Your resume, audited and rewritten", "memory/resume/…-rewrite.md", "system/img/tailor.png",
+     ["Your best result is in bullet 2. Bullet 1 is a task.",
+      "Made human review a required step, because an auditor will ask who approved the explanation."], "resume"),
+    ("03 · Connect", "Three people, three first notes", "memory/warm-circle.md", None,
+     ["Hi Priya, here is the short write-up on the human review step that I promised you at lunch in October. Sorry it took two months.",
+      "Would you have 30 minutes for a video call in January? I would like to hear where your AI policy group landed."], "people"),
+    ("04 · Interviews", "A prep sheet for your next round", "memory/prep/…-hiring-manager.md", "system/img/prep.png",
+     ["The real goal of this round: show you can tell an auditor's request from an auditor's need, and turn it into platform work other teams build on."], "prep"),
+    ("05 · Launch", "Your system, running", "my-job-os.html", "system/img/my-job-os.png",
+     ["Tomorrow, Saturday 2026-12-19, at 7:30 a.m.: open this folder and type /today."], "launch"),
+]
+
+SIZES = {"system/img/target-list.png": (2200, 1800), "system/img/tailor.png": (1800, 2500),
+         "system/img/prep.png": (2000, 2800), "system/img/my-job-os.png": (2200, 3000)}
+
+def stack_tabs():
+    out = []
+    for i, (step, title, keep, img, lines, icon) in enumerate(STACK):
+        out.append(f'<li><button type="button" role="tab" id="st-t{i}" aria-controls="st-p{i}" aria-selected="{"true" if i == 0 else "false"}" class="st-tab{" on" if i == 0 else ""}">'
+                   f'{pixel(icon, 4)}<span class="st-s">{step}</span><span class="st-h">{title}</span><i class="st-bar"></i></button></li>')
+    return "".join(out)
+
+def stack_panels():
+    out = []
+    for i, (step, title, keep, img, lines, icon) in enumerate(STACK):
+        if img:
+            w, h = SIZES[img]
+            vis = f'<div class="st-win"><img src="{img}" alt="{title}: the real file the kit wrote, company names hidden" width="{w}" height="{h}" loading="lazy"></div>'
+        else:
+            vis = ('<div class="st-win st-note"><div class="mail"><span class="mk">Draft for Priya · you send it</span>'
+                   + "".join(f"<p>{quote(l)}</p>" for l in lines) + "</div></div>")
+        ls = "" if not img else "".join(f'<p class="st-ln">{quote(l)}</p>' for l in lines)
+        out.append(f'<div class="st-panel{" on" if i == 0 else ""}" role="tabpanel" id="st-p{i}" aria-labelledby="st-t{i}"{"" if i == 0 else " hidden"}>'
+                   f'{vis}<div class="st-cap">{ls}<p class="st-keep"><span>You keep</span><code>{keep}</code></p></div></div>')
+    return "".join(out)
+
+
+# The reframes. Old belief: Jose's "seven fallacies" (docs/frameworks.md). New: his frame.
+# Each "seen" line is real output from Ana's run where the reframe was applied.
+REFRAMES = [
+    ("Match the title, get the job.", "You are the product. The hiring team is the user.", "/position",
+     "Four years auditing, five building audit readiness software: I know the difference between what an auditor asks for and what they need."),
+    ("More applications, more chances.", "A job post is the team telling you what they are losing.", "/decode",
+     "The job in one sentence: be the auditor inside the product team, so the AI that audit firms build on this platform holds up in an audit file."),
+    ("One great story works in every room.", "Each interviewer is a different user.", "/prep",
+     "What would make them look bad if they hired wrong: INFERENCE. A PM who passes partner and firm requests straight onto the roadmap, or who ships something a regulator or a partner's methodology team rejects."),
+    ("Networking is asking for things.", "A few people you keep up with. Give first.", "/coffee",
+     "No referral ask. If she offers one, thank her and say “only if you feel you know my work well enough”."),
+    ("Silence means no.", "Count actions, not replies.", "/retro",
+     "Total actions: 22 (1 application, 1 match, 1 tailored resume, 3 people added, 1 coffee plan, 1 kept draft, 2 company reads, 1 prep sheet, 2 case files, 1 drill, 1 brief, 7 other pieces)."),
+]
+
+def reframes():
+    out = []
+    for i, (old, new, kit, seen) in enumerate(REFRAMES):
+        out.append(f'<div class="rf" style="--k:{i}"><span class="rf-n">0{i+1}</span>'
+                   f'<p class="rf-old"><span>{old}</span></p><p class="rf-new">{new}</p>'
+                   f'<p class="rf-seen"><code>{kit}</code> {quote(seen)}</p></div>')
+    return "".join(out)
+
 def _beats_json():
     return json.dumps([{"cmd": c, "lines": [quote(l) for l in ls]} for c, ls in BEATS])
 
 CSS = r"""
 /* ---------- sales front door ---------- */
-.s-hero{padding:48px 0 64px}
+.s-hero{padding:38px 0 56px}
 .s-grid{display:grid;grid-template-columns:1fr 1.02fr;gap:52px;align-items:center}
 @media(max-width:980px){.s-grid{grid-template-columns:1fr;gap:36px}}
 .s-hero h1{font-size:clamp(44px,6vw,78px);line-height:.98;letter-spacing:-.025em}
-.s-sub{margin-top:20px;font-size:21px;line-height:1.45;color:var(--ink-soft);max-width:30ch}
+.s-sub{margin-top:18px;font-size:20px;line-height:1.45;color:var(--ink-soft);max-width:34ch}
 .s-sub b{color:var(--ink)}
 .seats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
 @media(max-width:520px){.seats{grid-template-columns:1fr}}
@@ -226,6 +292,89 @@ CSS = r"""
   .seat:hover{transform:none}
 }
 
+/* proof strip */
+.proof{padding:34px 0;border-top:1.5px solid var(--ink);background:var(--surface-low)}
+.proof-row{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media(max-width:900px){.proof-row{grid-template-columns:1fr;gap:22px}}
+.pq{margin:0;border-left:4px solid var(--orange);padding:2px 0 2px 18px;font-family:var(--serif);font-size:19px;line-height:1.4}
+.pq cite{display:block;margin-top:8px;font-style:normal;font-family:var(--sans);font-size:13.5px;color:var(--ink-mute)}
+/* the stack */
+.stack{display:grid;grid-template-columns:330px 1fr;border:var(--border);background:var(--paper);box-shadow:var(--shadow)}
+@media(max-width:900px){.stack{grid-template-columns:1fr}}
+.st-list{list-style:none;margin:0;padding:0;border-right:1.5px solid var(--ink)}
+@media(max-width:900px){.st-list{border-right:0;border-bottom:1.5px solid var(--ink);display:flex;overflow-x:auto}.st-list li{flex:0 0 210px}}
+.st-tab{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center;width:100%;padding:18px 20px;border-bottom:1px solid var(--ink-10);position:relative}
+.st-tab .pix{grid-row:span 2;width:40px;height:30px;margin:0}
+.st-tab .pix rect{opacity:1;transform:none}
+.st-s{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute)}
+.st-h{font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.2}
+.st-tab.on{background:var(--surface-low)}
+.st-tab.on .st-h{color:var(--ink)}
+.st-tab:not(.on) .pix rect[fill="var(--orange)"]{fill:var(--ink-20)}
+.st-tab:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
+.st-bar{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--orange)}
+.st-tab.on .st-bar{animation:fill var(--dwell,6500ms) linear forwards}
+.stack.paused .st-tab.on .st-bar{animation:none;width:100%}
+@keyframes fill{to{width:100%}}
+.st-view{position:relative;min-width:0}
+.st-panel{display:grid;grid-template-rows:auto auto;animation:rise .45s ease}
+.st-panel[hidden]{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.st-win{height:420px;overflow:hidden;border-bottom:1.5px solid var(--ink);background:var(--surface-low)}
+.st-win img{width:100%;height:auto;display:block;animation:pan2 16s ease-in-out infinite alternate}
+@keyframes pan2{0%,10%{transform:translateY(0)}90%,100%{transform:translateY(calc(-100% + 420px))}}
+.st-note{display:grid;place-items:center;padding:26px}
+.mail{background:var(--paper);border:var(--border);box-shadow:var(--shadow);padding:22px 24px;max-width:520px;font-family:var(--serif);font-size:19px;line-height:1.5}
+.mail .mk{display:block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:12px}
+.mail p+p{margin-top:12px}
+.st-cap{padding:18px 22px 20px}
+.st-ln{font-family:var(--serif);font-size:18px;line-height:1.45}
+.st-ln+.st-ln{margin-top:8px}
+.st-keep{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.st-keep span{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--ink-inverse);padding:3px 7px}
+.st-keep code{font-family:var(--mono);font-size:13px}
+@media(max-width:520px){.st-win{height:320px}@keyframes pan2{0%,10%{transform:translateY(0)}90%,100%{transform:translateY(calc(-100% + 320px))}}}
+/* offer box */
+.offer{display:grid;grid-template-columns:1.1fr .9fr;gap:0;border:var(--border);background:var(--paper);box-shadow:var(--shadow-accent)}
+@media(max-width:900px){.offer{grid-template-columns:1fr}}
+.of-l{padding:32px 34px;border-right:1.5px solid var(--ink)}
+@media(max-width:900px){.of-l{border-right:0;border-bottom:1.5px solid var(--ink)}}
+.of-l h2{font-size:clamp(28px,3.2vw,40px);margin-bottom:18px}
+.ticks{list-style:none;margin:0;padding:0}
+.ticks li{position:relative;padding:8px 0 8px 32px;border-top:1px solid var(--ink-10);font-size:16px}
+.ticks li::before{content:"";position:absolute;left:0;top:12px;width:16px;height:16px;background:var(--orange);clip-path:polygon(0 55%,15% 40%,40% 62%,85% 10%,100% 25%,40% 92%)}
+.small-on{margin-top:16px;color:var(--ink-mute);font-size:14.5px}
+.of-r{padding:32px 30px;background:var(--surface-low);display:flex;flex-direction:column;justify-content:center}
+.seats.stackd{grid-template-columns:1fr;margin-top:0}
+.risk{margin-top:18px;font-size:15px;color:var(--ink-soft)}
+.risk b{color:var(--ink)}
+@media (prefers-reduced-motion: reduce){
+  .st-panel{animation:none}.st-win img{animation:none}
+  .st-tab.on .st-bar{animation:none;width:100%}
+}
+
+/* reframes */
+.rfs{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+@media(max-width:1100px){.rfs{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.rfs{grid-template-columns:1fr}}
+.rf{border:1.5px solid var(--ink-inverse);background:var(--char-2);padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px}
+.rf-n{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--ink-inverse-mute)}
+.rf-old{font-size:15px;color:var(--ink-inverse-mute)}
+.rf-old span{background:linear-gradient(var(--orange-on-dark),var(--orange-on-dark)) no-repeat 0 55%/0% 2px;transition:background-size .6s ease;transition-delay:calc(var(--k) * .25s)}
+.rfs.seen .rf-old span{background-size:100% 2px}
+.rf-new{font-family:var(--serif);font-size:21px;line-height:1.2;font-weight:700;color:var(--ink-inverse);opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease;transition-delay:calc(var(--k) * .25s + .5s)}
+.rfs.seen .rf-new{opacity:1;transform:none}
+.rf-seen{margin-top:auto;padding-top:12px;border-top:1px dashed var(--char-line);font-size:13.5px;line-height:1.45;color:var(--ink-inverse-soft)}
+.rf-seen code{display:block;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--accent-text);margin-bottom:4px}
+.rf-seen .x{background:var(--ink-inverse-mute);color:var(--ink-inverse-mute)}
+.arrow.on-dark{color:var(--ink-inverse);border-bottom-color:var(--orange-on-dark)}
+.arrow.on-dark:hover{background:transparent;color:var(--accent-text)}
+.ticks li b{font-weight:700}
+@media (prefers-reduced-motion: reduce){
+  .rf-old span{transition:none;background-size:100% 2px}
+  .rf-new{opacity:1;transform:none;transition:none}
+}
+
 @media (prefers-reduced-motion: reduce){
   .seat{transition:none}.seat:hover{transform:none}
   .term .caret{animation:none}
@@ -254,7 +403,7 @@ def front(page):
     <div>
       <span class="eyebrow">Job OS · A Workshop In January</span>
       <h1>Run your job search like a product.</h1>
-      <p class="s-sub">One morning, five people. You leave with <b>an AI job search system</b> running on your own laptop, pointed at your real targets.</p>
+      <p class="s-sub"><b>Your search, read from the hiring side.</b> Then the system to run it. By 2pm: targets ranked, resume rewritten, three first notes, a prep sheet.</p>
       {seats_html}
     </div>
     <div>
@@ -268,15 +417,30 @@ def front(page):
   </div>
 </section>
 
-<section class="rule">
+<section class="proof">
+  <div class="wrap proof-row">
+    <div class="me"><img src="jose.jpg" alt="Jose Platero" width="76" height="76"><p><b>Jose Platero.</b> I hire product, design and marketing people. I read applications every week. This is how I would run a search today.</p></div>
+    <blockquote class="pq">“Networking is about relationships, not transactions: the ROI shows up later, not immediately.” <cite>Leah · Product Designer</cite></blockquote>
+  </div>
+</section>
+
+<section class="rule" id="stack">
   <div class="wrap">
-    <div class="head"><span class="eyebrow">You Walk Out With</span><h2>Your search, set up in four hours.</h2></div>
-    <div class="wow" id="wowRow">
-      <div class="wo">{pixel("target")}<b>5 to 10 targets</b><span>Each with a reason, and the problem you would fix.</span></div>
-      <div class="wo">{pixel("resume")}<b>Your resume, read</b><span>The way a hiring manager reads it. Rewrite started.</span></div>
-      <div class="wo">{pixel("people")}<b>Three people</b><span>You already know. A first note to each, about them.</span></div>
-      <div class="wo">{pixel("prep")}<b>A prep sheet</b><span>For your next interview, round by round.</span></div>
+    <div class="head"><span class="eyebrow">You Walk Out With</span><h2>Five things, built on your own search.</h2>
+      <p>Each one is a file you keep. Real output, from one real job post and a made-up candidate.</p></div>
+    <div class="stack" id="stackBox">
+      <ol class="st-list" role="tablist" aria-label="What you walk out with">{stack_tabs()}</ol>
+      <div class="st-view">{stack_panels()}</div>
     </div>
+  </div>
+</section>
+
+<section class="rule dark" id="reframes">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">The Reframes</span><h2>How to think about it, from my seat.</h2>
+      <p>Five beliefs that cost good people the job. What I would think instead, shown on the real sample.</p></div>
+    <div class="rfs" id="rfRow">{reframes()}</div>
+    <p style="margin-top:28px"><a class="arrow on-dark" href="{POST_PRODUCT}" rel="noopener">Read it free ↗</a></p>
   </div>
 </section>
 
@@ -286,54 +450,39 @@ def front(page):
       <span class="eyebrow">The System · Job OS</span>
       <h2 style="font-size:clamp(30px,3.6vw,46px);line-height:1.05">Eight stages. One loop.</h2>
       <p class="s-sub" style="max-width:34ch">25 kits in one folder, one shared memory. Every morning, one command tells you the next move.</p>
-      <p style="margin-top:22px"><a class="arrow" href="system/">See every stage at work</a></p>
+      <p style="margin-top:22px"><a class="arrow" href="system/">See every stage</a></p>
     </div>
     <div>{ring()}</div>
   </div>
 </section>
 
-<section class="rule">
-  <div class="wrap">
-    <div class="head"><span class="eyebrow">Real Output · Not Slides</span><h2>What the kits make.</h2></div>
-    <div class="reel">
-      <figure class="frame" style="margin:0"><div class="fb"><i></i><i></i><i></i></div>
-        <div class="win scroll"><img src="system/img/my-job-os.png" alt="A real my-job-os page built by the /launch kit" width="2200" height="3000"></div>
-        <figcaption><code>/launch</code> · your whole system on one page</figcaption></figure>
-      <figure class="frame" style="margin:0"><div class="fb"><i></i><i></i><i></i></div>
-        <div class="win scroll"><img src="system/img/tailor.png" alt="A real tailored resume, each change with its reason" width="1800" height="2500"></div>
-        <figcaption><code>/tailor</code> · every change says why</figcaption></figure>
-      <figure class="frame" style="margin:0"><div class="fb"><i></i><i></i><i></i></div>
-        <div class="win slides">{''.join(f'<img src="system/img/carousel-{i}.png" alt="Carousel slide {i} of 6" width="720" height="900">' for i in range(1, 7))}</div>
-        <figcaption><code>/teaser-video</code> · one true story, six slides</figcaption></figure>
-    </div>
-    <p style="margin-top:26px"><a class="arrow" href="system/">See all 25 kits at work</a></p>
-  </div>
-</section>
 
-<section class="rule" id="morning">
-  <div class="wrap">
-    <div class="head"><span class="eyebrow">10am To 2pm</span><h2>The morning.</h2></div>
-    <div class="morning" id="morningRow">
-      <div class="mo">{pixel("target", 5)}<span class="t">01</span><b>Aim</b><span>Pick your targets.</span></div>
-      <div class="mo">{pixel("resume", 5)}<span class="t">02</span><b>Get Answered</b><span>Fix your resume.</span></div>
-      <div class="mo">{pixel("people", 5)}<span class="t">03</span><b>Connect</b><span>Three people, three notes.</span></div>
-      <div class="mo">{pixel("prep", 5)}<span class="t">04</span><b>Interviews</b><span>Prep one real round.</span></div>
-      <div class="mo">{pixel("launch", 5)}<span class="t">05</span><b>Launch</b><span>Your system, running.</span></div>
-    </div>
-  </div>
-</section>
 
 <section class="rule" id="seats">
-  <div class="wrap s-close">
-    <div>
-      <span class="eyebrow">Two Mornings · Five Seats Each</span>
-      <h2 style="font-size:clamp(30px,3.6vw,44px)">Pick your morning.</h2>
-      <div class="seats" style="max-width:600px">{seats}</div>
-      <p class="term-note">You need a laptop and a paid Claude plan, about $20 USD a month. No code.</p>
-    </div>
-    <div class="me">
-      <img src="jose.jpg" alt="Jose Platero" width="76" height="76">
-      <p><b>Jose Platero.</b> I hire product, design and marketing people, and I read applications every week. Not sure it fits? <a href="{LINKEDIN}" rel="noopener">Message me and we'll do 15 minutes first.</a></p>
+  <div class="wrap">
+    <div class="offer">
+      <div class="of-l">
+        <span class="eyebrow">Two Mornings · Five Seats Each</span>
+        <h2>Everything in one morning.</h2>
+        <ul class="ticks">
+          <li><b>The reframes:</b> how the hiring side reads you, used on your own search</li>
+          <li><b>Live Q&amp;A from the hiring seat:</b> your questions, answered the way a hiring manager would</li>
+          <li>A ranked target list, each company with a reason</li>
+          <li>Your resume, audited and rewritten</li>
+          <li>One job post, decoded against your resume</li>
+          <li>Three people, and a first note to each</li>
+          <li>A prep sheet for your next interview</li>
+          <li>Your Job OS page, with week one planned</li>
+          <li>Every kit, yours to keep, with updates</li>
+          <li>A setup guide before the day, so you start building at 10</li>
+        </ul>
+        <p class="small-on">Five people, so your own search gets set up, not just watched.</p>
+      </div>
+      <div class="of-r">
+        <div class="seats stackd">{seats}</div>
+        <p class="s-fine">10am to 2pm · sales close Jan 14</p>
+        <p class="risk"><b>Not sure it fits?</b> <a href="{LINKEDIN}" rel="noopener">Message me and we'll do 15 minutes first.</a></p>
+      </div>
     </div>
   </div>
 </section>
@@ -342,16 +491,18 @@ def front(page):
   <div class="wrap">
     <div class="head"><span class="eyebrow">Questions</span></div>
     <details><summary>Who is it for?</summary><div class="ans">Anyone job hunting. Switching careers, coming back, a first job, or trained somewhere else.</div></details>
+    <details><summary>What do I bring?</summary><div class="ans">A laptop, a job post you want, and your resume. You need a paid Claude plan, about US$20 a month.</div></details>
     <details><summary>Will it get me a job?</summary><div class="ans">No one can promise that. You leave with the system built. The job comes from running it in the weeks after.</div></details>
+    <details><summary>I am busy. Is it worth a Saturday?</summary><div class="ans">The kits do the slow parts: the research, the first drafts, the prep sheet. You spend the four hours deciding, not typing. Then one command each morning keeps it moving.</div></details>
     <details><summary>Do I need to code?</summary><div class="ans">No. If you can write an email, you can run it. I send a setup guide when you register.</div></details>
-    <p class="quiet-links" style="margin-top:28px"><a class="arrow" href="{POST_PRODUCT}" rel="noopener">Read the free idea first ↗</a> <a class="arrow" href="{POST_NEVER}" rel="noopener">Why you hear nothing back ↗</a></p>
+    <p class="quiet-links" style="margin-top:28px"><a class="arrow" href="{POST_PRODUCT}" rel="noopener">The free idea ↗</a> <a class="arrow" href="{POST_NEVER}" rel="noopener">Why no one replies ↗</a></p>
   </div>
 </section>
 
 <script>
 (() => {{
   const moved = {{"#price": "#seats", "#dates": "#seats", "#cta": "#seats", "#room": "#seats", "#outcomes": "#seats", "#founder": "#seats",
-    "#agenda": "#morning", "#kits": "system/#box", "#interviews": "system/#interviews", "#machine": "system/#answered"}};
+    "#agenda": "#stack", "#morning": "#stack", "#kits": "system/#box", "#interviews": "system/#interviews", "#machine": "system/#answered"}};
   if (moved[location.hash]) location.replace(moved[location.hash]);
 }})();
 (() => {{
@@ -372,9 +523,8 @@ def front(page):
   const mark = i => bars.forEach((x, j) => x.classList.toggle('on', j <= i));
   if (still) {{
     [0, 1].forEach(i => {{ const d = block(beats[i]); d.querySelector('.cmd').textContent = beats[i].cmd; d.querySelectorAll('.ln').forEach(l => l.classList.add('on')); }});
-    mark(1); return;
-  }}
-  (async () => {{
+    mark(1);
+  }} else (async () => {{
     for (let i = 0; ; i = (i + 1) % beats.length) {{
       const b = beats[i]; const d = block(b); mark(i);
       const cmd = d.querySelector('.cmd'); const caret = document.createElement('span'); caret.className = 'caret';
@@ -384,10 +534,29 @@ def front(page):
       await wait(3400);
     }}
   }})();
-  const wow = document.getElementById('wowRow');
-  new IntersectionObserver((es, o) => es.forEach(e => {{ if (e.isIntersecting) {{ wow.classList.add('seen'); o.disconnect(); }} }}), {{threshold: .3}}).observe(wow);
-  const row = document.getElementById('morningRow');
-  new IntersectionObserver((es, o) => es.forEach(e => {{ if (e.isIntersecting) {{ row.classList.add('seen'); o.disconnect(); }} }}), {{threshold: .4}}).observe(row);
+  const rf = document.getElementById('rfRow');
+  if (rf) new IntersectionObserver((es, o) => es.forEach(e => {{ if (e.isIntersecting) {{ rf.classList.add('seen'); o.disconnect(); }} }}), {{threshold: .3}}).observe(rf);
+  const box = document.getElementById('stackBox');
+  if (box) {{
+    const tabs = [...box.querySelectorAll('.st-tab')], panels = [...box.querySelectorAll('.st-panel')];
+    let cur = 0, timer = null;
+    const go = (n, user) => {{
+      cur = (n + tabs.length) % tabs.length;
+      tabs.forEach((t, k) => {{ const on = k === cur; t.classList.toggle('on', on); t.setAttribute('aria-selected', on); }});
+      panels.forEach((p, k) => {{ p.hidden = k !== cur; p.classList.toggle('on', k === cur); }});
+      const t = tabs[cur]; const bar = t.querySelector('.st-bar'); bar.style.animation = 'none'; bar.offsetWidth; bar.style.animation = '';
+      if (user) {{ box.classList.add('paused'); clearTimeout(timer); timer = null; }}
+    }};
+    tabs.forEach((t, k) => t.addEventListener('click', () => go(k, true)));
+    box.querySelector('.st-list').addEventListener('keydown', e => {{
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {{ e.preventDefault(); go(cur + 1, true); tabs[cur].focus(); }}
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {{ e.preventDefault(); go(cur - 1, true); tabs[cur].focus(); }}
+    }});
+    if (!still) {{
+      const tick = () => {{ if (box.classList.contains('paused')) return; go(cur + 1); timer = setTimeout(tick, 6500); }};
+      new IntersectionObserver((es, o) => es.forEach(e => {{ if (e.isIntersecting) {{ timer = setTimeout(tick, 6500); o.disconnect(); }} }}), {{threshold: .35}}).observe(box);
+    }} else box.classList.add('paused');
+  }}
 }})();
 </script>
 """

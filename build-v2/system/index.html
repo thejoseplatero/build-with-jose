@@ -365,11 +365,11 @@ footer a{color:var(--ink)}
 }
 
 /* ---------- sales front door ---------- */
-.s-hero{padding:48px 0 64px}
+.s-hero{padding:38px 0 56px}
 .s-grid{display:grid;grid-template-columns:1fr 1.02fr;gap:52px;align-items:center}
 @media(max-width:980px){.s-grid{grid-template-columns:1fr;gap:36px}}
 .s-hero h1{font-size:clamp(44px,6vw,78px);line-height:.98;letter-spacing:-.025em}
-.s-sub{margin-top:20px;font-size:21px;line-height:1.45;color:var(--ink-soft);max-width:30ch}
+.s-sub{margin-top:18px;font-size:20px;line-height:1.45;color:var(--ink-soft);max-width:34ch}
 .s-sub b{color:var(--ink)}
 .seats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
 @media(max-width:520px){.seats{grid-template-columns:1fr}}
@@ -501,6 +501,89 @@ footer a{color:var(--ink)}
   .seat:hover{transform:none}
 }
 
+/* proof strip */
+.proof{padding:34px 0;border-top:1.5px solid var(--ink);background:var(--surface-low)}
+.proof-row{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media(max-width:900px){.proof-row{grid-template-columns:1fr;gap:22px}}
+.pq{margin:0;border-left:4px solid var(--orange);padding:2px 0 2px 18px;font-family:var(--serif);font-size:19px;line-height:1.4}
+.pq cite{display:block;margin-top:8px;font-style:normal;font-family:var(--sans);font-size:13.5px;color:var(--ink-mute)}
+/* the stack */
+.stack{display:grid;grid-template-columns:330px 1fr;border:var(--border);background:var(--paper);box-shadow:var(--shadow)}
+@media(max-width:900px){.stack{grid-template-columns:1fr}}
+.st-list{list-style:none;margin:0;padding:0;border-right:1.5px solid var(--ink)}
+@media(max-width:900px){.st-list{border-right:0;border-bottom:1.5px solid var(--ink);display:flex;overflow-x:auto}.st-list li{flex:0 0 210px}}
+.st-tab{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center;width:100%;padding:18px 20px;border-bottom:1px solid var(--ink-10);position:relative}
+.st-tab .pix{grid-row:span 2;width:40px;height:30px;margin:0}
+.st-tab .pix rect{opacity:1;transform:none}
+.st-s{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute)}
+.st-h{font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.2}
+.st-tab.on{background:var(--surface-low)}
+.st-tab.on .st-h{color:var(--ink)}
+.st-tab:not(.on) .pix rect[fill="var(--orange)"]{fill:var(--ink-20)}
+.st-tab:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
+.st-bar{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--orange)}
+.st-tab.on .st-bar{animation:fill var(--dwell,6500ms) linear forwards}
+.stack.paused .st-tab.on .st-bar{animation:none;width:100%}
+@keyframes fill{to{width:100%}}
+.st-view{position:relative;min-width:0}
+.st-panel{display:grid;grid-template-rows:auto auto;animation:rise .45s ease}
+.st-panel[hidden]{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.st-win{height:420px;overflow:hidden;border-bottom:1.5px solid var(--ink);background:var(--surface-low)}
+.st-win img{width:100%;height:auto;display:block;animation:pan2 16s ease-in-out infinite alternate}
+@keyframes pan2{0%,10%{transform:translateY(0)}90%,100%{transform:translateY(calc(-100% + 420px))}}
+.st-note{display:grid;place-items:center;padding:26px}
+.mail{background:var(--paper);border:var(--border);box-shadow:var(--shadow);padding:22px 24px;max-width:520px;font-family:var(--serif);font-size:19px;line-height:1.5}
+.mail .mk{display:block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:12px}
+.mail p+p{margin-top:12px}
+.st-cap{padding:18px 22px 20px}
+.st-ln{font-family:var(--serif);font-size:18px;line-height:1.45}
+.st-ln+.st-ln{margin-top:8px}
+.st-keep{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.st-keep span{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--ink-inverse);padding:3px 7px}
+.st-keep code{font-family:var(--mono);font-size:13px}
+@media(max-width:520px){.st-win{height:320px}@keyframes pan2{0%,10%{transform:translateY(0)}90%,100%{transform:translateY(calc(-100% + 320px))}}}
+/* offer box */
+.offer{display:grid;grid-template-columns:1.1fr .9fr;gap:0;border:var(--border);background:var(--paper);box-shadow:var(--shadow-accent)}
+@media(max-width:900px){.offer{grid-template-columns:1fr}}
+.of-l{padding:32px 34px;border-right:1.5px solid var(--ink)}
+@media(max-width:900px){.of-l{border-right:0;border-bottom:1.5px solid var(--ink)}}
+.of-l h2{font-size:clamp(28px,3.2vw,40px);margin-bottom:18px}
+.ticks{list-style:none;margin:0;padding:0}
+.ticks li{position:relative;padding:8px 0 8px 32px;border-top:1px solid var(--ink-10);font-size:16px}
+.ticks li::before{content:"";position:absolute;left:0;top:12px;width:16px;height:16px;background:var(--orange);clip-path:polygon(0 55%,15% 40%,40% 62%,85% 10%,100% 25%,40% 92%)}
+.small-on{margin-top:16px;color:var(--ink-mute);font-size:14.5px}
+.of-r{padding:32px 30px;background:var(--surface-low);display:flex;flex-direction:column;justify-content:center}
+.seats.stackd{grid-template-columns:1fr;margin-top:0}
+.risk{margin-top:18px;font-size:15px;color:var(--ink-soft)}
+.risk b{color:var(--ink)}
+@media (prefers-reduced-motion: reduce){
+  .st-panel{animation:none}.st-win img{animation:none}
+  .st-tab.on .st-bar{animation:none;width:100%}
+}
+
+/* reframes */
+.rfs{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+@media(max-width:1100px){.rfs{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.rfs{grid-template-columns:1fr}}
+.rf{border:1.5px solid var(--ink-inverse);background:var(--char-2);padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px}
+.rf-n{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--ink-inverse-mute)}
+.rf-old{font-size:15px;color:var(--ink-inverse-mute)}
+.rf-old span{background:linear-gradient(var(--orange-on-dark),var(--orange-on-dark)) no-repeat 0 55%/0% 2px;transition:background-size .6s ease;transition-delay:calc(var(--k) * .25s)}
+.rfs.seen .rf-old span{background-size:100% 2px}
+.rf-new{font-family:var(--serif);font-size:21px;line-height:1.2;font-weight:700;color:var(--ink-inverse);opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease;transition-delay:calc(var(--k) * .25s + .5s)}
+.rfs.seen .rf-new{opacity:1;transform:none}
+.rf-seen{margin-top:auto;padding-top:12px;border-top:1px dashed var(--char-line);font-size:13.5px;line-height:1.45;color:var(--ink-inverse-soft)}
+.rf-seen code{display:block;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--accent-text);margin-bottom:4px}
+.rf-seen .x{background:var(--ink-inverse-mute);color:var(--ink-inverse-mute)}
+.arrow.on-dark{color:var(--ink-inverse);border-bottom-color:var(--orange-on-dark)}
+.arrow.on-dark:hover{background:transparent;color:var(--accent-text)}
+.ticks li b{font-weight:700}
+@media (prefers-reduced-motion: reduce){
+  .rf-old span{transition:none;background-size:100% 2px}
+  .rf-new{opacity:1;transform:none;transition:none}
+}
+
 @media (prefers-reduced-motion: reduce){
   .seat{transition:none}.seat:hover{transform:none}
   .term .caret{animation:none}
@@ -517,7 +600,7 @@ footer a{color:var(--ink)}
 <header class="top">
   <div class="wrap top-row">
     <a class="brand" href="../" aria-label="Build with Jose home"><span class="brand-mark"><svg width="22" height="22" viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><g fill="#15171c"><rect x="1" y="1" width="2" height="2"/><rect x="3" y="1" width="2" height="2"/><rect x="5" y="1" width="2" height="2"/><rect x="1" y="3" width="2" height="2"/><rect x="7" y="3" width="2" height="2"/><rect x="1" y="5" width="2" height="2"/><rect x="3" y="5" width="2" height="2"/><rect x="5" y="5" width="2" height="2"/><rect x="1" y="7" width="2" height="2"/><rect x="7" y="7" width="2" height="2"/></g><rect x="7" y="1" width="2" height="2" fill="#ff4a1c"/></svg></span><span>Build with Jose</span></a>
-    <nav class="primary" aria-label="Primary"><a href="../#seats">The Workshop</a><a href="../system/" aria-current="page">The System</a><a href="https://loopsandletters.substack.com/">Free Ideas</a></nav>
+    <nav class="primary" aria-label="Primary"><a href="../#seats">The Workshop</a><a href="../system/" aria-current="page">The System</a><a href="https://loopsandletters.substack.com/" target="_blank" rel="noopener">Free Ideas</a></nav>
     <a class="btn" href="../#seats">Get A Seat</a>
   </div>
 </header>
@@ -657,7 +740,7 @@ footer a{color:var(--ink)}
 <h5>Not this</h5>
 <ul><li>Not a general SaaS product manager. Postings with no audit, accounting or finance users are not her lane.</li><li>Not a practising auditor or an audit methodology lead. She left fieldwork in 2019 and her standards depth is Canadian, not PCAOB.</li><li>Not a partner or channel manager. She has never been the main contact for an outside partner building on a product.</li></ul>
 <h5>The honest gaps against the <span class="x" aria-label="company hidden">XXXXXXXX</span> post</h5>
-<ul><li>Partner contact: the post wants the "primary product contact for global partners". Fact 2026-12-18: "I have never been the main contact for an outside partner building on our product." Say this plainly, lead with the five audit firms she designed the portal with, which is the closest real thing.</li><li>Standards: the post asks for ISA, GAAS and PCAOB. Her audits were Canadian owner-managed and mid-market files. Canada adopts the ISAs as Canadian Auditing Standards (CAS), so her CAS work is ISA work in Canadian form (source: <a href="https://frascanada.ca/en/aasb/about/international-activities" rel="noopener">FRAS Canada, AASB international activities</a>). PCAOB is a real gap.</li><li><span class="x" aria-label="company hidden">XXXXXXXX</span> experience: user level only. Fact 2026-12-18: used <span class="x" aria-label="company hidden">XXXXXXXXXXXXXXXXXXXXXXX</span> on every file as staff and senior, never configured it.</li><li>Platform thinking: her products are used by end users (finance teams and auditors), not consumed by other product teams. No proof on file for platform work.</li><li>Global: teams in Toronto and Lisbon. That is two sites, not a multi-market product.</li></ul>
+<ul><li>Partner contact: the post wants the "primary product contact for global partners". Fact 2026-12-18: "I have never been the main contact for an outside partner building on our product." Say this plainly, lead with the five audit firms she designed the portal with, which is the closest real thing.</li><li>Standards: the post asks for ISA, GAAS and PCAOB. Her audits were Canadian owner-managed and mid-market files. Canada adopts the ISAs as Canadian Auditing Standards (CAS), so her CAS work is ISA work in Canadian form (source: <a href="https://frascanada.ca/en/aasb/about/international-activities" target="_blank" rel="noopener">FRAS Canada, AASB international activities</a>). PCAOB is a real gap.</li><li><span class="x" aria-label="company hidden">XXXXXXXX</span> experience: user level only. Fact 2026-12-18: used <span class="x" aria-label="company hidden">XXXXXXXXXXXXXXXXXXXXXXX</span> on every file as staff and senior, never configured it.</li><li>Platform thinking: her products are used by end users (finance teams and auditors), not consumed by other product teams. No proof on file for platform work.</li><li>Global: teams in Toronto and Lisbon. That is two sites, not a multi-market product.</li></ul>
 <h5>Untranslated experience</h5>
 <p>"Brennan Kay LLP" means nothing to a global team. Translated: a mid-size Canadian audit firm, owner-managed and mid-market clients, led fieldwork teams of 3 to 5, rose from staff to supervisor in four years. "CPA, Ontario" translated for an international reader: the Canadian professional accounting designation, the equivalent of a chartered accountant.</p>
 <h5>Dropped</h5>
@@ -667,7 +750,7 @@ footer a{color:var(--ink)}
 <h5>What do I really have</h5>
 <ul><li>Trust: her former audit manager, now a partner at a mid-size firm (fieldwork). A controller who piloted the evidence portal (product work).</li><li>The unwritten decision: in the evidence portal, auditors request evidence against a specific account and assertion, not as a free text list. Never in a spec. Requests stopped coming back a second time.</li><li>What people come to me for: support and sales send her tickets where an auditor is pushing back on a customer. She works out what the auditor actually needs.</li><li>Outside the title: mentors CPA students on audit, about four a year.</li></ul>
 <h5>Trace</h5>
-<table><thead><tr><th>Line</th><th>Source</th></tr></thead><tbody><tr><td>Four years auditing</td><td>resume: Brennan Kay LLP, Audit Staff 2015 to Audit Supervisor 2019</td></tr><tr><td>Five building audit readiness software</td><td>resume: Northfold, Product Analyst 2019 to 2021, Product Manager, Reconciliation and Audit Readiness 2021 to now</td></tr><tr><td>What an auditor asks for vs what they need</td><td>facts 2026-12-18 (position, what people come to you for); posting: "close the gap between what auditors ask for and what they need"</td></tr><tr><td>CPA</td><td>resume: "CPA, Chartered Professional Accountants of Ontario, 2018"</td></tr><tr><td>Former audit supervisor</td><td>resume: "Audit Supervisor · 2018 to 2019"</td></tr><tr><td>Evidence portal with 5 audit firms, about 3 weeks to 6 days at 4 pilots</td><td>resume: Northfold PM bullet 2</td></tr><tr><td>Journal entry testing guidance, every engagement</td><td>resume: Brennan Kay bullet 3</td></tr><tr><td>Bank reconciliation matching rules</td><td>resume: Product Analyst bullet 1</td></tr><tr><td>AI variance draft, 40 beta customers, required human review</td><td>resume: Northfold PM bullet 3</td></tr><tr><td>No number for the AI draft yet</td><td>facts 2026-12-18 (position, the value)</td></tr><tr><td>30 interviews with controllers and audit seniors, 2024 roadmap</td><td>resume: Northfold PM bullet 4</td></tr><tr><td>Mid-size Canadian firm, owner-managed and mid-market, teams of 3 to 5</td><td>profile; resume: Brennan Kay bullet 1</td></tr><tr><td>Support and sales send auditor pushback tickets</td><td>facts 2026-12-18 (position, what people come to you for)</td></tr><tr><td>Account and assertion requests decision</td><td>facts 2026-12-18 (position, a decision nobody wrote down)</td></tr><tr><td>Mentors CPA students</td><td>facts 2026-12-18 (position, outside the title)</td></tr><tr><td>Trusted by former audit manager and a pilot controller</td><td>facts 2026-12-18 (position, who already trusts your work); facts 2026-12-18 /setup</td></tr><tr><td>Never main contact for an outside partner</td><td>facts 2026-12-18 /setup</td></tr><tr><td><span class="x" aria-label="company hidden">XXXXXXXXXXXXXXXXXXXXXXX</span>, user level</td><td>facts 2026-12-18 (position, <span class="x" aria-label="company hidden">XXXXXXXX</span> software experience)</td></tr><tr><td>Toronto and Lisbon</td><td>resume: Northfold PM bullet 5</td></tr><tr><td>CAS adopted from ISA</td><td><a href="https://frascanada.ca/en/aasb/about/international-activities" rel="noopener">FRAS Canada, AASB international activities</a></td></tr><tr><td>Alternatives list</td><td><span class="inf">Inference</span> from the posting, corrected by Ana: facts 2026-12-18 (position, the alternatives)</td></tr><tr><td>Quiet search</td><td>profile: Constraints</td></tr></tbody></table></div></details></div>
+<table><thead><tr><th>Line</th><th>Source</th></tr></thead><tbody><tr><td>Four years auditing</td><td>resume: Brennan Kay LLP, Audit Staff 2015 to Audit Supervisor 2019</td></tr><tr><td>Five building audit readiness software</td><td>resume: Northfold, Product Analyst 2019 to 2021, Product Manager, Reconciliation and Audit Readiness 2021 to now</td></tr><tr><td>What an auditor asks for vs what they need</td><td>facts 2026-12-18 (position, what people come to you for); posting: "close the gap between what auditors ask for and what they need"</td></tr><tr><td>CPA</td><td>resume: "CPA, Chartered Professional Accountants of Ontario, 2018"</td></tr><tr><td>Former audit supervisor</td><td>resume: "Audit Supervisor · 2018 to 2019"</td></tr><tr><td>Evidence portal with 5 audit firms, about 3 weeks to 6 days at 4 pilots</td><td>resume: Northfold PM bullet 2</td></tr><tr><td>Journal entry testing guidance, every engagement</td><td>resume: Brennan Kay bullet 3</td></tr><tr><td>Bank reconciliation matching rules</td><td>resume: Product Analyst bullet 1</td></tr><tr><td>AI variance draft, 40 beta customers, required human review</td><td>resume: Northfold PM bullet 3</td></tr><tr><td>No number for the AI draft yet</td><td>facts 2026-12-18 (position, the value)</td></tr><tr><td>30 interviews with controllers and audit seniors, 2024 roadmap</td><td>resume: Northfold PM bullet 4</td></tr><tr><td>Mid-size Canadian firm, owner-managed and mid-market, teams of 3 to 5</td><td>profile; resume: Brennan Kay bullet 1</td></tr><tr><td>Support and sales send auditor pushback tickets</td><td>facts 2026-12-18 (position, what people come to you for)</td></tr><tr><td>Account and assertion requests decision</td><td>facts 2026-12-18 (position, a decision nobody wrote down)</td></tr><tr><td>Mentors CPA students</td><td>facts 2026-12-18 (position, outside the title)</td></tr><tr><td>Trusted by former audit manager and a pilot controller</td><td>facts 2026-12-18 (position, who already trusts your work); facts 2026-12-18 /setup</td></tr><tr><td>Never main contact for an outside partner</td><td>facts 2026-12-18 /setup</td></tr><tr><td><span class="x" aria-label="company hidden">XXXXXXXXXXXXXXXXXXXXXXX</span>, user level</td><td>facts 2026-12-18 (position, <span class="x" aria-label="company hidden">XXXXXXXX</span> software experience)</td></tr><tr><td>Toronto and Lisbon</td><td>resume: Northfold PM bullet 5</td></tr><tr><td>CAS adopted from ISA</td><td><a href="https://frascanada.ca/en/aasb/about/international-activities" target="_blank" rel="noopener">FRAS Canada, AASB international activities</a></td></tr><tr><td>Alternatives list</td><td><span class="inf">Inference</span> from the posting, corrected by Ana: facts 2026-12-18 (position, the alternatives)</td></tr><tr><td>Quiet search</td><td>profile: Constraints</td></tr></tbody></table></div></details></div>
     </div>
     
   </div>
@@ -761,7 +844,7 @@ footer a{color:var(--ink)}
 <ol><li><b>The journal entry guidance was your idea, and it became the firm standard.</b> Hidden asset, now with the reason behind it. Changes fix 3. Which title it came under is still open; the 2018 date lines up with your senior and supervisor years, so confirm it before it goes on the page. &gt; Wrote the firm's guidance for testing journal entries after files kept getting the same review comments. The partners made it the firm standard in 2018, used on every engagement.</li></ol>
 <ol><li><b>The portal was your idea, and the 5 firms were design partners.</b> Changes fix 1. &gt; Made the case for an evidence request portal after the same complaint came from 5 audit firms, then ran them as design partners for 6 months. Year end prep at 4 pilot customers went from about 3 weeks to 6 days. Released to all customers.</li></ol>
 <ol><li><b>Still open:</b> the portal adoption number. You said you don't have a clean one. Leave it off until you do. Don't estimate it.</li></ol>
-<p>Next step: /rewrite. The probe found the material. The rewrite works it into the page.</p></div></details></div></div><div style="margin-top:28px"><div class="out"><div class="out-bar"><span>/pitch · live pages</span><span class="file">Jose's own search</span></div><div class="out-body"><div class='more'><a class='arrow' href='/pointclickcare' rel='noopener'>/pointclickcare ↗</a><a class='arrow' href='/affirm' rel='noopener'>/affirm ↗</a><a class='arrow' href='/thomsonreuters' rel='noopener'>/thomsonreuters ↗</a></div><p class='note'>Pitch pages built with <code>/pitch</code> for Jose's own search, live on this site. Not part of Ana's run.</p></div></div></div>
+<p>Next step: /rewrite. The probe found the material. The rewrite works it into the page.</p></div></details></div></div><div style="margin-top:28px"><div class="out"><div class="out-bar"><span>/pitch · live pages</span><span class="file">Jose's own search</span></div><div class="out-body"><div class='more'><a class='arrow' href='/pointclickcare' target='_blank' rel='noopener'>/pointclickcare ↗</a><a class='arrow' href='/affirm' target='_blank' rel='noopener'>/affirm ↗</a><a class='arrow' href='/thomsonreuters' target='_blank' rel='noopener'>/thomsonreuters ↗</a></div><p class='note'>Pitch pages built with <code>/pitch</code> for Jose's own search, live on this site. Not part of Ana's run.</p></div></div></div>
 <div class="shots"><figure class="shot"><a href="samples/decode.html"><img src="img/decode.png" alt="The one-page decode the kit wrote" loading="lazy" width="1800" height="1800"></a><figcaption>/decode: the printable page, as written.</figcaption></figure><figure class="shot"><img src="img/audit.png" alt="The resume audit report the kit wrote" loading="lazy" width="2000" height="1800"><figcaption>/audit: the report page, top of it.</figcaption></figure><figure class="shot"><img src="img/tailor.png" alt="The tailored resume with a note under every changed line" loading="lazy" width="1800" height="2500"><figcaption>/tailor: every changed line says why, in the posting's own words.</figcaption></figure></div><div class="three" style="margin-top:28px"><div><div class="out"><div class="out-bar"><span>/rewrite</span><span class="file">memory/resume/…-rewrite.md</span></div><div class="out-body"><h4>Before</h4><p>Launched an AI draft of variance explanations as a beta to 40 customers, with a required human review step.</p><h4>After</h4><p>Launched an AI draft of variance explanations as a beta to 40 customers. Made human review a required step, because an auditor will ask who approved the explanation. Reviewers kept about 6 in 10 drafts with small edits. Released to all customers in 2025 with review still required.</p><h4>Before</h4><p>Work with engineering, design, sales and support across Toronto and Lisbon.</p><h4>After</h4><p>Handle the tickets support and sales send when an auditor is pushing back on a customer, and work out what the auditor actually needs. Team across Toronto and Lisbon.</p><p class='note'>Six more questions, one at a time, to get there. Every answer is in her own words, on file.</p></div></div></div><div><div class="out"><div class="out-bar"><span>/tailor</span><span class="file">the gap report</span></div><div class="out-body"><p><b>Worth tailoring.</b> The top three signals are strong matches, and the biggest gap, partners, is one you can name first.</p><h4>Gap report</h4><ul><li><b>Primary product contact for global partners.</b> No real evidence. Move: name it in the interview before they do, then the 5 design partners.</li><li><b>Platform thinking.</b> Nothing on record. Move: say it plainly.</li><li><b>Global or multi-market product.</b> Toronto and Lisbon is two sites, one market. Move: do not stretch it.</li></ul><h4>What to build next</h4><ol><li>Own one outside partner end to end at Northfold.</li><li>Ship one capability another team builds on.</li><li>Read the PCAOB QC 1000 materials.</li></ol></div></div></div><div><div class="out"><div class="out-bar"><span>/resume-formats</span><span class="file">a memo, 2 pages</span></div><div class="out-body"><p class='note'>For a hiring manager, the formats skill picked a one-page memo as a leave-behind, next to the plain resume.</p><blockquote>Re: What AI-assisted audit should look like</blockquote><p>“A plan built from my own past work above. It is not based on any inside knowledge of the team.”</p><p>“I have no adoption number for the portal and no time-saved number for the AI draft. I will not estimate either.”</p></div></div></div></div>
   </div>
 </section>
@@ -794,7 +877,7 @@ footer a{color:var(--ink)}
 <h5>For me</h5>
 <p>How a partner at a mid-size firm decides whether an AI tool is safe to use on an engagement. And the gap between what her staff ask for in a tool and what they really need.</p>
 <h5>Openers</h5>
-<ol><li>"Priya, where did your AI policy group land? In October you were still working out the rules." (built on: last talked about, lunch 2026-10)</li><li>"Has anyone at the firm used an AI tool on a live engagement yet, even just for research?" (built on: her Working on, and the PCAOB staff finding that firms it spoke to use generative AI mostly for "administrative and research activities": <a href="https://pcaobus.org/news-events/news-releases/news-release-detail/pcaob-staff-shares-observations-from-outreach-on-use-of-generative-artificial-intelligence-in-audits-and-financial-reporting," rel="noopener">https://pcaobus.org/news-events/news-releases/news-release-detail/pcaob-staff-shares-observations-from-outreach-on-use-of-generative-artificial-intelligence-in-audits-and-financial-reporting,</a> July 22, 2024)</li><li>"CPAB says firms should test and certify every AI tool before it is used in an audit. Is your group doing that testing, or do you lean on the vendor?" (built on: CPAB, September 2024, <a href="https://cpab-ccrc.ca/docs/default-source/thought-leadership-publications/2024-use-of-artificial-intelligence-in-the-audit-en.pdf" rel="noopener">https://cpab-ccrc.ca/docs/default-source/thought-leadership-publications/2024-use-of-artificial-intelligence-in-the-audit-en.pdf</a>)</li></ol>
+<ol><li>"Priya, where did your AI policy group land? In October you were still working out the rules." (built on: last talked about, lunch 2026-10)</li><li>"Has anyone at the firm used an AI tool on a live engagement yet, even just for research?" (built on: her Working on, and the PCAOB staff finding that firms it spoke to use generative AI mostly for "administrative and research activities": <a href="https://pcaobus.org/news-events/news-releases/news-release-detail/pcaob-staff-shares-observations-from-outreach-on-use-of-generative-artificial-intelligence-in-audits-and-financial-reporting," target="_blank" rel="noopener">https://pcaobus.org/news-events/news-releases/news-release-detail/pcaob-staff-shares-observations-from-outreach-on-use-of-generative-artificial-intelligence-in-audits-and-financial-reporting,</a> July 22, 2024)</li><li>"CPAB says firms should test and certify every AI tool before it is used in an audit. Is your group doing that testing, or do you lean on the vendor?" (built on: CPAB, September 2024, <a href="https://cpab-ccrc.ca/docs/default-source/thought-leadership-publications/2024-use-of-artificial-intelligence-in-the-audit-en.pdf" target="_blank" rel="noopener">https://cpab-ccrc.ca/docs/default-source/thought-leadership-publications/2024-use-of-artificial-intelligence-in-the-audit-en.pdf</a>)</li></ol>
 <h5>Their world: questions</h5>
 <ol><li>When your staff ask for an AI tool, what are they really trying to fix?</li><li>Who decides a tool is safe for an engagement, and what would make them say no?</li><li>What would a reviewer need to see in the file before trusting an AI first draft?</li><li>What do software vendors get wrong about a firm your size?</li></ol>
 <h5>If they ask about me</h5>
@@ -936,7 +1019,7 @@ footer a{color:var(--ink)}
       <h2>One morning to set this up on your own search.</h2>
       <p>Your post, your resume, your people. Five seats in Toronto on Jan 16, five online on Jan 17. Or start free with the ideas.</p>
     </div>
-    <p class="more"><a class="btn" href="../#seats">Get a seat</a> <a class="btn ghost" href="https://loopsandletters.substack.com/">Read the free ideas</a></p>
+    <p class="more"><a class="btn" href="../#seats">Get a seat</a> <a class="btn ghost" href="https://loopsandletters.substack.com/" target="_blank" rel="noopener">Read the free ideas</a></p>
   </div>
 </section>
 <script>
@@ -956,7 +1039,7 @@ footer a{color:var(--ink)}
 </main>
 <footer>
   <div class="wrap foot-row">
-    <span>Build with Jose · Toronto · <a href="https://loopsandletters.substack.com/subscribe">Loops &amp; Letters on Substack</a> · <a href="https://www.linkedin.com/in/joseplatero">LinkedIn</a></span>
+    <span>Build with Jose · Toronto · <a href="https://loopsandletters.substack.com/subscribe" target="_blank" rel="noopener">Loops &amp; Letters on Substack</a> · <a href="https://www.linkedin.com/in/joseplatero" target="_blank" rel="noopener">LinkedIn</a></span>
     <span>No interview or offer is promised. The system is yours to run.</span>
   </div>
 </footer>
