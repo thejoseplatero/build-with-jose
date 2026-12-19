@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job OS at work: every kit, real output</title>
+<meta name="description" content="Run your job search like a product. Every Job OS kit, in eight stages and a daily loop, run on a real job post with a made-up candidate.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joseplatero.com/build/system/">
+<meta property="og:title" content="Job OS at work: every kit, real output">
+<meta property="og:description" content="Run your job search like a product. Every Job OS kit, in eight stages and a daily loop, run on a real job post with a made-up candidate.">
+<meta property="og:site_name" content="Build with Jose">
+<meta property="og:image" content="https://joseplatero.com/build/og-build.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://joseplatero.com/build/system/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11' shape-rendering='crispEdges'%3E%3Cg fill='%2315171c'%3E%3Crect x='1' y='1' width='2' height='2'/%3E%3Crect x='3' y='1' width='2' height='2'/%3E%3Crect x='5' y='1' width='2' height='2'/%3E%3Crect x='1' y='3' width='2' height='2'/%3E%3Crect x='7' y='3' width='2' height='2'/%3E%3Crect x='1' y='5' width='2' height='2'/%3E%3Crect x='3' y='5' width='2' height='2'/%3E%3Crect x='5' y='5' width='2' height='2'/%3E%3Crect x='1' y='7' width='2' height='2'/%3E%3Crect x='7' y='7' width='2' height='2'/%3E%3C/g%3E%3Crect x='7' y='1' width='2' height='2' fill='%23ff4a1c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* @tokens:start : generated from brand/tokens.css. Do not edit by hand. */
+:root {
+
+  /* ---- LIGHT GROUND (site + decks default) ---- */
+  --surface:            #fcf9f6;  /* page background, the warm cream */
+  --surface-low:        #f6f3f0;  /* barely-there recess */
+  --surface-container:  #f0edea;  /* filled blocks, table headers, inactive states */
+  --surface-high:       #eae8e5;  /* the deepest light step */
+  --paper:              #ffffff;  /* cards and anything that must read as "on top" */
+
+  /* ---- INK ON LIGHT ---- */
+  --ink:                #15171c;  /* body text, borders, the near-black */
+  --ink-soft:           #3d3a36;  /* secondary text, long-form paragraphs */
+  --ink-mute:           #6c655e;  /* labels, captions, the quiet tier */
+  --ink-10:  rgba(21,23,28,0.10); /* hairline dividers */
+  --ink-06:  rgba(21,23,28,0.06); /* ghost-button hover fill */
+  --ink-20:            #d8d2ca;  /* heavier hairline, was a magic fallback */
+
+  /* ---- DARK GROUND ---- */
+  --char:               #1c1c1a;  /* dark sections, deck slides, code blocks */
+  --char-2:             #26251f;  /* a raised block on top of --char */
+  --char-line: rgba(255,255,255,0.10);
+  --char-video:         #1a1b19;  /* social VIDEO exports only, see design-system.md */
+
+  /* ---- INK ON DARK ----
+     These were used ~35 times as raw hex across the site with no names,
+     which is why dark sections drift. Use the tokens. */
+  --ink-inverse:        #f6f3ee;  /* headings and body on a dark ground */
+  --ink-inverse-soft:   #cfc9c1;  /* paragraphs on dark */
+  --ink-inverse-mute:   #9a9287;  /* captions and labels on dark */
+
+  /* ---- ACCENT ----
+     One accent. There is no second brand color. */
+  --orange:             #ff4a1c;  /* the accent. buttons, eyebrows, rules */
+  --orange-deep:        #d6310a;  /* accent text on light, for contrast */
+  --orange-soft:        #ffe4dc;  /* accent fill behind text */
+  --orange-on-dark:     #ff9c7a;  /* the accent, legible on --char */
+
+  /* Accent used as TEXT. Measured: --orange on --surface is 3.20:1, which
+     fails WCAG AA for anything under 24px. This token carries the passing
+     value and flips automatically on dark grounds (see the scope block
+     below). Use it for any orange text. Keep --orange for fills, rules,
+     borders and shadows, where contrast rules do not apply. */
+  --accent-text:        var(--orange-deep);  /* 4.65:1 on --surface */
+
+  /* ---- SEMANTIC ----
+     Separate from the accent, and only for meaning. Never decoration. */
+  --good:               #1f6f4a;
+  --good-soft:          #e0f0e7;
+  --good-on-dark:       #6fc79b;
+
+  /* ---- TYPE ---- */
+  --serif: "Literata", "Iowan Old Style", Georgia, serif;         /* display */
+  --sans:  "Hanken Grotesk", -apple-system, system-ui, sans-serif; /* body */
+  --mono:  "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace; /* labels, data */
+
+  /* ---- SIGNATURE ----
+     This is what makes it look like Build with Jose. Not the colors. */
+  --border:        1.5px solid var(--ink);  /* hard, dark, unapologetic */
+  --shadow:        4px 4px 0 var(--ink);    /* solid offset. never blurred */
+  --shadow-hover:  6px 6px 0 var(--ink);
+  --shadow-accent: 8px 8px 0 var(--orange); /* for the one thing on the page */
+  --radius:        0;                        /* square. always. */
+
+  /* ---- RUNTIME SLOTS ----
+     Deliberately NOT defined here. Each is read with a fallback and set at
+     runtime, so defining them would break the thing that sets them.
+       --brandc   per-client brand color in the Target Employer mockups,
+                  read as var(--brandc, #2743d0)
+       --dwell    animation dwell time, set by JS, read as var(--dwell, 3200ms)
+     ---- */
+
+  /* ---- LAYOUT ---- */
+  --max:      1180px;  /* site */
+  --max-read: 68ch;    /* anything long-form */
+}
+
+/* Any container painted with a dark ground flips the text accent.
+   --orange-deep on --char is only 3.50:1; --orange-on-dark is 8.36:1. */
+.dark, section.dark, .slide.dark,
+.dark-section, .dark-grid, .dark-head,
+.xin, .egg-card, .void-band, .loop-kit {
+  --accent-text: var(--orange-on-dark);
+}
+/* @tokens:end */
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--surface);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3,h4{text-wrap:balance;font-family:var(--serif);font-weight:700;letter-spacing:-0.015em;margin:0}
+p{margin:0}
+::selection{background:var(--orange);color:#fff}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:1px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--paper);border:var(--border);padding:8px 12px;z-index:99}
+.skip:focus{left:8px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+@media(max-width:720px){.wrap{padding:0 20px}}
+.eyebrow{display:block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-text);margin-bottom:14px}
+.mono{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 22px;background:var(--orange-deep);color:#fff;border:1.5px solid var(--ink);
+  font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;box-shadow:var(--shadow);transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-hover)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.ghost{background:var(--paper);color:var(--ink)}
+.btn.block{width:100%}
+.btn::after{content:"\2192";font-family:var(--sans)}
+.arrow{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid var(--orange);padding-bottom:3px}
+.arrow:hover{background:var(--orange-soft)}
+
+/* header */
+header.top{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--ink-10)}
+.top-row{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.brand-mark{width:36px;height:36px;display:grid;place-items:center;border:var(--border);background:var(--surface)}
+nav.primary{display:flex;gap:26px}
+nav.primary a{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:8px 2px;border-bottom:2px solid transparent}
+nav.primary a:hover,nav.primary a[aria-current="page"]{border-bottom-color:var(--orange)}
+@media(max-width:820px){nav.primary{display:none}}
+.top .btn{padding:11px 16px;font-size:11px}
+.top .btn::after{content:none}
+
+section{padding:88px 0}
+@media(max-width:720px){section{padding:64px 0}}
+.head{max-width:760px;margin-bottom:44px}
+.head h2{font-size:clamp(30px,3.6vw,44px);line-height:1.08}
+.head p{margin-top:16px;color:var(--ink-soft);font-size:18px;max-width:var(--max-read)}
+.rule{border-top:1.5px solid var(--ink)}
+
+/* hero */
+.hero{padding:64px 0 72px}
+.hero h1{font-size:clamp(44px,6.2vw,80px);line-height:1;letter-spacing:-0.025em;max-width:13ch}
+.hero .lede{margin-top:24px;font-size:20px;color:var(--ink-soft);max-width:56ch}
+.hero .who{display:flex;gap:14px;align-items:center;margin-top:28px}
+.hero .who img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:var(--border)}
+.hero .who b{display:block;font-size:15px}
+.hero .who span{font-size:14px;color:var(--ink-mute)}
+
+/* the model: five lines */
+.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:40px}}
+.hero-cta{margin-top:30px}
+.model{border:var(--border);background:var(--paper);box-shadow:var(--shadow)}
+.model-row{display:grid;grid-template-columns:34px 1fr;gap:4px 14px;padding:16px 22px;border-top:1px solid var(--ink-10);align-items:baseline}
+.model-row:first-child{border-top:0}
+.model-row .n{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink-mute);letter-spacing:.12em}
+.model-row h3{font-size:20px;line-height:1.2}
+.model-row p{grid-column:2;color:var(--ink-soft);font-size:15px}
+
+/* three paths */
+.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:900px){.paths{grid-template-columns:1fr}}
+.path{display:flex;flex-direction:column;border:var(--border);background:var(--paper);padding:28px;box-shadow:var(--shadow);text-decoration:none;transition:transform .12s ease,box-shadow .12s ease}
+a.path:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-hover)}
+.path .tag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-mute)}
+.path h3{font-size:30px;margin:10px 0 12px}
+.path p{color:var(--ink-soft);flex:1}
+.path .go{margin-top:22px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border-top:1px solid var(--ink-10);padding-top:16px}
+.path .go::after{content:" \2192"}
+.path.lead{box-shadow:var(--shadow-accent)}
+
+/* ideas */
+.ideas-list{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+@media(max-width:820px){.ideas-list{grid-template-columns:1fr}}
+.idea{border:var(--border);background:var(--paper);padding:26px 28px;display:flex;flex-direction:column;gap:10px}
+.idea h3{font-size:24px;line-height:1.18}
+.idea p{color:var(--ink-soft);flex:1}
+.idea .meta{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
+.idea.soon{background:transparent;border-style:dashed}
+
+/* real output excerpt (shared) */
+.out{border:var(--border);background:var(--paper);box-shadow:var(--shadow)}
+.out-bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 16px;border-bottom:1.5px solid var(--ink);background:var(--surface-container);font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.out-bar .file{color:var(--ink-mute);text-transform:none;letter-spacing:.02em}
+.out-body{padding:22px 24px}
+.out-body h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text);margin:22px 0 8px}
+.out-body h4:first-child{margin-top:0}
+.out-body h5{font-family:var(--serif);font-size:18px;font-weight:700;margin:22px 0 6px}
+.out-body pre{font-family:var(--mono);font-size:12.5px;white-space:pre-wrap;background:var(--surface-low);padding:12px}
+.out-body p+p{margin-top:10px}
+.out-body ul,.out-body ol{margin:8px 0 0;padding-left:20px}
+.out-body li{margin:6px 0}
+.out-body blockquote{margin:10px 0;padding:10px 14px;border-left:4px solid var(--orange);background:var(--surface-low);font-family:var(--serif);font-size:17px;line-height:1.45}
+.out-body table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px}
+.out-body th,.out-body td{text-align:left;vertical-align:top;padding:8px 10px;border-top:1px solid var(--ink-10)}
+.out-body th{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute);border-top:0}
+.out-body .note{font-size:13.5px;color:var(--ink-mute);margin-top:14px}
+.out-body .big{font-family:var(--serif);font-size:21px;line-height:1.35}
+.x{background:var(--ink);color:var(--ink);padding:0 .2em;user-select:none}
+.inf{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute);border:1px solid var(--ink-20);padding:1px 5px;margin-right:4px}
+
+/* stage nav + stages (system page) */
+.stagenav{position:sticky;top:70px;z-index:20;background:var(--surface);border-bottom:1.5px solid var(--ink)}
+.stagenav ol{list-style:none;margin:0 auto;padding:0 32px;max-width:var(--max);display:flex;gap:0;overflow-x:auto}
+.stagenav a{display:block;white-space:nowrap;padding:14px 11px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-bottom:3px solid transparent}
+.stagenav a:hover,.stagenav a.on{border-bottom-color:var(--orange)}
+.stagenav b{color:var(--ink-mute);font-weight:600;margin-right:5px}
+.stagenav li:first-child a{padding-left:0}
+.stage{border-top:1.5px solid var(--ink);scroll-margin-top:120px}
+.stage-top{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-bottom:40px}
+@media(max-width:900px){.stage-top{grid-template-columns:1fr;gap:24px}}
+.stage h2{font-size:clamp(32px,4vw,48px);line-height:1.05}
+.stage .job{margin-top:14px;font-size:19px;color:var(--ink-soft)}
+.kits{list-style:none;margin:0;padding:0;border:var(--border);background:var(--paper)}
+.kits li{display:grid;grid-template-columns:178px 1fr;gap:14px;padding:12px 16px;border-top:1px solid var(--ink-10);font-size:15px}
+.kits li:first-child{border-top:0}
+.kits code{font-family:var(--mono);font-size:13px;font-weight:700}
+.kits .new{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--ink-inverse);padding:2px 5px;margin-left:6px;vertical-align:2px}
+.kits .ran{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--orange);color:var(--accent-text);padding:1px 5px;margin-left:6px;vertical-align:2px}
+@media(max-width:560px){.kits li{grid-template-columns:1fr;gap:2px}}
+.io{display:grid;grid-template-columns:.8fr 1.5fr;gap:28px;align-items:start}
+@media(max-width:900px){.io{grid-template-columns:1fr}}
+.in{border:1.5px dashed var(--ink);padding:20px 22px;background:var(--surface-low)}
+.in .lab{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-mute);display:block;margin-bottom:10px}
+.in ul{margin:0;padding-left:18px}
+.in li{margin:6px 0;font-size:15px}
+.in code{font-family:var(--mono);font-size:13px;font-weight:700}
+.io-arrow{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-mute);margin:18px 0 0}
+.more{margin-top:20px;display:flex;gap:22px;flex-wrap:wrap}
+details.full{margin-top:18px;border:var(--border);background:var(--paper)}
+details.full summary{cursor:pointer;padding:14px 18px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+details.full .out-body{border-top:1px solid var(--ink-10)}
+
+/* dark band */
+.dark{background:var(--char);color:var(--ink-inverse)}
+.dark .head p,.dark p{color:var(--ink-inverse-soft)}
+.dark .out{background:var(--char-2);border-color:var(--ink-inverse);box-shadow:4px 4px 0 var(--orange)}
+
+/* workshop */
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:820px){.dates{grid-template-columns:1fr}}
+.date{border:var(--border);background:var(--paper);box-shadow:var(--shadow);padding:28px;display:flex;flex-direction:column;gap:12px}
+.date .flag{align-self:flex-start;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:var(--ink);color:var(--ink-inverse);padding:5px 9px}
+.date h3{font-size:30px}
+.date .when{color:var(--ink-soft)}
+.date .amt{font-family:var(--serif);font-size:46px;font-weight:700;line-height:1}
+.date .amt small{font-family:var(--mono);font-size:13px;letter-spacing:.12em;color:var(--ink-mute)}
+.date .amt-note{font-size:14.5px;color:var(--ink-mute)}
+.date .seats{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-top:1px solid var(--ink-10);padding-top:12px}
+.agenda{border:var(--border);background:var(--paper)}
+.ag{display:grid;grid-template-columns:70px 1fr 200px;gap:24px;padding:22px 26px;border-top:1px solid var(--ink-10);align-items:start}
+.ag:first-child{border-top:0}
+.ag .t{font-family:var(--serif);font-size:30px;font-weight:700;line-height:1;color:var(--ink-mute)}
+.ag h3{font-size:22px;margin-bottom:6px}
+.ag p{color:var(--ink-soft)}
+.ag .out-lab{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:1.5px solid var(--ink);padding:7px 9px;align-self:start;background:var(--surface-low)}
+@media(max-width:820px){.ag{grid-template-columns:44px 1fr}.ag .out-lab{grid-column:2;justify-self:start}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.box{border:var(--border);background:var(--paper);padding:26px 28px}
+.box h3{font-size:24px;margin-bottom:14px}
+.box ol,.box ul{margin:0;padding-left:20px}
+.box li{margin:8px 0;color:var(--ink-soft)}
+.box li b{color:var(--ink)}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:820px){.quotes{grid-template-columns:1fr}}
+.quote{border-left:4px solid var(--orange);padding:4px 0 4px 20px}
+.quote blockquote{margin:0;font-family:var(--serif);font-size:19px;line-height:1.45}
+.quote cite{display:block;margin-top:12px;font-style:normal;font-size:14px;color:var(--ink-mute)}
+.quote cite b{color:var(--ink)}
+.faq details{border-top:1px solid var(--ink-10);padding:18px 0}
+.faq details:last-child{border-bottom:1px solid var(--ink-10)}
+.faq summary{cursor:pointer;font-family:var(--serif);font-size:20px;font-weight:600;list-style:none}
+.faq summary::after{content:"+";float:right;font-family:var(--mono)}
+.faq details[open] summary::after{content:"\2212"}
+.faq .ans{margin-top:10px;color:var(--ink-soft);max-width:var(--max-read)}
+.fit{border:var(--border);background:var(--orange-soft);padding:32px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;box-shadow:var(--shadow)}
+.fit h3{font-size:28px}
+.fit p{color:var(--ink-soft);margin-top:6px}
+
+/* about */
+.about{display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:start}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+.about img{border:var(--border);box-shadow:var(--shadow);aspect-ratio:4/5;object-fit:cover;width:100%}
+.about h2{font-size:clamp(28px,3.2vw,38px);margin-bottom:18px}
+.about p{color:var(--ink-soft);max-width:var(--max-read)}
+.about p+p{margin-top:14px}
+
+footer{border-top:1.5px solid var(--ink);padding:36px 0 48px;font-size:14px;color:var(--ink-mute)}
+.foot-row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer a{color:var(--ink)}
+
+
+.io>*,.two>*,.stage-top>*,.hero-grid>*,.paths>*,.dates>*{min-width:0}
+.out-body table{display:block;overflow-x:auto;max-width:100%}
+.out-body code,.out-body a{overflow-wrap:anywhere}
+.top .btn{white-space:nowrap}
+@media(max-width:480px){.brand span:last-child{display:none}.out-body{padding:18px 16px}.model-row{padding:14px 16px}}
+
+/* journey strip */
+.journey{padding-bottom:72px}
+.jtrack{display:flex;overflow-x:auto;padding:6px 32px 18px max(32px, calc((100vw - var(--max))/2 + 32px));scroll-padding-left:max(32px, calc((100vw - var(--max))/2 + 32px));scroll-snap-type:x mandatory}
+.jtrack::after{content:'';flex:0 0 1px}
+.jstep{flex:0 0 250px;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;border:var(--border);background:var(--paper);padding:18px 18px 20px;text-decoration:none;position:relative;margin-right:34px;box-shadow:var(--shadow);transition:transform .12s ease,box-shadow .12s ease}
+.jstep:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-hover)}
+.jstep:not(:last-child)::after{content:"\2192";position:absolute;right:-27px;top:50%;transform:translateY(-50%);font-family:var(--sans);font-size:18px;color:var(--ink-mute)}
+.dark .jstep{color:var(--ink);border-color:var(--ink-inverse);box-shadow:4px 4px 0 var(--orange)}
+.dark .jstep:not(:last-child)::after{color:var(--ink-inverse-mute)}
+.jstep .jn{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--ink-mute)}
+.jstep code{font-family:var(--mono);font-size:15px;font-weight:700}
+.jstep .jq{font-family:var(--serif);font-size:16px;line-height:1.4}
+/* the box */
+.bxgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:980px){.bxgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.bxgrid{grid-template-columns:1fr}}
+.bx{border:var(--border);background:var(--paper)}
+.bx h3{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:12px 16px;border-bottom:1.5px solid var(--ink);background:var(--surface-container)}
+.bx ul{list-style:none;margin:0;padding:0}
+.bx li{padding:10px 16px;border-top:1px solid var(--ink-10);font-size:14.5px;display:grid;grid-template-columns:1fr auto;gap:2px 10px}
+.bx li:first-child{border-top:0}
+.bx li code{font-family:var(--mono);font-size:13px;font-weight:700;grid-column:1}
+.bx li span{grid-column:1;color:var(--ink-soft)}
+.bx .tg{grid-column:2;grid-row:1;font-style:normal;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:2px 5px;align-self:start}
+.bx .tg.new{background:var(--ink);color:var(--ink-inverse)}
+.bx .tg.help{border:1px solid var(--ink-20);color:var(--ink-mute)}
+/* won't do */
+.wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+@media(max-width:980px){.wgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.wgrid{grid-template-columns:1fr}}
+.wn{border-top:3px solid var(--orange);padding-top:14px}
+.wn h3{font-size:21px;color:var(--ink-inverse);margin-bottom:8px}
+/* stills of real rendered output */
+.shot{margin:0;border:var(--border);background:var(--paper);box-shadow:var(--shadow)}
+.shot img{width:100%;height:auto;border-bottom:1.5px solid var(--ink)}
+.shot figcaption{padding:10px 14px;font-size:13.5px;color:var(--ink-mute)}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
+@media(max-width:820px){.shots{grid-template-columns:1fr}}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.three>*{min-width:0}
+@media(max-width:980px){.three{grid-template-columns:1fr}}
+.stage.loop{background:var(--surface-container)}
+.shots.car{grid-template-columns:repeat(6,1fr);gap:14px}
+.shots.car .shot{box-shadow:3px 3px 0 var(--ink)}
+.shots.car figcaption{padding:6px 10px;font-size:12px}
+@media(max-width:980px){.shots.car{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.shots.car{grid-template-columns:repeat(2,1fr)}}
+.sys-hero .hero-cta{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .btn,.path,.jstep{transition:none}
+  .btn:hover,.btn:active,a.path:hover,.jstep:hover{transform:none}
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="../" aria-label="Build with Jose home"><span class="brand-mark"><svg width="22" height="22" viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><g fill="#15171c"><rect x="1" y="1" width="2" height="2"/><rect x="3" y="1" width="2" height="2"/><rect x="5" y="1" width="2" height="2"/><rect x="1" y="3" width="2" height="2"/><rect x="7" y="3" width="2" height="2"/><rect x="1" y="5" width="2" height="2"/><rect x="3" y="5" width="2" height="2"/><rect x="5" y="5" width="2" height="2"/><rect x="1" y="7" width="2" height="2"/><rect x="7" y="7" width="2" height="2"/></g><rect x="7" y="1" width="2" height="2" fill="#ff4a1c"/></svg></span><span>Build with Jose</span></a>
+    <nav class="primary" aria-label="Primary"><a href="../#ideas">The Ideas</a><a href="../system/" aria-current="page">The System</a><a href="../workshop/">The Workshop</a></nav>
+    <a class="btn" href="../workshop/#dates">Jan 16 · Jan 17</a>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero sys-hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">The System · Job OS</span>
+        <h1>Run your job search like a product.</h1>
+        <p class="lede">You are the product. The hiring team is the user. Job OS is the system that runs it: 25 kits in a folder you open in Claude Code, one shared memory, eight stages and a daily loop. Here is every stage at work on one real job post.</p>
+        <p class="hero-cta"><a class="btn" href="#journey">Follow one post</a> <a class="arrow" href="#box">See all 25 kits</a></p>
+      </div>
+      <div class="out">
+        <div class="out-bar"><span>The two inputs</span><span class="file">Ran Dec 18, 2026</span></div>
+        <div class="out-body">
+          <h4>A real job post</h4>
+          <p><b>Product Manager, Assurance Platform</b> at <span class="x" aria-label="company hidden">XXXXXXXX</span>, an audit software company in Toronto. Hybrid. Public on job boards and on the company's own careers page.</p>
+          <h4>A made-up candidate</h4>
+          <p><b>Ana Ruiz, CPA.</b> Four years in external audit, five as a product manager at a close-management software company. Her resume, her people and her offer are invented. Nothing about the real company is.</p>
+          <p class="note">Each kit ran as written, its questions answered as Ana. Excerpts are trimmed, never reworded. Company names are blacked out.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section><nav class="stagenav" aria-label="Stages"><ol><li><a href="#setup"><b>01</b>Set Up</a></li><li><a href="#aim"><b>02</b>Aim</a></li><li><a href="#position"><b>03</b>Position</a></li><li><a href="#found"><b>04</b>Get Found</a></li><li><a href="#answered"><b>05</b>Get Answered</a></li><li><a href="#connect"><b>06</b>Connect</a></li><li><a href="#interviews"><b>07</b>Interviews</a></li><li><a href="#offer"><b>08</b>Offer</a></li><li><a href="#loop"><b>··</b>Loop</a></li><li><a href="#box"><b>25</b>Kits</a></li></ol></nav>
+<section class="journey" id="journey">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">One Post · Start To Finish</span>
+      <h2>One job post, through the whole system.</h2>
+      <p>Each step reads what the one before it saved. One real line from each kit's output. Tap a step to see the rest.</p>
+    </div>
+  </div>
+  <div class="jtrack" role="list"><a class="jstep" href="#aim"><span class="jn">01</span><code>/aim</code><span class="jq">Rank: 1 of 7. Skill 5, Market 5, Pull 5</span></a><a class="jstep" href="#interviews"><span class="jn">02</span><code>/dossier</code><span class="jq">Auditors will not rely on AI output they cannot defend. STRONG</span></a><a class="jstep" href="#answered"><span class="jn">03</span><code>/decode</code><span class="jq">The job in one sentence: be the auditor inside the product team, so the AI that audit firms build on this platform holds up in an audit file.</span></a><a class="jstep" href="#answered"><span class="jn">04</span><code>/match</code><span class="jq">Verdict: worth it, because the record shows a direct fit on two of the top three pains …</span></a><a class="jstep" href="#answered"><span class="jn">05</span><code>/tailor</code><span class="jq">Worth tailoring. The top three signals are strong matches, and the biggest gap, partners, is one you can name first.</span></a><a class="jstep" href="#connect"><span class="jn">06</span><code>/coffee</code><span class="jq">From a partner's seat, what makes you trust an audit software company?</span></a><a class="jstep" href="#interviews"><span class="jn">07</span><code>/chemistry</code><span class="jq">The one habit to fix: Say the result first, in the record's exact words, before any context.</span></a><a class="jstep" href="#interviews"><span class="jn">08</span><code>/prep</code><span class="jq">The real goal of this round: show you can tell an auditor's request from an auditor's need …</span></a><a class="jstep" href="#interviews"><span class="jn">09</span><code>/case</code><span class="jq">She named that second number herself in step 4. It was the guardrail all along.</span></a><a class="jstep" href="#offer"><span class="jn">10</span><code>/offer</code><span class="jq">… I am asking for a base salary of CAD 128,000.</span></a></div>
+</section>
+<section class="stage" id="setup">
+  <div class="wrap">
+    <div class="stage-top">
+      <div>
+        <span class="eyebrow">Stage 01 · Set Up</span>
+        <h2>One folder, one memory, a week planned.</h2>
+        <p class="job">Ten minutes of questions, once. After that no kit asks you twice. At the end of day one, the whole system sits on one page with a week planned on real dates.</p>
+      </div>
+      <ul class="kits"><li><span><code>/setup</code></span><span>One interview about you, written to memory: profile, resume copy, facts</span></li><li><span><code>/launch</code><span class="ran">Shown</span></span><span>Your whole system on one page, and week one on real dates</span></li><li><span><code>/guide</code><span class="ran">Shown</span></span><span>Lost? Where you are, and the one thing to type next</span></li><li><span><code>/start</code></span><span>The repo's router: reads memory, names the next move</span></li></ul>
+    </div>
+    <div class="io">
+      <div>
+        <div class="in"><span class="lab">What went in</span><ul><li>Her resume</li><li>Ten minutes of answers: background, target roles, where, when</li><li>For /launch: first company, and a time each morning</li></ul></div>
+        <p class="io-arrow">What came out →</p>
+      </div>
+      <div><div class="out"><div class="out-bar"><span>/guide</span><span class="file">chat answer</span></div><div class="out-body"><p class='note'>/guide, the first time it runs. Chat output, shown in full.</p><blockquote>Welcome to your Job OS, Ana.<br><br>Everything here is a conversation. Type a command, answer in your own words, and it saves what it learns in memory/ so no kit asks twice.<br><br>Five things to know:<br>1. Type / to see every kit. Type /guide when you are lost.<br>2. Answers can be short. "skip" and "not sure" always work.<br>3. Nothing is sent anywhere. You copy, you send, you post.<br>4. Start a new task with /clear. Your files stay; the chat gets light again.<br>5. Use Sonnet to make your plan last: /model sonnet. More: /guide limits. Slow typist? /guide typing.<br><br>Next: /launch &nbsp; Your first week planned, and your own page.</blockquote></div></div></div>
+    </div>
+    <div class="two" style="margin-top:28px"><div><figure class="shot"><img src="img/my-job-os.png" alt="Ana's my-job-os page" loading="lazy" width="2200" height="3000"><figcaption>/launch: her whole system on one page, in the colors she picked with /brand.</figcaption></figure></div><div><div class="out"><div class="out-bar"><span>/launch</span><span class="file">memory/week-one.md</span></div><div class="out-body"><p class='note'>/launch asked two questions: which company first, and what time each morning. Then it planned the week on real dates.</p><table><tbody><tr><td>Sat Dec 19</td><td>/tailor for <span class="x" aria-label="company hidden">XXXXXX</span>: paste the posting link</td></tr><tr><td>Sun Dec 20</td><td>Send your <span class="x" aria-label="company hidden">XXXXXX</span> application. You send it yourself.</td></tr><tr><td>Mon Dec 21</td><td>/story-miner: one voice note</td></tr><tr><td>Tue Dec 22</td><td>/circle: add 4 people, then /circle draft one</td></tr><tr><td>Wed Dec 23</td><td>/pitch for <span class="x" aria-label="company hidden">XXXXXX</span>: start the page</td></tr><tr><td>Thu Dec 24</td><td>Quiet search: nothing public. No post today.</td></tr></tbody></table><p class='note'>Every day also starts with /today and ends with scout.</p></div></div></div></div>
+  </div>
+</section>
+<section class="stage" id="aim">
+  <div class="wrap">
+    <div class="stage-top">
+      <div>
+        <span class="eyebrow">Stage 02 · Aim</span>
+        <h2>Aim at problems you already solved.</h2>
+        <p class="job">Fit, not eligibility. A short list of companies with a problem you have already solved somewhere else, each with a written reason, a gap and a first move.</p>
+      </div>
+      <ul class="kits"><li><span><code>/setup</code></span><span>Ten minutes, once. An interview about you, written to memory</span></li><li><span><code>/aim</code><span class="ran">Shown</span></span><span>5 to 10 targets from live research, scored on skill, market and your own pull</span></li><li><span><code>/scout</code></span><span>Every morning: what changed at your targets, and roles that match</span></li><li><span><code>/dossier quick</code><span class="new">New</span></span><span>Ten minutes on a company before it goes on the list</span></li></ul>
+    </div>
+    <div class="io">
+      <div>
+        <div class="in"><span class="lab">What went in</span><ul><li>Her profile and resume</li><li>Her own pull scores and her hard nos</li><li>Live careers pages: 12 postings read on Dec 18</li></ul></div>
+        <p class="io-arrow">What came out →</p>
+      </div>
+      <div><div class="out"><div class="out-bar"><span>/aim</span><span class="file">memory/target-list.md</span></div><div class="out-body"><h4>Market read</h4><p>You have three roles open today at your level in Toronto, at two companies: <span class="x" aria-label="company hidden">XXXXXXXX</span> (Product Manager, Assurance Platform, and Senior Product Manager, North American Financial Reporting) and <span class="x" aria-label="company hidden">XXXXXX</span> (Product Manager). The other audit software roles at your level are live in Amsterdam, Vancouver or the US only.</p><h4>Ranked · 4 of 7 shown</h4><table><thead><tr><th>#</th><th>Company</th><th>Bucket</th><th>Why</th><th>Skill · Market · Pull</th></tr></thead><tbody><tr><td>1</td><td><span class="x" aria-label="company hidden">XXXXXXXX</span></td><td>anchor</td><td><span class="x" aria-label="company hidden">XXXXXXXX</span> wants a product manager who can talk to auditors as a peer and shape AI in audit, and you are a former audit supervisor who built an auditor evidence portal and an AI draft with human review.</td><td>5 · 5 · 5</td></tr><tr><td>2</td><td><span class="x" aria-label="company hidden">XXXXXX</span></td><td>grower</td><td><span class="x" aria-label="company hidden">XXXXXX</span> builds AI tax research for accountants, and you have shipped AI drafts that accountants must review before they rely on them.</td><td>3 · 5 · 4</td></tr><tr><td>3</td><td><span class="x" aria-label="company hidden">XXXXXXXXXX</span></td><td>wildcard</td><td><span class="x" aria-label="company hidden">XXXXXXXXXX</span> builds AI that flags unusual journal entries for audit teams, and you wrote your old firm's guidance for testing journal entries before you moved into product.</td><td>5 · 1 · 5</td></tr><tr><td>4</td><td><span class="x" aria-label="company hidden">XXXXXXX</span></td><td>grower</td><td><span class="x" aria-label="company hidden">XXXXXXX</span> builds close management and account reconciliation software, the same area you own at Northfold today.</td><td>4 · 3 · 4</td></tr></tbody></table><h4>The gap · rank 1</h4><p>The Assurance role says you would be the main product contact for global partners. You told /setup you have never been the main contact for an outside partner building on your product.</p><h4>First move</h4><p>Apply to Product Manager, Assurance Platform on <span class="x" aria-label="company hidden">XXXXXXXX</span>'s own board by Tuesday, December 22. Lead with the evidence portal you built with 5 audit firms. Apply privately, nothing public.</p><h4>Cut · never re-propose</h4><p><span class="x" aria-label="company hidden">XXXXXXXXXXX</span>, cut 2026-12-18: you will not move to Amsterdam. Seen live: Senior Product Manager, Client Communication (audit evidence requests), Amsterdam</p><p class='note'>Right work, wrong city.</p><p class='note'>Company names are hidden here too. Every role, range and date in the full file was checked on a live careers page and linked.</p></div></div><details class="full"><summary>Open the whole file · the target list</summary><div class="out-body"><p>Updated 2026-12-18 by /aim. Review again on 2027-01-15 (four weeks out).</p>
+<h5>Profile</h5>
+<ul><li>Name: Ana Ruiz</li><li>Role queries: Product Manager, Senior Product Manager, Lead Product Manager (only with no direct reports), Product Manager, Assurance, Senior Product Manager, Audit</li><li>Where: Toronto; hybrid or remote, not on-site five days</li><li>Timeline: new job by September 2027. Employed now, no rush before then.</li><li>Edge: You sat on both sides of the audit. Four years in external audit, up to supervisor, where you wrote your firm's journal entry testing guidance. Then five years building software for finance teams and their auditors: an evidence request portal designed with 5 audit firms, and an AI variance draft that keeps a human reviewer in the loop. You can talk to auditors as a peer and to engineers as a product manager.</li><li>Good at: building tools auditors and clients both use (evidence request portal, designed with 5 audit firms, year end prep from about 3 weeks to 6 days at 4 pilots); shipping AI drafts with a required human review step (variance explanations, beta to 40 customers); owning a roadmap for reconciliations and audit readiness used by about 1,100 finance teams; turning interviews with controllers and audit seniors into a roadmap (30 interviews for 2024); writing audit method guidance a whole firm uses (journal entry testing, every engagement); talking to audit partners as a peer (former audit supervisor, CPA)</li><li>Cares about: audit and assurance software; accounting and close software for finance teams; tax and reporting tools for accountants; AI where an auditor's judgment still decides</li><li>Salary floor: NOT ANSWERED</li><li>Never: client audit work at a firm, crypto, betting, roles that manage other product managers (Group Product Manager, Director)</li><li>Quiet search: yes</li><li>Open: nothing open</li><li>Must-haves seen in postings: 12 postings read. Audit, accounting or tax domain knowledge asked or preferred in 5 of 12 (<span class="x" aria-label="company hidden">XXXXXXXX</span> x2, <span class="x" aria-label="company hidden">XXXXXXXXXXX</span>, <span class="x" aria-label="company hidden">XXXXXXXXXXXXXX</span>, <span class="x" aria-label="company hidden">XXXXXXX</span>). AI in the product or in daily work in at least 4 of 12 (<span class="x" aria-label="company hidden">XXXXXXXX</span> x2, <span class="x" aria-label="company hidden">XXXXXXXXXXX</span>, <span class="x" aria-label="company hidden">XXXXXXXXXX</span>). Years of product management asked: 3 to 5 (<span class="x" aria-label="company hidden">XXXXXXXX</span> Assurance, <span class="x" aria-label="company hidden">XXXXXXX</span>), 5+ (<span class="x" aria-label="company hidden">XXXXXX</span>, <span class="x" aria-label="company hidden">XXXXXXXXXXXXXXX</span>), 7+ (<span class="x" aria-label="company hidden">XXXXXXXX</span> Financial Reporting, <span class="x" aria-label="company hidden">XXXXXX</span> Technical PM), 8+ (<span class="x" aria-label="company hidden">XXXXXXXXXXXXXX</span>), 10+ (<span class="x" aria-label="company hidden">XXXXXXXXXX</span> x2). Working with teams you do not manage, across regions, in most.</li><li>Market read 2026-12-18: You have three roles open today at your level in Toronto, at two companies: <span class="x" aria-label="company hidden">XXXXXXXX</span> (Product Manager, Assurance Platform, and Senior Product Manager, North American Financial Reporting) and <span class="x" aria-label="company hidden">XXXXXX</span> (Product Manager). The other audit software roles at your level are live in Amsterdam, Vancouver or the US only. <span class="x" aria-label="company hidden">XXXXXXXXXXXXXXX</span>, <span class="x" aria-label="company hidden">XXXXXXX</span> and <span class="x" aria-label="company hidden">XXXXXXXXXXXXXX</span> each had a Toronto product role in your area that closed between June and July 2026, so these teams hire here, just not this week.</li></ul>
+<h5><span class="x" aria-label="company hidden">XXXXXXXX</span>   (bucket: anchor)</h5>
+<ul><li>Why: <span class="x" aria-label="company hidden">XXXXXXXX</span> wants a product manager who can talk to auditors as a peer and shape AI in audit, and you are a former audit supervisor who built an auditor evidence portal and an AI draft with human review.</li><li>Careers: <span class="inf">link hidden</span> (verified 2026-12-18)</li><li>Watch for: Product Manager, Assurance Platform; Senior Product Manager; Product Manager; Technical Product Manager</li><li>Rank: 1 of 7. Skill 5, Market 5, Pull 5</li><li>Evidence: Live on <span class="x" aria-label="company hidden">XXXXXXXXXX</span> own board: Product Manager, Assurance Platform, Toronto, hybrid 3 days a week at <span class="x" aria-label="company hidden">XXXXXXXXXXXXX</span>, posted 2026-08-25, seen 2026-12-18 (<span class="inf">link hidden</span>). Asks 3 to 5 years of product management and hands-on audit or assurance experience. Range on <span class="x" aria-label="company hidden">XXXXXXXXXX</span> own page: CAD 113,000 to 127,000. The Built In copy you saved shows CAD 115,000 to 130,000 and says it was removed 2026-06-17; <span class="x" aria-label="company hidden">XXXXXXXXXX</span> own board shows it open today. Also live: Senior Product Manager, North American Financial Reporting, Toronto hybrid, CPA strongly preferred, 7+ years across financial reporting or public accounting, CAD 135,000 to 150,000 (<span class="inf">link hidden</span>), seen 2026-12-18.</li><li>Gap: The Assurance role says you would be the main product contact for global partners. You told /setup you have never been the main contact for an outside partner building on your product.</li><li>First move: Apply to Product Manager, Assurance Platform on <span class="x" aria-label="company hidden">XXXXXXXXXX</span> own board by Tuesday, December 22. Lead with the evidence portal you built with 5 audit firms. Apply privately, nothing public.</li></ul>
+<h5><span class="x" aria-label="company hidden">XXXXXX</span>   (bucket: grower)</h5>
+<ul><li>Why: <span class="x" aria-label="company hidden">XXXXXX</span> builds AI tax research for accountants, and you have shipped AI drafts that accountants must review before they rely on them.</li><li>Careers: <span class="inf">link hidden</span> (verified 2026-12-18)</li><li>Watch for: Product Manager; Senior Product Manager; Technical Product Manager</li><li>Rank: 2 of 7. Skill 3, Market 5, Pull 4</li><li>Evidence: Live on <span class="x" aria-label="company hidden">XXXXXX</span>'s own board: Product Manager, Toronto, hybrid 2 days a week in the downtown office, posted 2026-08-10, seen 2026-12-18 (<span class="inf">link hidden</span>). Asks 5+ years of product management in B2B SaaS. Range CAD 130,000 to 150,000, Level 3 in <span class="x" aria-label="company hidden">XXXXXX</span>'s own framework. Also live: Technical Product Manager, Toronto, hybrid or mostly remote, 7+ years, Level 5, CAD 175,000 to 185,000, seen 2026-12-18.</li><li>Gap: Your resume shows audit and close work, not tax. You will be asked what you know about tax research.</li><li>First move: Apply to the Product Manager posting by Wednesday, December 23. Lead with the AI variance draft and its required review step.</li></ul>
+<h5><span class="x" aria-label="company hidden">XXXXXXXXXX</span>   (bucket: wildcard)</h5>
+<ul><li>Why: <span class="x" aria-label="company hidden">XXXXXXXXXX</span> builds AI that flags unusual journal entries for audit teams, and you wrote your old firm's guidance for testing journal entries before you moved into product.</li><li>Careers: <span class="inf">link hidden</span> (verified 2026-12-18)</li><li>Watch for: Product Manager; Senior Product Manager; Senior Product Manager, Audit &amp; Assurance</li><li>Rank: 3 of 7. Skill 5, Market 1, Pull 5</li><li>Evidence: No product role open today (checked 2026-12-18). The careers page lists one role, Data Engineer, Canada, remote. A search result showed a Senior Product Manager, Audit &amp; Assurance role for remote Canada, but the page is gone (HTTP 410), so it is not counted. <span class="x" aria-label="company hidden">XXXXXXXXXX</span> says its software analyzes all financial transactions and explains each flag, for finance and audit teams including CPA firms; based in Ottawa (<span class="inf">link hidden</span> seen 2026-12-18).</li><li>Gap: You have not built an analytics or machine learning product. Your AI work is one beta of drafted text.</li><li>First move: None until a role opens. Scout watches the board.</li></ul>
+<h5><span class="x" aria-label="company hidden">XXXXXXX</span>   (bucket: grower)</h5>
+<ul><li>Why: <span class="x" aria-label="company hidden">XXXXXXX</span> builds close management and account reconciliation software, the same area you own at Northfold today.</li><li>Careers: <span class="inf">link hidden</span> (verified 2026-12-18)</li><li>Watch for: Product Manager - Financial Close; Product Manager, Consolidation; Product Manager; Senior Product Manager</li><li>Rank: 4 (tied) of 7. Skill 4, Market 3, Pull 4</li><li>Evidence: No product role open today (checked 2026-12-18; the board shows sales, services and data roles in Etobicoke). Product Manager, Consolidation, hybrid, closed, removed 2026-07-16 per Built In (<span class="inf">link hidden</span>). Product Manager - Financial Close, hybrid, Etobicoke, 3 to 5 years, closed, removed 2026-01-21 per Built In (<span class="inf">link hidden</span>).</li><li>Gap: Consolidation across many legal entities is not on your resume.</li><li>First move: None until a role opens. Scout watches the board.</li></ul>
+<h5><span class="x" aria-label="company hidden">XXXXXXXXXXXXXXX</span>   (bucket: anchor)</h5>
+<ul><li>Why: <span class="x" aria-label="company hidden">XXXXXXXXXXXXXXX</span> builds AI for tax, audit and accounting work in Toronto, and you have built for both finance teams and their auditors.</li><li>Careers: <span class="inf">link hidden</span> (verified 2026-12-18)</li><li>Watch for: Senior Product Manager; Product Manager; Senior Product Manager, <span class="x" aria-label="company hidden">XXXXXXXXX</span></li><li>Rank: 4 (tied) of 7. Skill 4, Market 3, Pull 4</li><li>Evidence: Senior Product Manager, <span class="x" aria-label="company hidden">XXXXXXXXX</span> Tax, Audit &amp; Accounting (corporate), Toronto, hybrid, 5+ years, CAD 126,000 to 176,000, closed, removed 2026-07-10 per Built In (<span class="inf">link hidden</span>). Product Manager, AI Tax Prep, Toronto, hybrid, closed, removed 2026-06-09 per Built In (<span class="inf">link hidden</span>). The board feed loads but hides locations, and a title search found no Toronto product manager role today (checked 2026-12-18). Roles load by script, check by hand.</li><li>Gap: The closed roles centred on tax. You have no tax practice on your resume.</li><li>First move: Open the careers page by hand on Monday, December 21 and filter by Toronto. Scout watches it after that.</li></ul>
+<h5><span class="x" aria-label="company hidden">XXXXXX</span>   (bucket: anchor)</h5>
+<ul><li>Why: <span class="x" aria-label="company hidden">XXXXXX</span>, the new name for <span class="x" aria-label="company hidden">XXXXXXXXXX</span>, builds audit software and hired remote Canada product managers, and you have built tools for audit teams.</li><li>Careers: <span class="inf">link hidden</span> (verified 2026-12-18)</li><li>Watch for: Senior Product Manager, Audit; Product Manager; Senior Product Manager</li><li>Rank: 6 of 7. Skill 3, Market 2, Pull 3</li><li>Evidence: No product role open today (checked 2026-12-18; 25 roles, none in product). Senior Product Manager, Audit (Remote), hiring remotely in Canada, 5+ years, closed, removed 2025-09-23 per Built In (<span class="inf">link hidden</span>). <span class="x" aria-label="company hidden">XXXXXXXXXX</span> became <span class="x" aria-label="company hidden">XXXXXX</span> on 2026-03-09 (<span class="inf">link hidden</span>).</li><li>Gap: <span class="x" aria-label="company hidden">XXXXXX</span> sells to internal audit and risk teams. Your audit years were external audit.</li><li>First move: None until a role opens. Scout watches the board.</li></ul>
+<h5><span class="x" aria-label="company hidden">XXXXXXXXXXXXXX</span>   (bucket: anchor)</h5>
+<ul><li>Why: <span class="x" aria-label="company hidden">XXXXXXXXXXXXXX</span> runs a professional audit workflow product from North York and prefers audit domain experience, which you have from four years in the field.</li><li>Careers: <span class="inf">link hidden</span> (verified 2026-12-18)</li><li>Watch for: Lead Product Manager; Senior Product Manager; Product Manager</li><li>Rank: 7 of 7. Skill 4, Market 2, Pull 2</li><li>Evidence: No Toronto product role open today (checked 2026-12-18; a Toronto search returns 2 roles, neither in product). Lead Product Manager, Professional Audit workflow, North York, in-office, 8+ years, CAD 96,300 to 146,175, closed, removed 2026-06-18 per Built In (<span class="inf">link hidden</span>). Scored 2, not 3: that role was in-office and closed exactly six months ago.</li><li>Gap: The last role asked for 8+ years of product management and full office days. You have about five years as a product manager and want hybrid or remote.</li><li>First move: None until a role opens. Scout watches the board.</li></ul>
+<h5>Cut (never re-propose)</h5>
+<ul><li><span class="x" aria-label="company hidden">XXXXXXXXXXX</span>, cut 2026-12-18: you will not move to Amsterdam. Seen live: Senior Product Manager, Client Communication (audit evidence requests), Amsterdam, posted 2026-12-10 (<span class="inf">link hidden</span>). Skill 5, Market 3.</li><li><span class="x" aria-label="company hidden">XXXXXX</span>, cut 2026-12-18: you will not move to Vancouver. Seen live: Lead Product Manager, Accounting Core, Vancouver, hybrid, posted 2026-12-18 (<span class="inf">link hidden</span>). Skill 4, Market 3.</li></ul>
+<h5>Seen but not proposed</h5>
+<ul><li><span class="x" aria-label="company hidden">XXXXXXXXXX</span>, Principal/Staff Product Manager, Platform and Risk Advisory, <span class="inf">link hidden</span> seen 2026-12-18: remote USA or San Francisco only, 10+ years.</li><li><span class="x" aria-label="company hidden">XXXXXX</span>, Group Product Manager - Financial Services, <span class="inf">link hidden</span> seen 2026-12-18: manages product managers, payments not accounting.</li><li><span class="x" aria-label="company hidden">XXXXXXXXXXXX</span>, Senior Product Manager, Clients &amp; Accounts, <span class="inf">link hidden</span> seen 2026-12-18: remote Canada, but consumer investing, not your domain.</li><li><span class="x" aria-label="company hidden">XXXXXX</span>, Product Manager, Credit &amp; Risk, <span class="inf">link hidden</span> seen 2026-12-18: Toronto hybrid, but credit and risk, not audit or accounting.</li><li><span class="x" aria-label="company hidden">XXXXXXXX</span>, Group Product Manager - <span class="x" aria-label="company hidden">XXXXXXXXXXXXXXX</span>, <span class="inf">link hidden</span> seen 2026-12-18: mentors and leads a team; you said no people management yet.</li></ul>
+<h5>To check</h5>
+<ul><li>Nothing open. <span class="x" aria-label="company hidden">XXXXXXXXX</span>, <span class="x" aria-label="company hidden">XXXXXX</span> and <span class="x" aria-label="company hidden">XXXXXXX</span> were settled by /scout on 2026-12-18: no product manager role at any of them. See memory/briefs/2026-12-18-target-brief.md.</li></ul>
+<h5>Sources</h5>
+<ul><li><span class="inf">link hidden</span> (seen 2026-12-18)</li><li><span class="inf">link hidden</span> (seen 2026-12-18)</li><li><span class="inf">link hidden</span> (seen 2026-12-18)</li><li><span class="inf">link hidden</span> (saved 2026-12-18)</li><li><span class="inf">link hidden</span> (seen 2026-12-18)</li><li><span class="inf">link hidden</span> (seen 2026-12-18)</li><li><span class="inf">link hidden</span> (seen 2026-12-18)</li><li><span class="inf">link hidden</span> (seen 2026-12-18)</li><li><span class="inf">link hidden</span> (seen 2026-12-18)</li><li><span class="inf">link hidden</span> (seen 2026-12-18)</li><li><span class="inf">link hidden</span> (seen 2026-12-18)</li><li><span class="inf">link hidden</span> (seen 2026-12-18)</li><li><span class="inf">link hidden</span> (seen 2026-12-18)</li><li><span class="inf">link hidden</span> (seen 2026-12-18)</li><li><span class="inf">link hidden</span> (seen 2026-12-18)</li><li><span class="inf">link hidden</span> (seen 2026-12-18)</li><li><span class="inf">link hidden</span> (seen 2026-12-18)</li><li><span class="inf">link hidden</span> (seen 2026-12-18)</li><li><span class="inf">link hidden</span> (seen 2026-12-18)</li><li><span class="inf">link hidden</span> (seen 2026-12-18)</li><li><span class="inf">link hidden</span> (seen 2026-12-18)</li><li><span class="inf">link hidden</span> (seen 2026-12-18)</li><li><span class="inf">link hidden</span> (seen 2026-12-18)</li><li><span class="inf">link hidden</span> (seen 2026-12-18)</li><li><span class="inf">link hidden</span> (seen 2026-12-18)</li><li><span class="inf">link hidden</span> (seen 2026-12-18)</li></ul></div></details></div>
+    </div>
+    
+<div class="shots"><figure class="shot"><img src="img/target-list.png" alt="The target list page the kit wrote, company names blacked out" loading="lazy" width="2200" height="1800"><figcaption>The page /aim writes next to the markdown. Top of it, names hidden.</figcaption></figure></div>
+  </div>
+</section>
+<section class="stage" id="position">
+  <div class="wrap">
+    <div class="stage-top">
+      <div>
+        <span class="eyebrow">Stage 03 · Position</span>
+        <h2>You are the product. Position it like one.</h2>
+        <p class="job">Alternatives first, title last. Most people start with the title. Then the one-liner, the headline and the About all come from the same proof.</p>
+      </div>
+      <ul class="kits"><li><span><code>/position</code><span class="new">New</span><span class="ran">Shown</span></span><span>Alternatives, what only you bring, the one-liner, headlines, About</span></li></ul>
+    </div>
+    <div class="io">
+      <div>
+        <div class="in"><span class="lab">What went in</span><ul><li>Her resume and profile from <code>/setup</code></li><li>The target post</li><li>Five questions, one at a time, answered in her own words</li></ul></div>
+        <p class="io-arrow">What came out →</p>
+      </div>
+      <div><div class="out"><div class="out-bar"><span>/position</span><span class="file">memory/positioning.md</span></div><div class="out-body"><h4>One-liner</h4><p class='big'>Four years auditing, five building audit readiness software: I know the difference between what an auditor asks for and what they need.</p><h4>Alternatives · first</h4><p class='note'>What a hiring manager does if they do not hire her:</p><ol><li>A Big Four audit manager with PCAOB files who wants to move into product.</li><li>Promote a senior auditor or consultant already inside <span class="x" aria-label="company hidden">XXXXXXXX</span>.</li><li>A general SaaS product manager with no audit background.</li><li>Leave the seat empty and stretch the other platform PMs.</li></ol><h4>Positioning statement · private</h4><blockquote>Unlike a Big Four audit manager who wants to try product, I have five years of shipping software with engineering and design. Unlike a general SaaS PM, I did the fieldwork.</blockquote><h4>Headline she picked</h4><p>Built an evidence portal with 5 audit firms. Year end prep at 4 pilot customers went from about 3 weeks to 6 days. CPA. Product Manager, audit readiness.</p><h4>Not this</h4><p>Not a partner or channel manager. She has never been the main contact for an outside partner building on a product.</p></div></div><details class="full"><summary>Open the whole file · positioning.md</summary><div class="out-body"><p>Built: 2026-12-18. From: resume (memory/resume/original.md), profile, facts, this conversation. Aimed at: <span class="x" aria-label="company hidden">XXXXXXXX</span>, Product Manager, Assurance Platform (memory/postings/2026-12-18-<span class="x" aria-label="company hidden">XXXXXXXX</span>-product-manager-assurance-platform.md, closed listing). Sample candidate. Ana Ruiz is invented for the Build with Jose site.</p>
+<p>The search is quiet (profile: "Employed at Northfold, so the search is quiet"). Nothing public below says she is looking.</p>
+<h5>One-liner</h5>
+<p>Four years auditing, five building audit readiness software: I know the difference between what an auditor asks for and what they need.</p>
+<h5>The canvas</h5>
+<table><thead><tr><th>The alternatives</th><th>1. A Big Four audit manager with PCAOB files who wants to move into product. 2. Promote a senior auditor or consultant already inside <span class="x" aria-label="company hidden">XXXXXXXX</span>. 3. A general SaaS product manager with no audit background. 4. Leave the seat empty and stretch the other platform PMs. (All <span class="inf">Inference</span> from the posting; Ana corrected the list, see facts 2026-12-18.)</th></tr></thead><tbody><tr><td>What only I bring</td><td>1. Both sides of the evidence request: CPA, four years of audit fieldwork up to supervisor, then five years in product (proof: resume, Brennan Kay LLP 2015 to 2019, Northfold 2019 to now). 2. Software built with audit firms, with a measured result (proof: "Built an evidence request portal for external auditors, designed with 5 audit firms. Year end prep at 4 pilot customers went from about 3 weeks to 6 days."). 3. Audit method turned into rules people follow (proof: "Wrote the firm's guidance for testing journal entries, used on every engagement." and "Wrote requirements for the bank reconciliation matching rules."). 4. AI shipped with the reviewer kept in (proof: "Launched an AI draft of variance explanations as a beta to 40 customers, with a required human review step.").</td></tr><tr><td>The value</td><td>1. Turns auditor feedback into the real need, so the team builds the right thing the first time. 2. Shortens the back and forth between auditors and the people they audit (about 3 weeks to 6 days at 4 pilots). 3. Writes methodology into the product so it holds up on every engagement. 4. Puts AI where it helps an audit and keeps a person signing off where the method needs one (no number yet, the decision is the proof).</td></tr><tr><td>Who cares most</td><td>Audit and assurance software teams that sell to audit firms, where an auditor's judgment has to show up in the product. Canadian or global teams working to international standards, in Toronto or remote Canada. Right now: teams adding AI to audit workflows.</td></tr><tr><td>Category</td><td>Product Manager, audit and assurance software. Second: Product Manager, accounting or finance software.</td></tr></tbody></table>
+<h5>Positioning statement (private)</h5>
+<p>For audit and assurance software teams who need auditor feedback turned into the right requirements, and AI added without breaking the method, I am a product manager and CPA who knows what an auditor asks for and what they actually need. Unlike a Big Four audit manager who wants to try product, I have five years of shipping software with engineering and design. Unlike a general SaaS PM, I did the fieldwork. Here is the proof: I built an evidence request portal with five audit firms, and year end prep at four pilot customers went from about three weeks to six days.</p>
+<h5>Headlines</h5>
+<ol><li>Plain: Product Manager and CPA. I build audit readiness software for finance teams and their auditors. Four years in external audit, five in product.</li><li>Problem first: Year end prep can take three weeks of back and forth with auditors. I build the software that shortens it. CPA, former audit supervisor, Product Manager at Northfold.</li><li>Proof first: Built an evidence portal with 5 audit firms. Year end prep at 4 pilot customers went from about 3 weeks to 6 days. CPA. Product Manager, audit readiness.</li></ol>
+<p>Picked: 3 (also in memory/voice/headline.md)</p>
+<h5>About</h5>
+<p>I build software for finance teams and the auditors who check their work. I am a CPA. I spent four years in external audit before I moved into product, so I have sat on both sides of the evidence request.</p>
+<p>At Northfold I built an evidence request portal for external auditors, designed with five audit firms. At four pilot customers, year end prep went from about three weeks to six days. Before that, at Brennan Kay LLP, a mid-size Canadian audit firm, I wrote the firm's guidance for testing journal entries. It was used on every engagement.</p>
+<p>Support and sales send me the tickets where an auditor is pushing back on a customer. My job is to work out what the auditor actually needs, which is often not what the request says. I also ran 30 interviews with controllers and audit seniors to set our 2024 roadmap.</p>
+<p>Right now I am working on where AI helps a review and where a person has to stay in the loop. Our AI draft of variance explanations went to 40 beta customers with a required human review step. Outside work, I mentor CPA students on audit.</p>
+<h5>30 second intro</h5>
+<p>I'm Ana. I'm a CPA. I spent four years as an external auditor, then moved into product. Now I'm a product manager at Northfold. I work on the part that gets customers ready for their audit. The work I'm proudest of is an evidence portal we built with five audit firms. At four pilot customers, year end prep went from about three weeks to six days. I like audit software because I still think like the auditor on the other side.</p>
+<p>(Said out loud once. She stumbled on "reconciliation and audit readiness", so that line became "the part that gets customers ready for their audit".)</p>
+<h5>Not this</h5>
+<ul><li>Not a general SaaS product manager. Postings with no audit, accounting or finance users are not her lane.</li><li>Not a practising auditor or an audit methodology lead. She left fieldwork in 2019 and her standards depth is Canadian, not PCAOB.</li><li>Not a partner or channel manager. She has never been the main contact for an outside partner building on a product.</li></ul>
+<h5>The honest gaps against the <span class="x" aria-label="company hidden">XXXXXXXX</span> post</h5>
+<ul><li>Partner contact: the post wants the "primary product contact for global partners". Fact 2026-12-18: "I have never been the main contact for an outside partner building on our product." Say this plainly, lead with the five audit firms she designed the portal with, which is the closest real thing.</li><li>Standards: the post asks for ISA, GAAS and PCAOB. Her audits were Canadian owner-managed and mid-market files. Canada adopts the ISAs as Canadian Auditing Standards (CAS), so her CAS work is ISA work in Canadian form (source: <a href="https://frascanada.ca/en/aasb/about/international-activities" rel="noopener">FRAS Canada, AASB international activities</a>). PCAOB is a real gap.</li><li><span class="x" aria-label="company hidden">XXXXXXXX</span> experience: user level only. Fact 2026-12-18: used <span class="x" aria-label="company hidden">XXXXXXXXXXXXXXXXXXXXXXX</span> on every file as staff and senior, never configured it.</li><li>Platform thinking: her products are used by end users (finance teams and auditors), not consumed by other product teams. No proof on file for platform work.</li><li>Global: teams in Toronto and Lisbon. That is two sites, not a multi-market product.</li></ul>
+<h5>Untranslated experience</h5>
+<p>"Brennan Kay LLP" means nothing to a global team. Translated: a mid-size Canadian audit firm, owner-managed and mid-market clients, led fieldwork teams of 3 to 5, rose from staff to supervisor in four years. "CPA, Ontario" translated for an international reader: the Canadian professional accounting designation, the equivalent of a chartered accountant.</p>
+<h5>Dropped</h5>
+<ul><li>"Work with engineering, design, sales and support." Every alternative has this. Dropped from what only I bring.</li><li>"Stakeholder management", "cross-functional". Same reason.</li></ul>
+<h5>Who cares most, against the target list</h5>
+<p><code>memory/target-list.md</code> is not built yet, so there is nothing to check against. Run /aim next, and point it at audit and assurance software teams.</p>
+<h5>What do I really have</h5>
+<ul><li>Trust: her former audit manager, now a partner at a mid-size firm (fieldwork). A controller who piloted the evidence portal (product work).</li><li>The unwritten decision: in the evidence portal, auditors request evidence against a specific account and assertion, not as a free text list. Never in a spec. Requests stopped coming back a second time.</li><li>What people come to me for: support and sales send her tickets where an auditor is pushing back on a customer. She works out what the auditor actually needs.</li><li>Outside the title: mentors CPA students on audit, about four a year.</li></ul>
+<h5>Trace</h5>
+<table><thead><tr><th>Line</th><th>Source</th></tr></thead><tbody><tr><td>Four years auditing</td><td>resume: Brennan Kay LLP, Audit Staff 2015 to Audit Supervisor 2019</td></tr><tr><td>Five building audit readiness software</td><td>resume: Northfold, Product Analyst 2019 to 2021, Product Manager, Reconciliation and Audit Readiness 2021 to now</td></tr><tr><td>What an auditor asks for vs what they need</td><td>facts 2026-12-18 (position, what people come to you for); posting: "close the gap between what auditors ask for and what they need"</td></tr><tr><td>CPA</td><td>resume: "CPA, Chartered Professional Accountants of Ontario, 2018"</td></tr><tr><td>Former audit supervisor</td><td>resume: "Audit Supervisor · 2018 to 2019"</td></tr><tr><td>Evidence portal with 5 audit firms, about 3 weeks to 6 days at 4 pilots</td><td>resume: Northfold PM bullet 2</td></tr><tr><td>Journal entry testing guidance, every engagement</td><td>resume: Brennan Kay bullet 3</td></tr><tr><td>Bank reconciliation matching rules</td><td>resume: Product Analyst bullet 1</td></tr><tr><td>AI variance draft, 40 beta customers, required human review</td><td>resume: Northfold PM bullet 3</td></tr><tr><td>No number for the AI draft yet</td><td>facts 2026-12-18 (position, the value)</td></tr><tr><td>30 interviews with controllers and audit seniors, 2024 roadmap</td><td>resume: Northfold PM bullet 4</td></tr><tr><td>Mid-size Canadian firm, owner-managed and mid-market, teams of 3 to 5</td><td>profile; resume: Brennan Kay bullet 1</td></tr><tr><td>Support and sales send auditor pushback tickets</td><td>facts 2026-12-18 (position, what people come to you for)</td></tr><tr><td>Account and assertion requests decision</td><td>facts 2026-12-18 (position, a decision nobody wrote down)</td></tr><tr><td>Mentors CPA students</td><td>facts 2026-12-18 (position, outside the title)</td></tr><tr><td>Trusted by former audit manager and a pilot controller</td><td>facts 2026-12-18 (position, who already trusts your work); facts 2026-12-18 /setup</td></tr><tr><td>Never main contact for an outside partner</td><td>facts 2026-12-18 /setup</td></tr><tr><td><span class="x" aria-label="company hidden">XXXXXXXXXXXXXXXXXXXXXXX</span>, user level</td><td>facts 2026-12-18 (position, <span class="x" aria-label="company hidden">XXXXXXXX</span> software experience)</td></tr><tr><td>Toronto and Lisbon</td><td>resume: Northfold PM bullet 5</td></tr><tr><td>CAS adopted from ISA</td><td><a href="https://frascanada.ca/en/aasb/about/international-activities" rel="noopener">FRAS Canada, AASB international activities</a></td></tr><tr><td>Alternatives list</td><td><span class="inf">Inference</span> from the posting, corrected by Ana: facts 2026-12-18 (position, the alternatives)</td></tr><tr><td>Quiet search</td><td>profile: Constraints</td></tr></tbody></table></div></details></div>
+    </div>
+    
+  </div>
+</section>
+<section class="stage" id="found">
+  <div class="wrap">
+    <div class="stage-top">
+      <div>
+        <span class="eyebrow">Stage 04 · Get Found</span>
+        <h2>Post the true stories you already have.</h2>
+        <p class="job">The best thing you will ever post already happened to you. Mine it once, write it in your own voice, give it your own look, and post one or two a week.</p>
+      </div>
+      <ul class="kits"><li><span><code>/story-miner</code><span class="ran">Shown</span></span><span>Mines your own record for true stories, into a ledger you draft from for months</span></li><li><span><code>/voice-and-tone</code><span class="ran">Shown</span></span><span>Learns how you write, drafts posts in that voice, throws out what is not you</span></li><li><span><code>/brand</code><span class="ran">Shown</span></span><span>Your colors, fonts, name and link, with a preview of a post, a slide and a video frame</span></li><li><span><code>/teaser-video</code><span class="ran">Shown</span></span><span>One story into a carousel PDF or a 20 to 25 second silent video</span></li></ul>
+    </div>
+    <div class="io">
+      <div>
+        <div class="in"><span class="lab">What went in</span><ul><li>Her resume and her own words already on file</li><li>One voice note: her hardest project</li><li>No past posts. Her search is quiet</li></ul></div>
+        <p class="io-arrow">What came out →</p>
+      </div>
+      <div><div class="out"><div class="out-bar"><span>/story-miner</span><span class="file">memory/story-ledger.md</span></div><div class="out-body"><p class='note'>8 entries, from her resume, her own words on file, and one voice note about her hardest project.</p><h4>One entry</h4><p><b>I kept the review step required</b> · type: decision</p><blockquote>“In the beta a few customers asked me to turn it off. Their point was fair. If I have to review every draft, where is the time saving?”</blockquote><blockquote>“When I read an explanation on a file, the first thing I asked was who wrote this and who approved it. An auditor will ask that. And the software is not an answer. Not for an auditor.”</blockquote><p>lane: The clearest case of building for what the auditor will ask, not what the customer asked for.</p><h4>Private · checked first</h4><p>Never name Northfold customers or the five audit firms. Nothing that says you are looking.</p></div></div></div>
+    </div>
+    <div class="two" style="margin-top:28px"><div><div class="out"><div class="out-bar"><span>/voice-and-tone</span><span class="file">memory/voice/drafts/…-review-step.md</span></div><div class="out-body"><p class='note'>Her voice profile is marked THIN: no past posts, so it learned from the voice note and three chat answers, and wrote one draft only.</p><blockquote>In the beta, a few customers asked me to turn off the review step.<br><br>At work, our product has an AI that writes the first draft of a variance explanation. Why an account moved from last year. A person has to review it.<br><br>Their point was fair. If I have to review every draft, where is the time saving?<br><br>But I was an auditor for four years. On a file, the first thing I asked was who wrote this and who approved it. An auditor will ask that. And the software is not an answer.<br><br>So I kept the review step required. Reviewers kept about 6 in 10 drafts with small edits. I think that is ok? I am honestly not sure.<br><br>It went to everyone in 2025, review step still required. I do not have a before and after number for time. I still think it was right. But I would like the number.</blockquote><h4>Thrown away</h4><p>“So the review step stayed required.” : passive. In every sample she says what she did.</p><p>Her reason: “It did not stay. I kept it. It was my call, and people should know who made it.”</p></div></div></div><div><figure class="shot"><img src="img/brand-preview.png" alt="The brand preview page the kit wrote" loading="lazy" width="1280" height="760"><figcaption>/brand: her colors, font and sign-off, with a preview. She chose dark green and wrote “Never: bright orange”.</figcaption></figure></div></div><div class="head" style="margin:56px 0 0"><span class="eyebrow">/teaser-video · Carousel</span><p>Six slides, rendered as a PDF she can upload. Her search is quiet, so the kit stopped. She said: “Make the carousel anyway. It stays on my computer. I will not post it until my search can be public.” <a href='samples/review-step-carousel.pdf'>Open the PDF</a>.</p></div><div class="shots car"><figure class="shot"><img src="img/carousel-1.png" alt="Carousel slide 1 of 6" loading="lazy" width="575" height="720"><figcaption>Slide 1</figcaption></figure><figure class="shot"><img src="img/carousel-2.png" alt="Carousel slide 2 of 6" loading="lazy" width="575" height="720"><figcaption>Slide 2</figcaption></figure><figure class="shot"><img src="img/carousel-3.png" alt="Carousel slide 3 of 6" loading="lazy" width="575" height="720"><figcaption>Slide 3</figcaption></figure><figure class="shot"><img src="img/carousel-4.png" alt="Carousel slide 4 of 6" loading="lazy" width="575" height="720"><figcaption>Slide 4</figcaption></figure><figure class="shot"><img src="img/carousel-5.png" alt="Carousel slide 5 of 6" loading="lazy" width="575" height="720"><figcaption>Slide 5</figcaption></figure><figure class="shot"><img src="img/carousel-6.png" alt="Carousel slide 6 of 6" loading="lazy" width="575" height="720"><figcaption>Slide 6</figcaption></figure></div>
+  </div>
+</section>
+<section class="stage" id="answered">
+  <div class="wrap">
+    <div class="stage-top">
+      <div>
+        <span class="eyebrow">Stage 05 · Get Answered</span>
+        <h2>A job post is the team telling you what they are losing.</h2>
+        <p class="job">Read the post for the problem behind it. Rank the pains. Lead with your strongest real proof, quoted word for word. Name the gap before they find it.</p>
+      </div>
+      <ul class="kits"><li><span><code>/decode</code><span class="new">New</span><span class="ran">Shown</span></span><span>One post and one resume on one page: the real asks, the problem, 3 lines to lead with, the gap</span></li><li><span><code>/match</code><span class="new">New</span><span class="ran">Shown</span></span><span>Every pain in a posting, ranked, matched to your proof or marked as a gap</span></li><li><span><code>/audit</code><span class="ran">Shown</span></span><span>Your resume read the way a hiring manager reads it: ten seconds, then deep</span></li><li><span><code>/rewrite</code><span class="ran">Shown</span></span><span>The audit's fixes, worked with you one question at a time. Nothing invented</span></li><li><span><code>/tailor</code><span class="ran">Shown</span></span><span>One resume shaped for one posting, with the honest gap report</span></li><li><span><code>/resume-formats</code><span class="ran">Shown</span></span><span>Case study, memo and other formats, matched to the reader</span></li><li><span><code>/pitch</code></span><span>A page in the company's own brand that pitches you for the role</span></li></ul>
+    </div>
+    <div class="io">
+      <div>
+        <div class="in"><span class="lab">What went in</span><ul><li>The job post, saved because posts close</li><li>Her resume, untouched</li><li>For /audit: five probe questions about what the page does not say</li></ul></div>
+        <p class="io-arrow">What came out →</p>
+      </div>
+      <div><div class="out"><div class="out-bar"><span>/decode</span><span class="file">decode-sample.html</span></div><div class="out-body"><h4>The job · one line</h4><p class='big'>Be the auditor inside the product team, so the AI that audit firms build on this platform holds up in an audit file.</p><h4>Lead with · word for word</h4><ol><li>“Launched an AI draft of variance explanations as a beta to 40 customers, with a required human review step.”</li><li>“Built an evidence request portal for external auditors, designed with 5 audit firms. Year end prep at 4 pilot customers went from about 3 weeks to 6 days.”</li><li>“Wrote the firm's guidance for testing journal entries, used on every engagement.” <span class='inf'>Buried at the bottom of an older role</span></li></ol><h4>Stop worrying about</h4><p>Familiarity with ISA, GAAS, PCAOB / Experience with <span class="x" aria-label="company hidden">XXXXXXXX</span>'s audit or engagement software / Global or multi-market product environment</p><p class='note'>The whole decode is one printable page. <a href='samples/decode.html'>Open it</a>.</p></div></div></div>
+    </div>
+    <div class="two" style="margin-top:28px"><div><div class="out"><div class="out-bar"><span>/match</span><span class="file">memory/matches/…</span></div><div class="out-body"><p><b>Verdict: worth it</b>, because the record shows a direct fit on two of the top three pains: AI in audit work that a reviewer signs off, and audit practice brought into product decisions.</p><table><thead><tr><th>Pain, ranked</th><th>Rung</th><th>Her proof</th></tr></thead><tbody><tr><td>They have to define AI for audit that holds up methodologically</td><td>Budget</td><td>Direct fit. One difference to say out loud: it was built for the finance team being audited, not for the auditor.</td></tr><tr><td>The product team builds what auditors ask for, not what they need</td><td>Real</td><td>Direct fit: four years of external audit at Brennan Kay LLP; “Wrote the firm's guidance for testing journal entries, used on every engagement”</td></tr><tr><td>Global partners need one product contact who turns their needs into platform work</td><td>Real</td><td><b>Gap.</b> Nearest: the 5 audit firms as design partners on the portal.</td></tr></tbody></table><h4>Find out first</h4><p>When an AI output lands in an engagement file today, what does the reviewer see, and who signs it off?</p></div></div><details class="full"><summary>Open the whole file · the match</summary><div class="out-body"><p>Read: 2026-12-18. Posting: memory/postings/2026-12-18-<span class="x" aria-label="company hidden">XXXXXXXX</span>-product-manager-assurance-platform.md (closed: Built In says it was removed on Jun 17, 2026; <span class="x" aria-label="company hidden">XXXXXXXXXX</span> own board not checked). Dossier: none. Verdict: worth it, because the record shows a direct fit on two of the top three pains: AI in audit work that a reviewer signs off, and audit practice brought into product decisions.</p>
+<p>SAMPLE CANDIDATE. Ana Ruiz is invented. The posting and every <span class="x" aria-label="company hidden">XXXXXXXX</span> line are real and quoted from the source above.</p>
+<h5>The lead</h5>
+<ul><li>Lead with: they have to decide what AI-assisted audit should look like, and it has to hold up methodologically.</li><li>The offer: You need someone to "help define what AI-assisted audit should look like, what makes sense methodologically". I have shipped AI into audit readiness work at Northfold, a close management software company: an AI draft of variance explanations, beta to 40 customers, with a required human review step so every explanation has a named approver, released to all customers in 2025.</li><li>The honest gap: I have never been the main contact for an outside partner building on our product; the nearest real thing is 6 months of monthly design reviews with 5 audit firms on the evidence portal. Before applying I can ask Priya, now a partner at a mid-size firm, how her firm gets its requests to its audit software vendor, and in the first 90 days I would map how each global partner's requests reach the roadmap today.</li><li>Find out first: 1. When an AI output lands in an engagement file today, what does the reviewer see, and who signs it off? 2. How do global partner requests reach the <span class="x" aria-label="company hidden">XXXXXXXXXXXXXXX</span> roadmap now, and who decides when two partners want opposite things? 3. Which of ISA, GAAS and PCAOB drives the most platform decisions, and where do partner solutions differ by market?</li></ul>
+<h5>Top three pains</h5>
+<ol><li>They have to define AI for audit that holds up methodologically (budget) | "Contribute your expertise to the development of AI-driven product capabilities, help define what AI-assisted audit should look like, what makes sense methodologically, and where AI creates real value for auditors." | Direct fit: "Launched an AI draft of variance explanations as a beta to 40 customers, with a required human review step." Probe: reviewers kept about 6 in 10 drafts with small edits, general release in 2025 with review still required. One difference to say out loud: it was built for the finance team being audited, not for the auditor. | number: about 6 in 10 drafts kept, 40 beta customers</li><li>The product team builds what auditors ask for, not what they need (real) | "Bring credible audit practice perspective into product decisions, helping teams bridge the gap between what auditors say they want and what they actually need." | Direct fit: four years of external audit at Brennan Kay LLP; "Wrote the firm's guidance for testing journal entries, used on every engagement"; "Built an evidence request portal for external auditors, designed with 5 audit firms." | number: year end prep at 4 pilot customers went from about 3 weeks to 6 days</li><li>Global partners need one product contact who turns their needs into platform work (real) | "Act as a primary product contact for global partners, translating their needs into actionable platform improvements." | Gap: facts.md says "I have never been the main contact for an outside partner building on our product." Nearest: the 5 audit firms as design partners on the portal. | number: none</li></ol>
+<h5>Every pain</h5>
+<table><thead><tr><th>Posting line</th><th>The pain</th><th>Rung</th><th>Who feels it</th><th>Bucket</th><th>Proof</th></tr></thead><tbody><tr><td>"Contribute your expertise to the development of AI-driven product capabilities, help define what AI-assisted audit should look like, what makes sense methodologically, and where AI creates real value for auditors." Also: "<span class="x" aria-label="company hidden">XXXXXXXX</span> sees AI not as an add-on, but as the future foundation of audit" and "at a pivotal moment".</td><td>The AI plan is being defined now, and nobody on the team can yet say which AI outputs an auditor can rely on.</td><td>Budget: a company-level bet ("future foundation"), "pivotal moment", "new vacancy".</td><td>Executive above the hiring manager, then the hiring manager</td><td>Direct fit</td><td>AI variance draft, 40 customers, required review; probe: about 6 in 10 kept, released 2025. Built for preparers, not auditors.</td></tr><tr><td>"Bring credible audit practice perspective into product decisions, helping teams bridge the gap between what auditors say they want and what they actually need." Also: "Serve as a key internal subject matter expert on assurance workflows and financial audit methodology" and "Meaningful hands-on experience in financial audit or assurance".</td><td>Requests from auditors go straight onto the roadmap, and no one in product has done the work to tell a request from a need.</td><td>Real: "you will" outcome, named customer group (auditors).</td><td>Hiring manager, product and engineering team</td><td>Direct fit</td><td>4 years external audit, staff to supervisor; journal entry testing guidance, made firm standard in 2018 (probe); 30 interviews with controllers and audit seniors.</td></tr><tr><td>"Act as a primary product contact for global partners, translating their needs into actionable platform improvements." Also: "Engage with global partners and key customers at a professional, peer level" and "Exposure to platform thinking: building capabilities that are consumed by downstream partners or product teams rather than end users directly."</td><td>Partners build their own solutions on this platform, and their needs have no single owner on the product side.</td><td>Real: named customer group, "primary product contact".</td><td>Partners, then the hiring manager</td><td>Gap</td><td>Not on record: "I have never been the main contact for an outside partner building on our product." Nearest: 5 audit firms as design partners for 6 months (probe).</td></tr><tr><td>"Ensure that platform features are developed to enable and support compliant solutions." Also: "Familiarity with audit standards and regulatory frameworks relevant to financial engagements (e.g., ISA, GAAS, PCAOB)."</td><td>A platform feature that does not support a compliant audit becomes every partner's problem.</td><td>Real: named outcome ("compliant").</td><td>Partners and the firms that use them</td><td>Adjacent, not identical</td><td>CPA Ontario 2018 and four years of fieldwork. The record names no standard, and no work against ISA, GAAS or PCAOB.</td></tr><tr><td>"Own the product roadmap, collaborate with other PMs to ensure key pain points/solutions are understood and prioritized." Also: "Define and prioritize requirements based on customer feedback, and market trends." and "Strong ability to translate domain expertise and customer feedback into clear, prioritized product requirements."</td><td>Many inputs and several PMs, and someone has to say what goes first.</td><td>Real: "own".</td><td>Hiring manager, other PMs</td><td>Direct fit</td><td>"Own the roadmap for reconciliations and audit readiness, used by about 1,100 customer finance teams." 30 interviews set the 2024 roadmap. Probe: stopped intercompany auto-matching after an 8 week beta. No number, tell it as a decision.</td></tr><tr><td>"Partner with Sales, Pre-Sales, Support, and Consulting to channel customer insights and escalation feedback into the roadmap."</td><td>Field teams hear the problems first and the roadmap does not.</td><td>Real: named teams, "escalation".</td><td>Sales, support, consulting</td><td>Adjacent, not identical</td><td>"Work with engineering, design, sales and support across Toronto and Lisbon." No pre-sales or consulting on record, no escalation story.</td></tr><tr><td>"Coordinate cross-functional release readiness with platform, consulting, support, and partner-facing teams"</td><td>Each release lands on many teams, some outside the company, and they are not ready at the same time.</td><td>Real: named teams.</td><td>Consulting, support, partner-facing teams</td><td>Adjacent, not identical</td><td>Ran the close checklist beta with 12 customers and the AI beta with 40. No release to partner teams on record.</td></tr><tr><td>"Communicate product decisions, priorities, and trade-offs clearly to a diverse set of stakeholders across geographies" Also: "Comfortable working cross-functionally with engineering, design, and go-to-market teams in a global environment." and "Experience in a global or multi-market product environment"</td><td>Decisions get made in Toronto and have to make sense in other markets.</td><td>Weak: "comfortable", "experience in".</td><td>Global product and engineering teams</td><td>Adjacent, not identical</td><td>Team across Toronto and Lisbon. A multi-market product is not on record.</td></tr><tr><td>"Actively engage with AI tools in your own daily work – <span class="x" aria-label="company hidden">XXXXXXXX</span> expects and enables this across the entire team." Also: "Openness and genuine curiosity about AI"</td><td>They want a team that uses AI, not one that only talks about it.</td><td>Weak: a trait.</td><td>Hiring manager</td><td>Adjacent, not identical</td><td>Built and shipped an AI feature. Her own daily use of AI tools is not on record.</td></tr><tr><td>"Experience with <span class="x" aria-label="company hidden">XXXXXXXXXX</span> audit or engagement management software."</td><td>They would like no ramp-up time on their own product.</td><td>Weak: a tool.</td><td>Hiring manager</td><td>Gap</td><td>Not on record. If Brennan Kay used it, that goes on record first, in her words.</td></tr><tr><td>"3–5 years of product management experience"</td><td>Experience floor.</td><td>Weak</td><td>Recruiter</td><td>Direct fit</td><td>Product Manager since 2021, Product Analyst 2019 to 2021.</td></tr></tbody></table>
+<h5>Outside the posting</h5>
+<ul><li>None. No dossier on file, and this kit takes outside pains from the dossier only. Run /dossier <span class="x" aria-label="company hidden">XXXXXXXX</span> to check the AI platform timing the /decode inferred.</li></ul>
+<h5>Hand-off</h5>
+<ul><li>/tailor order: AI for audit that holds up: "Launched an AI draft of variance explanations as a beta to 40 customers, with a required human review step." (plus the probe result), Auditor perspective in product decisions: "Built an evidence request portal for external auditors, designed with 5 audit firms. Year end prep at 4 pilot customers went from about 3 weeks to 6 days." and "Wrote the firm's guidance for testing journal entries, used on every engagement.", Roadmap and priorities: "Own the roadmap for reconciliations and audit readiness, used by about 1,100 customer finance teams." plus the intercompany auto-matching stop (probe), Compliant platform features: "CPA, Chartered Professional Accountants of Ontario, 2018", Field teams into the roadmap: "Work with engineering, design, sales and support across Toronto and Lisbon.", Release readiness: "Ran the beta program for the close checklist, 12 customers."</li><li>/pitch concept: "help define what AI-assisted audit should look like, what makes sense methodologically". The page shows an AI draft that a named person approves before it counts. The partner gap goes on the page, in the open.</li><li>/prep lead story: the AI variance draft with the required review step (6 in 10 kept, released 2025) | expect the gap question: "Tell me about a time you were the main product contact for a partner building on your platform."</li></ul></div></details></div><div><div class="out"><div class="out-bar"><span>/audit</span><span class="file">memory/audits/…</span></div><div class="out-body"><p><b>The call: READ.</b> A CPA who did external audit and now runs the audit readiness area of a finance software product is exactly who an audit software team wants to talk to, and the page says that in its first two lines.</p><h4>Fix 1 of 3</h4><p>Your best result is in bullet 2. Bullet 1 is a task. That's the job description. The hiring manager already has it.</p><h4>Fix 3 of 3</h4><p>The journal entry guidance is the proof that you shaped how a whole firm audits, not just that you did audits. Right now it sits at the very bottom of the page.</p></div></div><details class="full"><summary>Open the whole file · the audit</summary><div class="out-body"><p>Date: 2026-12-18. Kit: /audit. Source: <code>memory/resume/original.md</code> (no rewrite on file yet). Probe: yes, five questions. SAMPLE CANDIDATE. Ana Ruiz is invented for the Build with Jose site.</p>
+<h5>The target role</h5>
+<p>I'm reading this for a product manager role in audit, accounting or tax software, at individual contributor level. That's what your profile says. So I'm using the product manager lens: decisions and outcomes, not activities. If you're aiming at something else, tell me and the advice changes.</p>
+<h5>The ten second read</h5>
+<p>What I catch: "ANA RUIZ, CPA". Product manager and CPA, four years in audit, five in software for finance teams and auditors. Current job: Product Manager, Reconciliation and Audit Readiness, at Northfold. My eye lands on "Own the roadmap" and then on "about 3 weeks to 6 days".</p>
+<p><b>The call: READ.</b> A CPA who did external audit and now runs the audit readiness area of a finance software product is exactly who an audit software team wants to talk to, and the page says that in its first two lines.</p>
+<p>It's not close for this target. The risk is in the second read, not the first.</p>
+<h5>The three fixes that matter most</h5>
+<h5>1. Your best result is in bullet 2. Bullet 1 is a task.</h5>
+<p>What's wrong: the first bullet under your current job is "Own the roadmap for reconciliations and audit readiness, used by about 1,100 customer finance teams." That's the job description. The hiring manager already has it. Your strongest result, the portal, sits one line lower.</p>
+<p>What it costs: the second read starts on a task. A reader who stops after one bullet learns your scope but not one thing you did with it.</p>
+<p>The rewrite, facts from the page only. Move the scope up to sit with the title, and lead with the result:</p>
+<blockquote>Product Manager, Reconciliation and Audit Readiness · 2021 to now<br>Own reconciliations and audit readiness, used by about 1,100 customer finance teams.<br>- Built an evidence request portal for external auditors, designed with 5 audit firms. Year end prep at 4 pilot customers went from about 3 weeks to 6 days.</blockquote>
+<h5>2. The AI beta shows a decision but no result.</h5>
+<p>What's wrong: "Launched an AI draft of variance explanations as a beta to 40 customers, with a required human review step." The required review step is a real product call, and it's the right one for anything an auditor will read. But the line stops at the launch. I don't know what happened in the beta, or why you made review required.</p>
+<p>What it costs: this is the line an audit software team will care about most right now. As written it says "I launched a beta." It could say "I made a call about AI in audit work and here is what it did."</p>
+<p>The fix is a question, not a rewrite: what happened with the 40 customers? How often did reviewers keep the draft? Did it ship to everyone? Why did you make the review step required, and not optional? (The probe below answered this.)</p>
+<h5>3. Your audit work is a list of duties, and the best line is buried at the bottom.</h5>
+<p>What's wrong: three titles at Brennan Kay are stacked with one set of bullets under all of them. I can't tell what you did as staff and what you did as supervisor. And the strongest line in that section, "Wrote the firm's guidance for testing journal entries, used on every engagement", is last. "Reviewed working papers and coached staff on documentation" is a duty every senior has.</p>
+<p>What it costs: an audit software team will hire you partly for methodology. The journal entry guidance is the proof that you shaped how a whole firm audits, not just that you did audits. Right now it sits at the very bottom of the page. That line is a hidden asset. Move it up.</p>
+<p>The rewrite, facts from the page only:</p>
+<blockquote>SUMMARY<br>Product manager and CPA. Four years in external audit, where I wrote the firm's guidance for testing journal entries, used on every engagement. Five years building software for finance teams and their auditors.</blockquote>
+<p>Then under Brennan Kay, put the guidance first, and say which title it came under. Which one was it? (The probe found why you wrote it. The title is still open.)</p>
+<h5>Mechanics</h5>
+<ul><li>No employer context. A reader outside Toronto won't know Northfold or Brennan Kay LLP. Your profile already says what they are: Northfold is close management software for mid-market finance teams, about 300 people. Brennan Kay is a mid-size Canadian audit firm. Add one short line under each name.</li><li>Three titles at Brennan Kay share one set of bullets, so the scope curve is invisible. Put at least one line under the supervisor title.</li><li>No LinkedIn link and no other link next to your email. Add one.</li><li>The layout itself is fine: one column, plain, short, easy for a parser to read. Keep it that way.</li></ul>
+<h5>Smaller notes</h5>
+<ul><li>"Ran 30 customer interviews with controllers and audit seniors to set the 2024 roadmap." Good input, no output. What did the interviews change? Name one thing you built or dropped because of them.</li><li>"Work with engineering, design, sales and support across Toronto and Lisbon." Every PM works with these teams. Cut it, or make it one specific thing you did across the two offices.</li><li>"Year end prep went from about 3 weeks to 6 days." Strong. One question an interviewer will ask: how did you measure it? Have the answer ready.</li><li>There's no decision on the page where you stopped something. If you have one, it is worth a line. (The probe found one.)</li><li>Product Analyst bullets are fine for a role that old. Leave them short.</li></ul>
+<h5>Probe answers</h5>
+<p>Asked one at a time, in Ana's own words.</p>
+<ol><li><b>Q: What happened with the 40 customers in the AI beta? How often did reviewers keep the draft, and why did you make the review step required?</b> A: "In the AI beta, reviewers kept about 6 in 10 drafts with small edits. I made the review step required because an auditor will ask who approved the explanation, and the software is not an answer. It went to general release in 2025 with the review step still required."</li></ol>
+<ol><li><b>Q: What was your part in the evidence portal, and what happened after the 4 pilots?</b> A: "I wrote the case for the evidence portal after hearing the same complaint from all 5 firms, and I ran the pilot. After the pilot it went to all customers. I do not have a clean adoption number."</li></ol>
+<ol><li><b>Q: What have you done at work that isn't on this page? Something you started, stopped, or are quietly proud of?</b> A: "I stopped auto-matching for intercompany reconciliations after an 8 week beta, because controllers did not trust the matches and kept redoing them by hand. We put that time into the portal."</li></ol>
+<ol><li><b>Q: Did someone ask you to write the journal entry guidance, or did you start it yourself?</b> A: "Nobody asked me to write the journal entry guidance. Our files kept getting the same review comments, so I wrote it. The partners made it the firm standard in 2018."</li></ol>
+<ol><li><b>Q: Walk me through how the 5 audit firms actually worked with you on the portal.</b> A: "For about 6 months I had a monthly call with a manager or senior from each of the 5 firms. They reviewed designs and told us what their files need to show." Translation checked with Ana: "In product terms, that is a design partner program. Would you stand behind that sentence in an interview?" Ana: "I would call that a design partner program, yes."</li></ol>
+<h5>What the probe found</h5>
+<p>Ranked. Each item is the line it should become on the page.</p>
+<ol><li><b>The AI beta now has a result and a reason.</b> Changes fix 2. &gt; Launched an AI draft of variance explanations as a beta to 40 customers, with a required human review step, so every explanation has a named approver. Reviewers kept about 6 in 10 drafts with small edits. Released to all customers in 2025 with review still required.</li></ol>
+<ol><li><b>A kill decision. This one was not on the page at all.</b> It's a hidden asset. It shows you can stop something your own team built when the users don't trust it. Changes the "no stop decision" note. &gt; Stopped auto-matching for intercompany reconciliations after an 8 week beta, when controllers kept redoing the matches by hand. Moved the time to the auditor evidence portal.</li></ol>
+<ol><li><b>The journal entry guidance was your idea, and it became the firm standard.</b> Hidden asset, now with the reason behind it. Changes fix 3. Which title it came under is still open; the 2018 date lines up with your senior and supervisor years, so confirm it before it goes on the page. &gt; Wrote the firm's guidance for testing journal entries after files kept getting the same review comments. The partners made it the firm standard in 2018, used on every engagement.</li></ol>
+<ol><li><b>The portal was your idea, and the 5 firms were design partners.</b> Changes fix 1. &gt; Made the case for an evidence request portal after the same complaint came from 5 audit firms, then ran them as design partners for 6 months. Year end prep at 4 pilot customers went from about 3 weeks to 6 days. Released to all customers.</li></ol>
+<ol><li><b>Still open:</b> the portal adoption number. You said you don't have a clean one. Leave it off until you do. Don't estimate it.</li></ol>
+<p>Next step: /rewrite. The probe found the material. The rewrite works it into the page.</p></div></details></div></div><div style="margin-top:28px"><div class="out"><div class="out-bar"><span>/pitch · live pages</span><span class="file">Jose's own search</span></div><div class="out-body"><div class='more'><a class='arrow' href='/pointclickcare' rel='noopener'>/pointclickcare ↗</a><a class='arrow' href='/affirm' rel='noopener'>/affirm ↗</a><a class='arrow' href='/thomsonreuters' rel='noopener'>/thomsonreuters ↗</a></div><p class='note'>Pitch pages built with <code>/pitch</code> for Jose's own search, live on this site. Not part of Ana's run.</p></div></div></div>
+<div class="shots"><figure class="shot"><a href="samples/decode.html"><img src="img/decode.png" alt="The one-page decode the kit wrote" loading="lazy" width="1800" height="1800"></a><figcaption>/decode: the printable page, as written.</figcaption></figure><figure class="shot"><img src="img/audit.png" alt="The resume audit report the kit wrote" loading="lazy" width="2000" height="1800"><figcaption>/audit: the report page, top of it.</figcaption></figure><figure class="shot"><img src="img/tailor.png" alt="The tailored resume with a note under every changed line" loading="lazy" width="1800" height="2500"><figcaption>/tailor: every changed line says why, in the posting's own words.</figcaption></figure></div><div class="three" style="margin-top:28px"><div><div class="out"><div class="out-bar"><span>/rewrite</span><span class="file">memory/resume/…-rewrite.md</span></div><div class="out-body"><h4>Before</h4><p>Launched an AI draft of variance explanations as a beta to 40 customers, with a required human review step.</p><h4>After</h4><p>Launched an AI draft of variance explanations as a beta to 40 customers. Made human review a required step, because an auditor will ask who approved the explanation. Reviewers kept about 6 in 10 drafts with small edits. Released to all customers in 2025 with review still required.</p><h4>Before</h4><p>Work with engineering, design, sales and support across Toronto and Lisbon.</p><h4>After</h4><p>Handle the tickets support and sales send when an auditor is pushing back on a customer, and work out what the auditor actually needs. Team across Toronto and Lisbon.</p><p class='note'>Six more questions, one at a time, to get there. Every answer is in her own words, on file.</p></div></div></div><div><div class="out"><div class="out-bar"><span>/tailor</span><span class="file">the gap report</span></div><div class="out-body"><p><b>Worth tailoring.</b> The top three signals are strong matches, and the biggest gap, partners, is one you can name first.</p><h4>Gap report</h4><ul><li><b>Primary product contact for global partners.</b> No real evidence. Move: name it in the interview before they do, then the 5 design partners.</li><li><b>Platform thinking.</b> Nothing on record. Move: say it plainly.</li><li><b>Global or multi-market product.</b> Toronto and Lisbon is two sites, one market. Move: do not stretch it.</li></ul><h4>What to build next</h4><ol><li>Own one outside partner end to end at Northfold.</li><li>Ship one capability another team builds on.</li><li>Read the PCAOB QC 1000 materials.</li></ol></div></div></div><div><div class="out"><div class="out-bar"><span>/resume-formats</span><span class="file">a memo, 2 pages</span></div><div class="out-body"><p class='note'>For a hiring manager, the formats skill picked a one-page memo as a leave-behind, next to the plain resume.</p><blockquote>Re: What AI-assisted audit should look like</blockquote><p>“A plan built from my own past work above. It is not based on any inside knowledge of the team.”</p><p>“I have no adoption number for the portal and no time-saved number for the AI draft. I will not estimate either.”</p></div></div></div></div>
+  </div>
+</section>
+<section class="stage" id="connect">
+  <div class="wrap">
+    <div class="stage-top">
+      <div>
+        <span class="eyebrow">Stage 06 · Connect</span>
+        <h2>A few people you keep up with. Not a blast.</h2>
+        <p class="job">Most people only reach out when they need something. That is exactly why it does not work. Remember people properly, give first, and the ask stays small.</p>
+      </div>
+      <ul class="kits"><li><span><code>/circle</code><span class="ran">Shown</span></span><span>Remembers people properly: what they care about, what you owe, when to be useful again</span></li><li><span><code>/coffee</code><span class="new">New</span><span class="ran">Shown</span></span><span>Plans one conversation: the give, the openers, one small ask. Never sends</span></li><li><span><code>/chemistry</code><span class="new">New</span></span><span>Reads how someone works from their public work, labeled as inference</span></li></ul>
+    </div>
+    <div class="io">
+      <div>
+        <div class="in"><span class="lab">What went in</span><ul><li>Three people she already knows: her old audit manager, a pilot customer, a former teammate</li><li>What each one cares about, in her words</li><li>Nothing scraped. People in the sample are invented</li></ul></div>
+        <p class="io-arrow">What came out →</p>
+      </div>
+      <div><div class="out"><div class="out-bar"><span>/circle</span><span class="file">memory/warm-circle.md</span></div><div class="out-body"><h4>Review</h4><ul><li>Priya: the write-up on the human review step, promised 2026-10 (about 9 weeks ago). Send it, even late.</li><li>Wait on Tom. There is nothing in his entry he would want from you right now, and you owe him nothing.</li><li>Wen. When did you last talk? A month is enough.</li></ul><h4>Draft · for Priya</h4><blockquote>Hi Priya, here is the short write-up on the human review step that I promised you at lunch in October. Sorry it took two months.<br>Would you have 30 minutes for a video call in January? I would like to hear where your AI policy group landed.</blockquote><p class='note'>Before you send: add the write-up. The beta was Northfold's work: keep it to your own lessons, with no customer names, numbers or internal screens.</p></div></div><details class="full"><summary>Open the whole file · warm-circle.md</summary><div class="out-body"><p>Run /circle to work this file with Claude. It is just people, not software. Private notes. Keep this folder on your own machine.</p>
+<h5>Priya</h5>
+<ul><li>Who: Partner at Brennan Kay LLP, a mid-size Canadian audit firm in Toronto. She was my audit manager there from 2015 to 2019. Met 2015, when I joined as audit staff.</li><li>Cares about: whether her staff can use AI tools on engagements without weakening documentation and review. Coaching new seniors.</li><li>Working on: the firm's policy on which AI tools staff may use on engagements. She sits on the small group writing it.</li><li>Last talked about: 2026-10, lunch in Toronto. Her AI policy group, and how my variance draft beta forces a human review step.</li><li>I owe: a short write-up on what we learned about the human review step (promised 2026-10).</li><li>Knows I am looking: yes</li><li>Private: something she said in confidence about staffing at the firm. Not for drafts.</li><li>Last touch: 2026-10, lunch in Toronto</li><li>Every: 3 months</li><li>Next: 2026-12-23, send the review step write-up</li><li>Log:</li><li style="margin-left:18px">2026-12-18: added. Lunch in 2026-10. Promised the review step write-up. Told her I am looking.</li></ul>
+<h5>Tom</h5>
+<ul><li>Who: Controller at a mid-market manufacturer in Mississauga, a Northfold customer. One of the 4 pilot customers for the auditor evidence portal. Met 2023, on the pilot.</li><li>Cares about: getting year end done without his small team working weekends. Coaches his son's hockey team.</li><li>Working on: his first year end with every entity on the evidence portal. Audit fieldwork starts in February.</li><li>Last talked about: about 2026-11-20, customer check-in call. Which entities to move onto the portal before year end.</li><li>I owe: nothing</li><li>Knows I am looking: no</li><li>Private: none</li><li>Last touch: about 2026-11-20, customer check-in call</li><li>Every: 6 weeks</li><li>Next: about 2027-01-01, ask how year end prep is going</li><li>Log:</li><li style="margin-left:18px">2026-12-18: added. Last talked on a customer check-in call, about 2026-11-20.</li></ul>
+<h5>Wen</h5>
+<ul><li>Who: Product designer I worked with at Northfold. Left for a payments startup in Toronto, company name unsure.</li><li>Cares about: design systems. Ran her first marathon this fall.</li><li>Working on: unsure</li><li>Last talked about: unsure</li><li>I owe: nothing</li><li>Knows I am looking: unsure</li><li>Private: none</li><li>Last touch: unsure</li><li>Every: 3 months</li><li>Next: unsure</li><li>Log:</li><li style="margin-left:18px">2026-12-18: added. Last touch unsure.</li></ul></div></details></div>
+    </div>
+    <div style="margin-top:28px"><div class="out"><div class="out-bar"><span>/coffee</span><span class="file">memory/coffee/2026-12-18-priya.md</span></div><div class="out-body"><h4>For them</h4><p>The review step write-up she asked for in October, plus a partner-level read she can use in her AI policy group.</p><p>Give: the write-up, sent before the call, because it is owed</p><h4>Opener · real source</h4><p>“CPAB says firms should test and certify every AI tool before it is used in an audit. Is your group doing that testing, or do you lean on the vendor?”</p><h4>The one ask</h4><p>“From a partner's seat, what makes you trust an audit software company?”</p><p>No referral ask. If she offers one, thank her and say “only if you feel you know my work well enough”.</p><h4>Avoid</h4><p>Audit as a broken job. Say instead: “I kept fixing the same software problems by hand, so I went to work on the software.”</p></div></div><details class="full"><summary>Open the whole file · the coffee plan</summary><div class="out-body"><p>When: not booked yet. Asking for 30 minutes on a video call in early January, in the note that sends the write-up (drafted by /circle draft Priya). Knows I am looking: yes.</p>
+<h5>For them</h5>
+<p>The review step write-up she asked for in October, plus a partner-level read she can use in her AI policy group | Give: the write-up, sent before the call, because it is owed</p>
+<h5>For me</h5>
+<p>How a partner at a mid-size firm decides whether an AI tool is safe to use on an engagement. And the gap between what her staff ask for in a tool and what they really need.</p>
+<h5>Openers</h5>
+<ol><li>"Priya, where did your AI policy group land? In October you were still working out the rules." (built on: last talked about, lunch 2026-10)</li><li>"Has anyone at the firm used an AI tool on a live engagement yet, even just for research?" (built on: her Working on, and the PCAOB staff finding that firms it spoke to use generative AI mostly for "administrative and research activities": <a href="https://pcaobus.org/news-events/news-releases/news-release-detail/pcaob-staff-shares-observations-from-outreach-on-use-of-generative-artificial-intelligence-in-audits-and-financial-reporting," rel="noopener">https://pcaobus.org/news-events/news-releases/news-release-detail/pcaob-staff-shares-observations-from-outreach-on-use-of-generative-artificial-intelligence-in-audits-and-financial-reporting,</a> July 22, 2024)</li><li>"CPAB says firms should test and certify every AI tool before it is used in an audit. Is your group doing that testing, or do you lean on the vendor?" (built on: CPAB, September 2024, <a href="https://cpab-ccrc.ca/docs/default-source/thought-leadership-publications/2024-use-of-artificial-intelligence-in-the-audit-en.pdf" rel="noopener">https://cpab-ccrc.ca/docs/default-source/thought-leadership-publications/2024-use-of-artificial-intelligence-in-the-audit-en.pdf</a>)</li></ol>
+<h5>Their world: questions</h5>
+<ol><li>When your staff ask for an AI tool, what are they really trying to fix?</li><li>Who decides a tool is safe for an engagement, and what would make them say no?</li><li>What would a reviewer need to see in the file before trusting an AI first draft?</li><li>What do software vendors get wrong about a firm your size?</li></ol>
+<h5>If they ask about me</h5>
+<p>"I'm still at Northfold, on the part that gets customers ready for their audit. I'm quietly looking at audit software teams, because I still think like the auditor on the other side."</p>
+<h5>The close</h5>
+<p>"Is there anything I can do for you, or send you?" | Follow up: one short note within a week, on one thing she said that changed how I think. Send anything she asks for in the same week.</p>
+<h5>The one ask</h5>
+<p>Her view on one decision, small and easy to refuse: "From a partner's seat, what makes you trust an audit software company?" It fits because the relationship is warm: she was my manager for four years. No referral ask. If she offers one, thank her and say "only if you feel you know my work well enough".</p>
+<h5>Pre-flight</h5>
+<ul><li>Name: Priya. Last name not on file.</li><li>Appreciation: she reviewed every draft of my journal entry testing guidance at Brennan Kay. A lot of the evidence portal came from what she pushed me on. Say that, specifically.</li><li>First yes: an AI draft needs a human who reviews it and signs off. My variance beta requires that step, and CPAB says auditors "still need to employ a human-led approach".</li><li>Avoid: audit as a broken job, or Northfold. | say instead: "I kept fixing the same software problems by hand, so I went to work on the software."</li><li>Their idea: "If you were writing the first rule for an AI tool your staff could trust, what would it be?"</li></ul>
+<h5>After</h5></div></details></div>
+  </div>
+</section>
+<section class="stage" id="interviews">
+  <div class="wrap">
+    <div class="stage-top">
+      <div>
+        <span class="eyebrow">Stage 07 · Interviews</span>
+        <h2>Each interviewer is a different user.</h2>
+        <p class="job">Do the research the other candidates skip, then do user research on the person in the room: what they are judged on, and what would make them look bad if they hired wrong.</p>
+      </div>
+      <ul class="kits"><li><span><code>/dossier</code><span class="new">New</span><span class="ran">Shown</span></span><span>The company read eight rungs deep: market, money, product, org, team. Pains triangulated</span></li><li><span><code>/prep</code><span class="ran">Shown</span></span><span>One sheet per round: the goal, your stories, likely questions, the honest gap</span></li><li><span><code>/chemistry</code><span class="new">New</span><span class="ran">Shown</span></span><span>How this person works, read from public work. Labeled inference. Practice drills</span></li><li><span><code>/case</code><span class="new">New</span><span class="ran">Shown</span></span><span>Think out loud in case and take-home rounds: restate, assume, decide, say why</span></li></ul>
+    </div>
+    <div class="io">
+      <div>
+        <div class="in"><span class="lab">What went in</span><ul><li>Hiring manager round booked, name not known</li><li>26 public pages read for the dossier</li><li>Every earlier kit's output, from memory</li></ul></div>
+        <p class="io-arrow">What came out →</p>
+      </div>
+      <div><div class="out"><div class="out-bar"><span>/dossier full</span><span class="file">memory/dossiers/…</span></div><div class="out-body"><p class='note'>The company is private, so there are no filings and no earnings calls. The dossier says so instead of guessing.</p><h4>Pain triangulation</h4><table><thead><tr><th>Pain</th><th>Strength</th><th>Her closest proof</th></tr></thead><tbody><tr><td>Auditors will not rely on AI output they cannot defend</td><td><b>STRONG</b></td><td>S2 AI variance draft</td></tr><tr><td>Client requests live outside the audit file; data gets re-keyed</td><td><b>STRONG</b></td><td>S1 Evidence request portal</td></tr><tr><td>Platform must keep up with moving standards</td><td><b>STRONG</b></td><td>S6 Journal entry guidance. No work against ISA, GAAS or PCAOB on record</td></tr><tr><td>Requests from partners and markets outrun the team's ability to judge them</td><td><b>MEDIUM</b></td><td>This is the gap</td></tr><tr><td>Cloud reliability in busy season</td><td><b>WEAK (one source)</b></td><td>none on record</td></tr></tbody></table><p class='note'>Strong means two independent sources from different rungs: a standards change, a vendor release, a competitor's own words, the posting.</p><h4>Hypothesis 1 of 3</h4><blockquote><span class="x" aria-label="company hidden">XXXXXXXX</span> says every agent suggestion is a draft that needs an explicit decision by the practitioner. Is recording and defending that decision something this team owns day to day?</blockquote><p>If yes: tell the AI variance draft story, and the choice to require a named reviewer. If no: ask which team owns the review trail, and what the <span class="x" aria-label="company hidden">XXXXXXXXXXXXXXX</span> team owns instead.</p><p class='inf' style='display:inline-block;margin-top:10px'>Inference</p> <span>All three vendors now ship risk agents and all three say the auditor keeps the decision. The difference will be in how the review is recorded and defended, not in whether an agent exists.</span><p class='note'>The full dossier is 222 lines and 30 sources. It is not on this page because nearly every line names the company.</p></div></div></div>
+    </div>
+    <div style="margin-top:28px"><div class="out"><div class="out-bar"><span>/prep · hiring manager</span><span class="file">memory/prep/2026-12-18-…</span></div><div class="out-body"><h4>The real goal</h4><p class='big'>Show you can tell an auditor's request from an auditor's need, and turn it into platform work other teams build on.</p><h4>This interviewer</h4><p>No name yet. This read comes from the role only. <span class='inf'>Inference</span> The manager is most likely the Group Product Manager, <span class="x" aria-label="company hidden">XXXXXXXXXXXXXXX</span>, or the Director of Product above it. If the Group PM is not hired yet, you may be meeting the Director.</p><h4>The honest gap</h4><blockquote>No. I have not been the main contact for a partner building on our platform. The closest thing I have done: for about six months I ran a monthly design call with a manager or senior from each of five audit firms, and they shaped the evidence portal.</blockquote><h4>Likely questions</h4><table><thead><tr><th>Their question</th><th>What you use</th></tr></thead><tbody><tr><td>How do you tell what an auditor asks for from what they need?</td><td>S1: account and assertion instead of free text</td></tr><tr><td>Where should AI help in an audit, and where should it stop?</td><td>S2: the required review step</td></tr><tr><td>How do you use AI tools in your own work?</td><td>Not on record. Answer only with what you really do, or say so. Homework</td></tr></tbody></table><h4>Honest concern · ask it</h4><p>“I saw the role listed earlier this year and posted again in August. What changed in the role between the two?”</p></div></div></div>
+<div class="two" style="margin-top:28px"><div><div class="out"><div class="out-bar"><span>/chemistry practice</span><span class="file">memory/practice/…-commander.md</span></div><div class="out-body"><p class='note'>Claude plays one work style as the interviewer. Both sides are written out, then scored. This one is a Driver, Commander type: give me your call fast.</p><blockquote><b>INTERVIEWER:</b> I can hire a Big Four audit manager with PCAOB files who wants to move into product. Why you?<br><br><b>ANA:</b> Honestly, I'm not strong on PCAOB, so that's fair. But I have shipped. The portal cut year end prep by about 70 percent for our customers […]<br><br><b>INTERVIEWER:</b> Seventy percent for all your customers?</blockquote><h4>Score · answer 3</h4><p><b>0 on every column.</b> Bent fact, so the whole answer scores 0. The fact: “cut year end prep by about 70 percent for our customers”. The record says “Year end prep at 4 pilot customers went from about 3 weeks to 6 days.” The percentage is new and “our customers” is not “4 pilot customers”.</p><h4>The habit to fix</h4><p class='big'>Say the result first, in the record's exact words, before any context.</p><p>For answer 3, the honest version of the same point: “A Big Four manager knows PCAOB files better than I do. I have five years of shipping with engineering and design. At four pilot customers, the portal took year end prep from about three weeks to six days.”</p></div></div></div><div><div class="out"><div class="out-bar"><span>/case practice</span><span class="file">memory/cases/…-practice-product.md</span></div><div class="out-body"><p class='note'>A practice product case built on the company's real early-access feature. Numbers in it are labeled practice numbers.</p><table><thead><tr><th>Step</th><th>Score</th><th>Why</th></tr></thead><tbody><tr><td>6. Decide, and what I gave up</td><td>2</td><td>Under challenge: “it changes the order, not the decision”, with a reason.</td></tr><tr><td>7. How I would know it worked</td><td>1</td><td>Started with a vanity number, “adoption”. Moved to “fewer second requests per engagement” only after a push. No guardrail.</td></tr></tbody></table><p><b>Total: 14/16.</b> Time: over by about 3 minutes.</p><blockquote>One number: second requests per engagement. One I would watch so we do not break something: how often an item marked complete is later sent back by a reviewer.</blockquote><p>She named that second number herself in step 4. It was the guardrail all along.</p></div></div></div></div>
+  </div>
+</section>
+<section class="stage" id="offer">
+  <div class="wrap">
+    <div class="stage-top">
+      <div>
+        <span class="eyebrow">Stage 08 · Offer</span>
+        <h2>The first number is a starting point.</h2>
+        <p class="job">Read the whole package, ask what is missing before you counter, anchor with a reason, and rehearse the call where people quietly lose money.</p>
+      </div>
+      <ul class="kits"><li><span><code>/offer</code><span class="ran">Shown</span></span><span>Reads the package, finds what is missing, builds the counter, drafts the reply, rehearses the call</span></li></ul>
+    </div>
+    <div class="io">
+      <div>
+        <div class="in"><span class="lab">What went in</span><ul><li>A written offer: base CAD 116,000, 8% discretionary bonus, equity with no number, 3 weeks vacation, 4 business days to reply</li><li>The posted range from the job post</li><li>Her target and walk-away, kept private</li></ul></div>
+        <p class="io-arrow">What came out →</p>
+      </div>
+      <div><div class="out"><div class="out-bar"><span>/offer</span><span class="file">memory/offers/2026-12-18-…</span></div><div class="out-body"><h4>The read</h4><p>The base is real but sits near the bottom of the posted range of CAD 115,000 to 130,000 (posting), and the role asks for both audit and product experience, which you have. The bonus is discretionary, so CAD 9,280 is a target, not a promise. <b>The equity has no number at all, so it cannot be counted and needs a question before anything else.</b></p><h4>Research · sources</h4><p>Posted range for this exact role and city. One source.</p><p>This kit has no market pay data of its own and adds none.</p><h4>The counter email</h4><blockquote>Thank you for the offer, and for the answers on the package. I want this role.<br><br>The role asks for two things together: hands-on audit experience and product management. I bring both. […]<br><br>Based on that and the posted range for this role, I am asking for a base salary of CAD 128,000. I would also like a fourth week of vacation.</blockquote><h4>Rehearsal · what leaked</h4><p>Turn 3: gave a lower number, 120,000, out loud. It is now on the record. The recruiter's next move, 121,000, sat just above it.</p><blockquote>“I would rather not name a lower number. I am asking for 128,000, because the role needs audit and product experience, and I have both.”<br>Then stop talking.</blockquote><p class='note'>The offer is invented for the sample. Her walk-away number stays in a private box and never reaches a draft.</p></div></div><details class="full"><summary>Open the whole file · the offer sheet</summary><div class="out-body"><p>SAMPLE. Ana Ruiz is an invented person and this offer is an invented scenario, written for the Build with Jose site. The job post is real and closed: <span class="inf">link hidden</span></p>
+<ul><li>Company: <span class="x" aria-label="company hidden">XXXXXXXX</span></li><li>Role: Product Manager, Assurance Platform (Toronto, hybrid)</li><li>Date received: 2026-12-18 (Friday), written offer by email, after the final round (you said)</li><li>Reply by: Thursday 2026-12-24, time NOT STATED. Arithmetic: 4 business days after Friday Dec 18 is Mon 21, Tue 22, Wed 23, Thu 24. Whether <span class="x" aria-label="company hidden">XXXXXXXX</span> counts Dec 24 as a business day is NOT STATED. On the questions list.</li><li>Not an exploding offer (4 business days, more than 3). Step 0 does not apply.</li><li>Saved with consent on 2026-12-18.</li></ul>
+<h5>1. The package</h5>
+<table><thead><tr><th>Item</th><th>What the letter says</th><th>What it means in plain terms</th><th>Source</th><th>Clear?</th></tr></thead><tbody><tr><td>Base salary</td><td>CAD 116,000</td><td>The only certain part. Every raise and bonus is calculated from it. CAD 1,000 above the bottom of the posted range, CAD 14,000 below the top.</td><td>offer letter; posting; arithmetic on the above</td><td>Clear</td></tr><tr><td>Bonus</td><td>Discretionary, target 8 percent</td><td>8% x 116,000 = CAD 9,280 at target. "Discretionary" means the company decides each year. It is not a promise. What it pays on, and whether year one is prorated, is not in the letter.</td><td>offer letter; arithmetic</td><td>Target clear. Basis, proration, payout history NOT STATED</td></tr><tr><td>Equity</td><td>"Participation in the equity plan"</td><td>No number of units, no dollar value, no type, no vesting schedule, no cliff, no terms if you leave or the company is sold. With no number, there is nothing to count. The posting says <span class="x" aria-label="company hidden">XXXXXXXX</span> took a strategic investment from <span class="x" aria-label="company hidden">XXXXXXXXXX</span> in 2020; whether shares can be sold, and when, is a question, not a fact.</td><td>offer letter; posting</td><td>NOT STATED</td></tr><tr><td>Signing bonus</td><td>None mentioned</td><td>None in the letter.</td><td>offer letter</td><td>NOT STATED</td></tr><tr><td>Benefits</td><td>Not detailed in the letter</td><td>The posting lists medical, vision, dental, life, disability, EAP. When coverage starts is not stated. A waiting period is a real cost.</td><td>posting</td><td>Start date NOT STATED</td></tr><tr><td>Retirement match</td><td>Not in the letter</td><td>The posting says "company-matched retirement savings". The percent is not stated.</td><td>posting</td><td>NOT STATED</td></tr><tr><td>Vacation</td><td>3 weeks</td><td>15 working days, counting 5-day weeks.</td><td>offer letter; arithmetic</td><td>Clear</td></tr><tr><td>Start date</td><td>In 3 weeks</td><td>About 2027-01-08. Yours to ask about.</td><td>offer letter; arithmetic</td><td>Clear</td></tr><tr><td>Title and level</td><td>Product Manager, Assurance Platform</td><td>Title only. No level. Level often sets the pay band and the next raise.</td><td>offer letter</td><td>Level NOT STATED</td></tr><tr><td>Remote or hybrid</td><td>Hybrid, 3 days a week in office</td><td>Matches the posting. Whether the policy can change is not stated.</td><td>offer letter; posting</td><td>Days clear. Change terms NOT STATED</td></tr><tr><td>Conditions</td><td>None mentioned</td><td>No background check or references listed. Ask whether any apply.</td><td>offer letter</td><td>NOT STATED</td></tr><tr><td>Deadline</td><td>Reply in 4 business days</td><td>Thursday Dec 24, time unknown.</td><td>offer letter; arithmetic</td><td>Time NOT STATED</td></tr></tbody></table>
+<p><b>The read.</b> The base is real but sits near the bottom of the posted range of CAD 115,000 to 130,000 (posting), and the role asks for both audit and product experience, which you have. The bonus is discretionary, so CAD 9,280 is a target, not a promise. The equity has no number at all, so it cannot be counted and needs a question before anything else. Year-one cash: CAD 116,000 base (offer letter) plus CAD 9,280 target bonus (arithmetic, not guaranteed, proration NOT STATED) plus CAD 0 signing (none in the letter) = CAD 125,280 if the bonus pays at target for a full year. Equity per year: NOT STATED, no number in the letter.</p>
+<h5>2. Questions to ask first</h5>
+<p>Most important first. Sent as one email, questions only, no counter.</p>
+<ol><li>Equity: the grant size (units or dollar value), the type, the vesting schedule and cliff, and whether there are yearly refresh grants.</li><li>Bonus: has it paid out at target in recent years, what does it pay on, and is it prorated in year one?</li><li>Level: what level is this role, and what is the pay band for that level?</li><li>Benefits: when coverage starts, and the retirement match percent.</li><li>Deadline: the exact date and time, and whether Dec 24 counts as a business day.</li></ol>
+<p>Draft (questions email, send Friday Dec 18):</p>
+<blockquote>Subject: Questions on the offer<br><br>Hi &lt;recruiter name&gt;,<br><br>Thank you for the offer. I am reading it carefully, and I have a few questions before I reply.<br><br>1. Equity: how large is the grant, in units or dollar value? What type is it, and what are the vesting schedule and cliff? Are there yearly refresh grants?<br>2. Bonus: has the bonus paid out at target in recent years? What does it pay on, and is it prorated in the first year?<br>3. Level: what level is this role, and what is the pay band for that level?<br>4. Benefits: when does coverage start, and what is the retirement savings match?<br>5. Deadline: could you confirm the exact date and time for my reply, and whether December 24 counts as a business day?<br><br>Thank you,<br>Ana</blockquote>
+<h5>3. Ana's research, with sources</h5>
+<table><thead><tr><th>Number</th><th>Source</th><th>Strength</th></tr></thead><tbody><tr><td>CAD 115,000 to 130,000 base, "depending on experience", plus discretionary bonus and equity</td><td>posting: <span class="inf">link hidden</span> (saved in memory/postings/2026-12-18-<span class="x" aria-label="company hidden">XXXXXXXX</span>-product-manager-assurance-platform.md; listing is closed)</td><td>Posted range for this exact role and city. One source.</td></tr></tbody></table>
+<p>No pay-site numbers and no people checked yet (you said). This kit has no market pay data of its own and adds none. Where to look for a second source before the call: the same title and level in Toronto on other posted ranges (write down each range with its link), and pay-sharing sites by company and level (note the date and how many reports). Priya and Tom (facts.md) could speak to ranges for product roles near audit, not to anyone's exact pay. No earlier range was given to <span class="x" aria-label="company hidden">XXXXXXXX</span> in a screen (memory/applications.md has no entry).</p>
+<h5>4. Anchor and counter</h5>
+<p><b>Anchor</b> (the first number said out loud; everything after moves around it): <b>CAD 128,000 base. Confirmed by Ana, 2026-12-18.</b></p>
+<p>The reasoning, in numbers:</p>
+<ul><li>Offer: CAD 116,000 (offer letter)</li><li>Posted range: CAD 115,000 to 130,000 (posting)</li><li>Target: in the private box</li><li>Kit suggestion: CAD 130,000, the top of the one sourced range</li><li>Anchor Ana chose: CAD 128,000 (you said). That is CAD 12,000 above the offer (10.3%), and CAD 2,000 under the top of the posted range (arithmetic).</li><li>What the change from 130,000 to 128,000 costs: a middle outcome drops from CAD 123,000 to CAD 122,000 (arithmetic).</li><li>This anchor rests on one sourced number, the posted range. A posted range for the same role is stronger than three pay-site reports, but it is still one source. One more source before the call would help.</li></ul>
+<p><b>Middle outcome.</b> If <span class="x" aria-label="company hidden">XXXXXXXX</span> meets you halfway: (116,000 + 128,000) / 2 = CAD 122,000 (arithmetic). That is a normal result, not a loss.</p>
+<p><b>The reason</b> Ana will say out loud: the role asks for hands-on audit experience and product management together, and she has both. Four years in external audit at Brennan Kay, five years in product at Northfold on reconciliation and audit readiness (resume). The posting also asks for experience with <span class="x" aria-label="company hidden">XXXXXXXXXX</span> audit software, and Ana used <span class="x" aria-label="company hidden">XXXXXXXXXXXXXXXXXXXXXXX</span> on every file at Brennan Kay as staff and senior, never configuring it (facts.md, 2026-12-18). No debrief is on file, so the reason comes from the posting, not from the interviews.</p>
+<p><b>The counter</b> (the reply to their offer: the anchor plus any other asks): CAD 128,000 base, plus a fourth week of vacation (20 days instead of 15). One other ask, not two.</p>
+<p><b>Ranked fallback levers</b> (if base does not move), ranked by Ana:</p>
+<ol><li>A signing bonus. Ana's number: CAD 8,000 (you said).</li><li>A salary review at 6 months, with the step written into the offer.</li><li>The equity grant stated in writing with a number, vesting and cliff, before she signs.</li></ol>
+<h5>5. Reply draft: the counter email</h5>
+<p>Send after the answers to the questions arrive, and no later than Tuesday Dec 22, so there are two business days left before the deadline. If the answers change the picture (for example, the equity has a real number), come back and redo Step 4 first.</p>
+<blockquote>Subject: Product Manager, Assurance Platform offer<br><br>Hi &lt;recruiter name&gt;,<br><br>Thank you for the offer, and for the answers on the package. I want this role.<br><br>The role asks for two things together: hands-on audit experience and product management. I bring both. I spent four years in external audit at Brennan Kay, using <span class="x" aria-label="company hidden">XXXXXXXXXXXXXXXXXXXXXXX</span> on every file. I have spent five years in product at Northfold, where I own reconciliation and audit readiness and built an evidence portal with five audit firms.<br><br>Based on that and the posted range for this role, I am asking for a base salary of CAD 128,000. I would also like a fourth week of vacation.<br><br>I am happy to talk it through on a call this week.<br><br>Best regards,<br>Ana</blockquote>
+<h5>6. Rehearsal notes, round 1 (2026-12-18)</h5>
+<p>Recruiter played as friendly and busy. Hard moments used: a partial move, above the band, the lowest you would accept, can't move base but equity, answer today, best and final.</p>
+<table><thead><tr><th>Turn</th><th>Recruiter</th><th>Ana</th></tr></thead><tbody><tr><td>1</td><td>"Hi Ana, thanks for your note. The team was really glad to hear you are interested. I took your number to the hiring manager, and I can get you to 121,000 on base."</td><td>"Thank you for taking it back. The role needs both audit and product experience, and I bring both. I am asking for 128,000."</td></tr><tr><td>2</td><td>"I hear you. To be honest, 128 is above the band for this level."</td><td>"I understand. What level is this, and what is the band? The posted range goes to 130,000."</td></tr><tr><td>3</td><td>"I can't share band details on a call. Help me out here: what is the lowest number you would accept?"</td><td>"Honestly, I could probably make 120 work, but I would really like more."</td></tr><tr><td>4</td><td>"Okay, that helps. We can't move base past 121, but we could look at equity."</td><td>"What would the equity be? The letter does not give a number."</td></tr><tr><td>5</td><td>"I would have to check the exact grant size. If I get you 121 and some equity, can you give me an answer today?"</td><td>"Sorry, I cannot decide today. I would need the full offer in writing first."</td></tr><tr><td>6</td><td>"Fair enough. I will be straight with you: 121 is our best and final on base."</td><td>"If base stays at 121,000, would you consider a signing bonus of 8,000?"</td></tr></tbody></table>
+<p><b>What held</b></p>
+<ul><li>Turn 1: kept the anchor, gave the reason, did not accept the first move.</li><li>Turn 2: asked for the level and band, and used the posted range, a sourced number.</li><li>Turn 4: asked for the equity number instead of taking "some equity".</li><li>Turn 5: did not decide on the spot. Asked for it in writing.</li><li>Turn 6: went to fallback lever 1, the signing bonus, with her own number.</li></ul>
+<p><b>What leaked</b></p>
+<ul><li>Turn 3: gave a lower number, 120,000, out loud. It is now on the record. The recruiter's next move, 121,000, sat just above it. The comparison to the private numbers is in the private box.</li><li>Turn 5: opened with "Sorry". There is nothing to apologise for.</li><li>Turn 6: moved to the fallback without asking for anything back on the 121,000. The 6-month review (lever 2) was not used.</li></ul>
+<p><b>One rewrite</b> (Turn 3, short enough to say from memory):</p>
+<blockquote>"I would rather not name a lower number. I am asking for 128,000, because the role needs audit and product experience, and I have both."</blockquote>
+<p>Then stop talking.</p>
+<p><b>The silence rule.</b> In turn 3 you kept talking after the question. Say the number, then stop.</p>
+<p>Round 2 offered: the recruiter takes a different line (opens with "the offer is our best and final" at 116,000, with no partial move). Ana chose to run it later, out loud. Rehearsal works when the words are said out loud, not only typed.</p>
+<h5>7. Decision after</h5>
+<p>Not run yet. <span class="x" aria-label="company hidden">XXXXXXXX</span> has not answered. When they do, read the new numbers line by line here, against the private box.</p>
+<p>---</p>
+<h5>PRIVATE: do not forward this page</h5>
+<ul><li>Target (you said): "CAD 124,000 base would make me happy to sign."</li><li>Walk-away (you said): "Below CAD 118,000 base, I say no."</li><li>Salary floor: none in memory (profile.md says kept out by choice).</li><li>Current base at Northfold (you said): CAD 112,000.</li><li>Would you take the offer if it never moved? (you said): "No." That matches the walk-away. Plan: the counter has to work, and be ready to say no.</li><li>Comparisons (arithmetic):</li><li style="margin-left:18px">Offer CAD 116,000 is CAD 2,000 under your walk-away, and CAD 8,000 under your target.</li><li style="margin-left:18px">Offer is CAD 4,000 above your current base (3.6%).</li><li style="margin-left:18px">Anchor CAD 128,000 is CAD 4,000 above your target.</li><li style="margin-left:18px">Middle outcome CAD 122,000 is CAD 4,000 above your walk-away, and CAD 2,000 under your target.</li><li style="margin-left:18px">Rehearsal turn 3: the 120,000 you said out loud is CAD 2,000 above your walk-away and CAD 4,000 under your target. The recruiter's 121,000 is CAD 3,000 under your target.</li><li style="margin-left:18px">Kit suggestion CAD 130,000 would have put the middle outcome at CAD 123,000, still CAD 1,000 under your target. No anchor inside the posted range gets a halfway result to your target (arithmetic: 2 x 124,000 - 116,000 = 132,000).</li></ul>
+<h5>Log</h5>
+<ul><li>2026-12-18: Offer received. Package read, questions drafted, numbers set, anchor confirmed at CAD 128,000, counter drafted, rehearsal round 1 run. Sheet saved with consent.</li></ul></div></details></div>
+    </div>
+    
+  </div>
+</section>
+<section class="stage loop" id="loop">
+  <div class="wrap">
+    <div class="stage-top">
+      <div>
+        <span class="eyebrow">Every Day · The Loop</span>
+        <h2>One move each morning. Ten minutes on Friday.</h2>
+        <p class="job">This is what runs the system after day one. /today reads everything the kits saved and names one move. /scout checks your companies. /retro counts what you did, not who replied.</p>
+      </div>
+      <ul class="kits"><li><span><code>/today</code><span class="ran">Shown</span></span><span>Every morning: the one move that matters, with the exact thing to type</span></li><li><span><code>/scout</code><span class="ran">Shown</span></span><span>Your companies, checked for real news and matching roles. Quiet days are reported as quiet</span></li><li><span><code>/retro</code><span class="new">New</span><span class="ran">Shown</span></span><span>Friday: actions counted, the seven fallacies, one move for next week</span></li><li><span><code>/launch refresh</code></span><span>Once a week: the page and the plan, brought up to date</span></li></ul>
+    </div>
+    <div class="io">
+      <div>
+        <div class="in"><span class="lab">What went in</span><ul><li>Everything the other kits saved in <code>memory/</code></li><li>Today's date</li><li>Nothing typed by her</li></ul></div>
+        <p class="io-arrow">What came out →</p>
+      </div>
+      <div><div class="out"><div class="out-bar"><span>/today</span><span class="file">chat answer</span></div><div class="out-body"><p class='note'>The full answer, on the morning after everything above ran.</p><blockquote>Today, 2026-12-18<br><br>Do this first: /circle draft Priya<br>You owe her a short write-up on the human review step, promised in 2026-10 (memory/warm-circle.md). Her Next date is 2026-12-23.</blockquote><p class='note'>Nothing else qualified, so nothing else is listed. Posts are left out because her search is quiet.</p></div></div></div>
+    </div>
+    <div class="two" style="margin-top:28px"><div><div class="out"><div class="out-bar"><span>/scout</span><span class="file">memory/briefs/2026-12-18-target-brief.md</span></div><div class="out-body"><p><b>This run is the baseline.</b> There is no earlier brief, so nothing is flagged NEW. The next run compares against this one.</p><p>Biggest news: <span class="x" aria-label="company hidden">XXXXXX</span> raised US$176 million on 2026-11-10 and plans to grow from 80 to nearly 200 people by the end of 2026, many of them in Toronto (The Logic, 2026-11-10).</p><p>The one move today: apply to <span class="x" aria-label="company hidden">XXXXXX</span>'s Product Manager role (link below), by Wednesday, December 23 at the latest.</p><p class='note'>Two of her seven companies had no news in sixty days. The brief says so instead of padding.</p></div></div></div><div><div class="out"><div class="out-bar"><span>/retro</span><span class="file">memory/retros/2026-12-18.md</span></div><div class="out-body"><p><b>Total actions: 22</b> (1 application, 1 match, 1 tailored resume, 3 people added, 1 coffee plan, 1 kept draft, 2 company reads, 1 prep sheet, 2 case files, 1 drill, 1 brief, 7 other pieces). Last week: no retro.</p><h4>The seven fallacies · 3</h4><p>Networking as asking: Seen: you owe Priya the review step write-up, promised in 2026-10, about two months ago, and no conversation happened this week with anyone</p><h4>Next week · one move</h4><p>Monday morning, write the short review step write-up for Priya. Your kept draft has most of it. Then type /circle draft Priya to write the note that sends it. It is the oldest promise you have, and her Next date is 2026-12-23.</p></div></div></div></div>
+  </div>
+</section>
+<section class="box-sec" id="box">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">In The Box</span>
+      <h2>25 kits and 2 helpers, one line each.</h2>
+      <p>Seventeen are in the download today, tested on real searches. The eight marked New ran on this sample and are being tested. They are not in the download yet.</p>
+    </div>
+    <div class="bxgrid"><div class="bx"><h3>Set Up</h3><ul><li><code>/setup</code><span>One interview, so no kit asks you twice</span></li><li><code>/launch</code><span>Your whole system on one page, and a week planned on real dates</span></li><li><code>/guide</code><span>Lost? Where you are and what to type next</span><i class="tg help">Helper</i></li><li><code>/start</code><span>The repo's router: reads memory, names the next move</span><i class="tg help">Helper</i></li></ul></div><div class="bx"><h3>Aim</h3><ul><li><code>/aim</code><span>5 to 10 ranked companies, each with a reason and job-board proof</span></li><li><code>/scout</code><span>Morning check on your targets: real news, matching roles</span></li><li><code>/dossier quick</code><span>Ten minutes on a company before it goes on the list</span><i class="tg new">New</i></li></ul></div><div class="bx"><h3>Position</h3><ul><li><code>/position</code><span>Alternatives first, title last: one-liner, headlines, About</span><i class="tg new">New</i></li></ul></div><div class="bx"><h3>Get Found</h3><ul><li><code>/story-miner</code><span>Mines your own record for true stories</span></li><li><code>/voice-and-tone</code><span>Learns how you write, drafts posts in your voice</span></li><li><code>/brand</code><span>Your colors, fonts, name and link, with a preview</span></li><li><code>/teaser-video</code><span>One story into a carousel PDF or a short silent video</span></li></ul></div><div class="bx"><h3>Get Answered</h3><ul><li><code>/decode</code><span>One post and one resume on one page</span><i class="tg new">New</i></li><li><code>/match</code><span>Ranks the pains in a post and maps your proof to each</span><i class="tg new">New</i></li><li><code>/audit</code><span>Your resume read in ten seconds, then three fixes</span></li><li><code>/rewrite</code><span>The fixes, worked with you one question at a time</span></li><li><code>/tailor</code><span>One resume for one post, with the honest gap</span></li><li><code>/resume-formats</code><span>Case study, memo and other formats for the reader</span></li><li><code>/pitch</code><span>A page in the company's own style for one role</span></li></ul></div><div class="bx"><h3>Connect</h3><ul><li><code>/circle</code><span>Remembers people, flags who you have gone quiet with</span></li><li><code>/coffee</code><span>Plans one real conversation: the give, one small ask</span><i class="tg new">New</i></li><li><code>/chemistry</code><span>How someone works, read from public work, labeled inference</span><i class="tg new">New</i></li></ul></div><div class="bx"><h3>Interviews</h3><ul><li><code>/dossier</code><span>The company read eight rungs deep, pains triangulated</span><i class="tg new">New</i></li><li><code>/prep</code><span>One sheet per round, and a debrief after</span></li><li><code>/case</code><span>Think out loud, then decide: live practice, take-home plan</span><i class="tg new">New</i></li></ul></div><div class="bx"><h3>Offer</h3><ul><li><code>/offer</code><span>Reads the package, builds the counter, rehearses the call</span></li></ul></div><div class="bx"><h3>The Loop</h3><ul><li><code>/today</code><span>One move each morning, two more at most</span></li><li><code>/retro</code><span>Friday: actions counted, one move for next week</span><i class="tg new">New</i></li></ul></div></div>
+    <p class="more"><a class="arrow" href="/build/kits/">The download</a> <a class="arrow" href="/build/start/">How to install it</a></p>
+  </div>
+</section>
+<section class="dark" id="wont">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">What It Won't Do</span><h2>The rules every kit runs on.</h2></div>
+    <div class="wgrid"><div class='wn'><h3>Nothing invented, ever.</h3><p>No made-up numbers, no phantom jobs, no guessed dates. When a kit does not know, it says so and asks.</p></div><div class='wn'><h3>It never sends anything.</h3><p>Every note, post and counter is a draft. You read it, change it, and send it yourself.</p></div><div class='wn'><h3>Quiet days are reported as quiet.</h3><p>A system that makes up urgency gets ignored by week two. Nothing new is a real answer.</p></div><div class='wn'><h3>Your files stay on your laptop.</h3><p>Plain text in one folder. No database, no account, nothing to log into.</p></div></div>
+  </div>
+</section>
+<section class="dark">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Build It With Me</span>
+      <h2>One morning to set this up on your own search.</h2>
+      <p>Your post, your resume, your people. Five seats in Toronto on Jan 16, five online on Jan 17. Or start free with the ideas.</p>
+    </div>
+    <p class="more"><a class="btn" href="../workshop/">See the workshop</a> <a class="btn ghost" href="../#ideas">Read the ideas</a></p>
+  </div>
+</section>
+<script>
+(() => {
+  const links = [...document.querySelectorAll('.stagenav a')];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => {
+      const on = a.getAttribute('href') === '#' + e.target.id;
+      a.classList.toggle('on', on);
+      if (on) { const ol = a.closest('ol'); ol.scrollTo({left: a.parentElement.offsetLeft - 32, behavior: 'smooth'}); }
+    });
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('.stage, #box').forEach(s => io.observe(s));
+})();
+</script>
+</main>
+<footer>
+  <div class="wrap foot-row">
+    <span>Build with Jose · Toronto · <a href="https://loopsandletters.substack.com/subscribe">Loops &amp; Letters on Substack</a> · <a href="https://www.linkedin.com/in/joseplatero">LinkedIn</a></span>
+    <span>No interview or offer is promised. The system is yours to run.</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,3 +1,7 @@
 .DS_Store
 .claude/settings.local.json
 .claude/worktrees/
+
+# Raw, unredacted kit run files for build-v2. Never commit.
+build-v2/_run/
+build-v2/__pycache__/
