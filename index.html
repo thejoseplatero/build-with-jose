@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Job OS, a hands-on job search workshop with Jose. Build your system in one morning. Sat Jan 16 in Toronto or Sun Jan 17 online, 10am to 2pm. Five seats each.">
-<title>Build with Jose: Job OS, build your job search system in one morning</title>
+<meta name="description" content="See your job search the way the hiring side sees it. A small workshop with Jose, who hires product, design and marketing people. Sat Jan 16 in Toronto or Sun Jan 17 online, 10am to 2pm. Five seats each.">
+<title>Build with Jose: see your job search the way the hiring side sees it</title>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-37W12NN71Z"></script>
 <script>
@@ -17,7 +17,7 @@
 <link rel="canonical" href="https://joseplatero.com/build/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://joseplatero.com/build/">
-<meta property="og:title" content="Job OS: build your job search system in one morning">
+<meta property="og:title" content="See your job search the way the hiring side sees it">
 <meta property="og:description" content="For anyone job hunting. Sat Jan 16 in Toronto or Sun Jan 17 online, 10am to 2pm. Five seats each. Sales close Jan 14.">
 <meta property="og:site_name" content="Build with Jose">
 <meta property="og:image" content="https://joseplatero.com/build/og-build.jpg">
@@ -1749,6 +1749,90 @@
   }
   .tier-alt:hover { color: var(--orange); }
   @media (max-width: 900px) { .tier-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; } }
+
+  /* ——————————————————— hiring side first: hero dates, ideas, room, outcomes, kits ——————————————————— */
+  .hero h1 .hs { color: var(--orange-deep); }
+  .hero-dates { display: grid; gap: 12px; }
+  .hero-dates .next-up-tag { margin: 0 0 4px; }
+  .hero-dates > a.hd-row { color: var(--ink); font-size: inherit; letter-spacing: 0; text-transform: none; font-weight: 400; }
+  .hero-dates > a.btn { color: #fff; font-size: 12px; }
+  @media (hover: none) {
+    .hero-dates > a.hd-row { padding: 14px 16px; justify-content: space-between; }
+    .hero-dates > a.btn { padding: 14px 22px; min-height: 48px; }
+  }
+  .hd-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    border: 1.5px solid var(--ink); background: var(--surface); padding: 14px 16px;
+  }
+  .hd-row:hover { background: var(--surface-low); }
+  .hd-when { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--ink-mute); }
+  .hd-when b { display: block; font-family: var(--serif); font-size: 20px; letter-spacing: 0; color: var(--ink); }
+  .hd-price { text-align: right; font-family: var(--serif); font-size: 24px; font-weight: 700; line-height: 1.1; }
+  .hd-price small { font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--ink-mute); }
+  .hd-price i { display: block; font-style: normal; font-family: var(--mono); font-size: 10px; font-weight: 400; color: var(--ink-mute); margin-top: 4px; }
+  .hd-when b { white-space: nowrap; }
+  @media (max-width: 480px) {
+    .hero-dates { padding: 20px 18px; }
+    .hero-dates > a.hd-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .hd-price { text-align: left; }
+  }
+  .hd-foot { margin: 2px 0 4px; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--ink-soft); }
+
+  .ideas { padding: 72px 0 80px; background: var(--surface-low); border-top: 1.5px solid var(--ink); }
+  .idea-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 760px) { .idea-grid { grid-template-columns: 1fr; } }
+  .idea {
+    display: flex; flex-direction: column; gap: 10px;
+    background: var(--paper); border: 1.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 26px 28px;
+  }
+  .idea-n { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--orange-deep); }
+  .idea h4 { font-family: var(--serif); font-size: 23px; line-height: 1.2; margin: 0; }
+  .idea p { margin: 0 0 6px; color: var(--ink-soft); }
+  .idea-link, .idea-soon {
+    margin-top: auto; align-self: flex-start;
+    font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  }
+  .idea-link { color: var(--ink); border-bottom: 2px solid var(--orange); padding-bottom: 2px; }
+  .idea-link:hover { color: var(--orange-deep); }
+  .idea-soon { color: var(--ink-mute); }
+
+  .room { padding: 80px 0; }
+  .room-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+  @media (max-width: 900px) { .room-grid { grid-template-columns: 1fr; gap: 32px; } }
+  .room-k { color: var(--orange-deep); }
+  .room h3 { font-family: var(--serif); font-size: clamp(28px, 3.4vw, 38px); line-height: 1.1; margin: 12px 0 16px; }
+  .room p { font-size: 18px; color: var(--ink-soft); margin: 0; }
+  .bring { background: var(--paper); border: 1.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 22px 24px; }
+  .bring-k, .out-grid li::before { font-family: var(--mono); }
+  .bring-k {
+    display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+    background: var(--ink); color: #fff; padding: 4px 10px; margin-bottom: 14px;
+  }
+  .bring ol { list-style: none; margin: 0; padding: 0; counter-reset: b; }
+  .bring li { counter-increment: b; display: grid; grid-template-columns: 34px 1fr; padding: 12px 0; border-top: 1px solid var(--ink-10); }
+  .bring li::before { content: "0" counter(b); grid-row: span 2; font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--orange-deep); padding-top: 3px; }
+  .bring li b { font-family: var(--serif); font-size: 18px; }
+  .bring li span { font-size: 14px; color: var(--ink-mute); }
+  .bring-foot { margin: 12px 0 0 !important; font-size: 14px !important; font-weight: 600; color: var(--ink) !important; }
+
+  .outcomes { padding: 72px 0 80px; background: var(--surface-low); border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+  .out-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; counter-reset: o; }
+  @media (max-width: 760px) { .out-grid { grid-template-columns: 1fr; } }
+  .out-grid li {
+    counter-increment: o; position: relative;
+    background: var(--paper); border: 1.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+    padding: 22px 24px 22px 70px; font-family: var(--serif); font-size: 19px; font-weight: 600; line-height: 1.35;
+  }
+  .out-grid li::before {
+    content: "0" counter(o); position: absolute; left: 22px; top: 23px;
+    font-size: 12px; font-weight: 700; color: #fff; background: var(--orange-deep); padding: 3px 6px;
+  }
+
+  .kits { padding: 80px 0 24px; }
+  .kits-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  @media (max-width: 900px) { .kits-grid { grid-template-columns: 1fr; gap: 32px; } }
+  .kits-head { text-align: left; margin: 0; }
+  .kits-head p { font-size: 18px; color: var(--ink-soft); }
 </style>
 <noscript><style>.rv { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
@@ -1785,8 +1869,9 @@
       </span>
     </a>
     <nav class="primary" aria-label="Primary">
-      <a href="#pillars">Curriculum</a>
-      <a href="#agenda">The Morning</a>
+      <a href="#ideas">The Ideas</a>
+      <a href="#room">The Room</a>
+      <a href="#kits">The Kits</a>
       <a href="#price">Sessions</a>
       <a href="#founder">About</a>
       <a href="#faq">FAQ</a>
@@ -1801,9 +1886,9 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="pill-tag rv">For Anyone: <span class="rot-audience" id="rotaudience"><span class="w">Job Hunting</span></span></span>
-      <h1 class="rv d1">Land your <span class="accent">next</span> job in <span class="rot" id="rotword">tech</span></h1>
-      <p class="lede rv d2"><span class="hit">Two hundred applications. <em>Two replies.</em></span> If that is your inbox, nothing is wrong with you. You are telling every company the same story. That is a fixable problem, and you build the fix with AI in one morning.</p>
+      <span class="pill-tag rv">From The Hiring Side</span>
+      <h1 class="rv d1">See your job search the way the <span class="hs">hiring side</span> sees it.</h1>
+      <p class="lede rv d2">I hire product, design and marketing people, and most of what I get sent is written for the wrong reader. I write about how the other side actually reads you, for free, on Substack. The workshop is where I read yours.</p>
       <div class="cred rv d2">
         <img src="jose.jpg" alt="" width="72" height="72">
         <div>
@@ -1812,271 +1897,98 @@
         </div>
       </div>
       <div class="cta-row rv d3">
-        <a class="btn lg" href="#price">See the Sessions</a>
-        <a class="btn lg ghost" href="#founder">Meet Jose</a>
+        <a class="btn lg" href="#ideas">Read the Ideas</a>
+        <a class="btn lg ghost" href="#price">See the Dates</a>
       </div>
     </div>
     <div>
-      <aside class="xlate rv d2" aria-label="The system, running">
-        <div class="xlate-top">
-          <span class="next-up-tag">Your AI job search system</span>
-          <span class="xlate-count"><b id="xnum">1</b> of 5</span>
-        </div>
-
-        <div class="xrail" id="xrail" role="tablist" aria-label="The five parts"></div>
-
-        <div class="xstage">
-          <p class="xkitline"><i aria-hidden="true"></i><span id="xkit">targeting-kit</span> <b id="xpart">Aim</b></p>
-
-          <div class="xin">
-            <span aria-hidden="true">&gt;</span>
-            <p id="xbefore">8 years in banking product. I like fintech. Toronto or remote.</p>
-          </div>
-
-          <div class="xarrow" aria-hidden="true"><i>&#8595;</i></div>
-
-          <div class="xout">
-            <span class="lab" id="xlab">Your target list</span>
-            <p id="xafter"><noscript>8 companies worth your time, ranked, with a written reason for each one.</noscript></p>
-          </div>
-        </div>
-
-        <p class="xsay" id="xsay">Stop applying to everything.</p>
-
+      <aside class="next-up hero-dates rv d2" aria-label="Next workshop dates">
+        <span class="next-up-tag">Next Mornings</span>
+        <a class="hd-row" aria-label="Toronto, Saturday January 16, from 299 CAD" href="https://luma.com/743dr3f5" target="_blank" rel="noopener">
+          <span class="hd-when"><b>Sat Jan 16</b>Toronto · In person</span>
+          <span class="hd-price">$299 <small>CAD</small><i>Early bird · then $349</i></span>
+        </a>
+        <a class="hd-row" aria-label="Online, Sunday January 17, from 199 CAD" href="https://luma.com/txduhxnz" target="_blank" rel="noopener">
+          <span class="hd-when"><b>Sun Jan 17</b>Online · Live</span>
+          <span class="hd-price">$199 <small>CAD</small><i>Early bird · then $249</i></span>
+        </a>
+        <p class="hd-foot">10am to 2pm · five seats each · sales close Jan 14</p>
+        <a class="btn block" href="#price">Save Your Seat</a>
       </aside>
-      <div class="leave rv d4">
-        <span class="leave-k">You leave with</span>
-        <ul>
-          <li>A short list of target companies</li>
-          <li>Your resume rewrite, started</li>
-          <li>Three warm contacts, first note drafted</li>
-          <li>A prep sheet for your next interview</li>
-          <li>Your Job OS page and first-week plan</li>
-          <li>Every Job OS kit, yours to keep</li>
-        </ul>
-      </div>
     </div>
   </div>
 </section>
 
-<!-- ————————— THE PAIN, NAMED ————————— -->
-<section class="void-band" aria-label="The problem">
-  <div class="wrap">
-    <svg class="void-mascot rv" viewBox="0 0 80 56" aria-hidden="true">
-      <circle cx="26" cy="34" r="15" fill="#f6f3ee" stroke="#15171c" stroke-width="2.6"/>
-      <path d="M18 31q3.2-2.6 6.4 0M27.6 31q3.2-2.6 6.4 0" fill="none" stroke="#15171c" stroke-width="2.4" stroke-linecap="round"/>
-      <path d="M22 42q4-3 8 0" fill="none" stroke="#15171c" stroke-width="2.2" stroke-linecap="round"/>
-      <rect x="48" y="8" width="28" height="20" rx="5" fill="none" stroke="#ff4a1c" stroke-width="2.6"/>
-      <path d="M52 28l.8-5.4 4.8 1z" fill="none" stroke="#ff4a1c" stroke-width="2.6" stroke-linejoin="round"/>
-      <circle cx="56" cy="18" r="1.9" fill="#ff4a1c"/><circle cx="62" cy="18" r="1.9" fill="#ff4a1c"/><circle cx="68" cy="18" r="1.9" fill="#ff4a1c"/>
-    </svg>
-    <h2 class="rv">You check your email before you get out of bed.<br><b>Nothing. Again.</b></h2>
-    <p class="rv d1">The worst part is not the no. It is the nothing. Nobody teaches you the real rules of hiring here. Learn the rules once, and fix it yourself, for good.</p>
-  </div>
-</section>
-
-
-
-
-<!-- ————————— THE MACHINE, DEMONSTRATED ————————— -->
-<section class="machine-sec" id="machine">
+<!-- ————————— THE IDEAS ————————— -->
+<section class="ideas" id="ideas">
   <div class="wrap">
     <div class="section-head rv">
-      <span class="eyebrow">Watch One Kit Work</span>
-      <h3>Look like you already work there.</h3>
-      <p>Give it a job posting, your resume, and a company. It builds a page that pitches you for that exact role, in the company's own brand. The person hiring stops reading a stranger and starts seeing a colleague. And this is one kit. The workshop builds the whole system around it: your targets, your resume, your warm circle, your interview prep, and the offer conversation at the end.</p>
+      <span class="eyebrow">Free Previews</span>
+      <h3>The Ideas</h3>
+      <p>These are the shifts the morning is built on. Read them first. If they land, the workshop is where we use them on your search.</p>
     </div>
-
-    <div class="machine rv">
-      <div class="m-in" aria-hidden="true">
-        <span class="m-chip c1"><i></i>Job posting</span>
-        <span class="m-chip c2"><i></i>Your resume</span>
-        <span class="m-chip c3"><i></i>Target company</span>
-      </div>
-      <div class="m-mid" aria-hidden="true">&rarr;</div>
-      <div class="m-out" aria-hidden="true">
-        <div class="m-bar"><i></i><i></i><i></i><span>yourname-for-company.com</span></div>
-        <div class="m-page">
-          <div class="m-el m-logo"><i></i><b></b></div>
-          <div class="m-el d2 m-h1"></div>
-          <div class="m-el d2 m-h2"></div>
-          <div class="m-el d3 m-cta"></div>
-          <div class="m-el d4 m-grid">
-            <div class="m-card"><i></i><i></i><i></i></div>
-            <div class="m-card"><i></i><i></i><i></i></div>
-            <div class="m-card"><i></i><i></i><i></i></div>
-          </div>
-        </div>
-      </div>
+    <div class="idea-grid">
+      <article class="idea rv d1">
+        <span class="idea-n">Idea 01</span>
+        <h4>A job post is a loss report.</h4>
+        <p>Read it for what the team is losing before you read the requirements.</p>
+        <a class="idea-link" href="https://loopsandletters.substack.com/p/you-are-the-product-the-interviewer" target="_blank" rel="noopener">Read It Free ↗</a>
+      </article>
+      <article class="idea rv d2">
+        <span class="idea-n">Idea 02</span>
+        <h4>Every interviewer is a different user.</h4>
+        <p>Your story stays the same. Where you put the weight changes each round.</p>
+        <a class="idea-link" href="https://loopsandletters.substack.com/p/you-are-the-product-the-interviewer" target="_blank" rel="noopener">Read It Free ↗</a>
+      </article>
+      <article class="idea rv d3">
+        <span class="idea-n">Idea 03</span>
+        <h4>Networking is a warm circle, not a blast.</h4>
+        <p>Go deep with a few people you already know, and bring them something before you ask.</p>
+        <span class="idea-soon">Post Coming Soon</span>
+      </article>
+      <article class="idea rv d4">
+        <span class="idea-n">Idea 04</span>
+        <h4>Write for someone reading on a phone between meetings.</h4>
+        <p>If answering you takes them twenty minutes of work, it waits, and then it sinks.</p>
+        <span class="idea-soon">Post Coming Soon</span>
+      </article>
     </div>
+  </div>
+</section>
 
-    <p class="m-note rv" style="justify-content:center;">
-      <span><b>These are real, built with the same kit.</b> Open them and judge for yourself.</span>
-    </p>
-    <div class="receipts rv">
-      <a class="rcpt" href="/pointclickcare" target="_blank" rel="noopener">
-        <span class="live">Live</span>
-        <b>/pointclickcare</b>
-        <span>Healthcare tech &middot; see it live &#8594;</span>
-      </a>
-      <a class="rcpt" href="/affirm" target="_blank" rel="noopener">
-        <span class="live">Live</span>
-        <b>/affirm</b>
-        <span>Fintech &middot; see it live &#8594;</span>
-      </a>
-      <a class="rcpt" href="/thomsonreuters" target="_blank" rel="noopener">
-        <span class="live">Live</span>
-        <b>/thomsonreuters</b>
-        <span>Legal and news tech &middot; see it live &#8594;</span>
-      </a>
+<!-- ————————— IN THE ROOM ————————— -->
+<section class="room" id="room">
+  <div class="wrap room-grid">
+    <div class="rv">
+      <span class="eyebrow room-k">In The Room</span>
+      <h3>We apply these to your search.</h3>
+      <p>You bring a real job post you want, your resume and the messages you've been sending. I tell you how each one reads from my side, and we fix them together. Five people a day, so everyone gets their own stuff read, not just the slides.</p>
     </div>
-
-    <div class="use-strip rv">
-      <span class="use-k">Where it goes</span>
-      <ol class="use-steps">
-        <li><b>A direct note</b><span>to one person at the company</span></li>
-        <li><b>After you apply</b><span>a short note to the hiring manager</span></li>
-        <li><b>Your outreach</b><span>any message to anyone at the company</span></li>
-        <li><b>The interview</b><span>the thing you walk them through</span></li>
+    <div class="bring rv d2">
+      <span class="bring-k">You Bring</span>
+      <ol>
+        <li><b>A real job post</b><span>one you actually want</span></li>
+        <li><b>Your resume</b><span>the one you are sending now</span></li>
+        <li><b>Your messages</b><span>what you have been sending people</span></li>
       </ol>
+      <p class="bring-foot">I read each one from my side. Then we fix it together.</p>
     </div>
   </div>
 </section>
 
-<!-- ————————— FOUNDER ————————— -->
-<section class="founder" id="founder">
-  <div class="wrap founder-grid">
-    <div class="portrait">
-      <img src="jose.jpg" alt="Jose Platero, Director of Product, Design and MarTech at Air Canada Aeroplan" width="798" height="1200" style="width:100%; height:100%; object-fit:cover; display:block;">
-      <canvas aria-hidden="true"></canvas>
-    </div>
-    <div>
-      <h2>Hi, I'm Jose. I built this because no one built it for&nbsp;me.</h2>
-      <p>My family left El Salvador during the civil war when I was three. I grew up in Canada watching my parents rebuild from zero. So I know exactly what it costs to start over in a country that does not yet know what you are worth.</p>
-      <p>I won't pretend I broke into this market as a foreign-trained newcomer. I didn't. I have spent my career on the <em>other</em> side of the table: hiring product people, and mentoring hundreds of international builders through this exact transition. I know what gets someone hired here, because I am one of the people who decides.</p>
-      <p>Today I am a Director of Product, Design &amp; MarTech at Air Canada | Aeroplan, leading a team of 45+ people. I teach at BrainStation, I have been an industry advisor and mentor at Queen's Smith School of Business, and I give keynotes on product and AI. Your experience is not worth less here. It is just untranslated. This curriculum is the translation layer: the specific moves that actually work in US and Canada tech companies.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ————————— STATS STRIP ————————— -->
-<section class="strip" aria-label="Key statistics">
-  <div class="wrap strip-inner">
-    <div class="stat"><b>100s</b>&nbsp;of Builders Taught</div>
-    <div class="stat"><b>45+</b>&nbsp;Person Product Org Led Today</div>
-    <div class="stat"><b>5★</b>&nbsp;Rated Mentor</div>
-  </div>
-</section>
-
-<!-- ————————— PILLARS ————————— -->
-<section class="void-band" aria-label="The resume trap">
-  <div class="wrap">
-    <h2 class="rv">Stop paying hundreds of dollars<br><b>for a resume.</b></h2>
-    <p class="rv d1">A resume does not get you a job. At best it gets you read. What gets you hired is the whole system: the right targets, a name people can find, relationships that stay warm, and the words for every room. Build it once. It is yours.</p>
-  </div>
-</section>
-
-<section class="pillars" id="pillars">
+<!-- ————————— WALK OUT WITH ————————— -->
+<section class="outcomes" id="outcomes">
   <div class="wrap">
     <div class="section-head rv">
-      <span class="eyebrow">The Curriculum</span>
-      <h3>Aim · Get Found · Get Answered · Connect</h3>
-      <p>Stop sending applications that get no reply. Build a system that makes the right people come to you. You bring the judgment. AI does the busywork.</p>
+      <span class="eyebrow">The Outcome</span>
+      <h3>What you walk out with</h3>
     </div>
-    <div class="pillar-grid">
-
-      <article class="pillar rv d1">
-        <span class="num" aria-hidden="true">01</span>
-        <svg class="pixicon" viewBox="0 0 48 48" aria-hidden="true">
-          <circle cx="19" cy="24" r="13" fill="#ffffff" stroke="#15171c" stroke-width="2.4"/>
-          <ellipse cx="14.58" cy="22.96" rx="1.95" ry="2.73" fill="#15171c"/>
-          <ellipse cx="23.42" cy="22.96" rx="1.95" ry="2.73" fill="#15171c"/>
-          <circle cx="15.1" cy="22.18" r="0.65" fill="#ffffff"/>
-          <circle cx="23.94" cy="22.18" r="0.65" fill="#ffffff"/>
-          <path d="M16.4 28.42 q2.6 2.86 5.2 0" fill="none" stroke="#15171c" stroke-width="1.9" stroke-linecap="round"/>
-          <g class="ic-target"><circle cx="38" cy="12" r="8" fill="#ffffff" stroke="#ff4a1c" stroke-width="2.6">
-            <animate attributeName="r" values="8;9;8" keyTimes="0;0.5;1" dur="2.2s" repeatCount="indefinite"/>
-          </circle>
-          <circle cx="38" cy="12" r="3.4" fill="#ff4a1c">
-            <animate attributeName="r" values="3.4;5.4;3.4" keyTimes="0;0.5;1" dur="2.2s" repeatCount="indefinite"/>
-          </circle></g>
-          <path d="M8 9l1.4 3.2L12.6 13.6 9.4 15 8 18.2 6.6 15 3.4 13.6 6.6 12.2z" fill="#ff4a1c"/>
-        </svg>
-        <h4>Aim</h4>
-        <p>Find the roles that actually fit you: your expertise &times; your interests &times; where the market is. You leave with a short, sharp target list. The opposite of spray-and-pray.</p>
-      </article>
-
-      <article class="pillar rv d2">
-        <span class="num" aria-hidden="true">02</span>
-        <svg class="pixicon" viewBox="0 0 48 48" aria-hidden="true">
-          <circle cx="21" cy="25" r="13" fill="#ffffff" stroke="#15171c" stroke-width="2.4"/>
-          <ellipse cx="16.58" cy="23.96" rx="1.95" ry="2.73" fill="#15171c"/>
-          <ellipse cx="25.42" cy="23.96" rx="1.95" ry="2.73" fill="#15171c"/>
-          <circle cx="17.1" cy="23.18" r="0.65" fill="#ffffff"/>
-          <circle cx="25.94" cy="23.18" r="0.65" fill="#ffffff"/>
-          <path d="M18.4 29.42 q2.6 2.86 5.2 0" fill="none" stroke="#15171c" stroke-width="1.9" stroke-linecap="round"/>
-          <g class="ic-wave"><path d="M36 32a11 11 0 0 0 0-15" fill="none" stroke="#ff4a1c" stroke-width="3" stroke-linecap="round">
-            <animate attributeName="opacity" values="0.2;1;0.2" keyTimes="0;0.4;1" dur="1.8s" repeatCount="indefinite"/>
-          </path><path d="M42 37a19 19 0 0 0 0-25" fill="none" stroke="#ff4a1c" stroke-width="3" stroke-linecap="round">
-            <animate attributeName="opacity" values="0.2;0.2;1;0.2" keyTimes="0;0.25;0.6;1" dur="1.8s" repeatCount="indefinite"/>
-          </path></g>
-          <path d="M9 6l1.5 3.4 3.4 1.5-3.4 1.5L9 15.8l-1.5-3.4L4.1 10.9l3.4-1.5z" fill="#ff4a1c"/>
-        </svg>
-        <h4>Get Found</h4>
-        <p>Become the person people associate with one thing. Show the work you are already doing, in one lane, until the right people come to you instead of you chasing them.</p>
-      </article>
-
-      <article class="pillar rv d3">
-        <span class="num" aria-hidden="true">03</span>
-        <svg class="pixicon" viewBox="0 0 48 48" aria-hidden="true">
-          <circle cx="18" cy="26" r="13" fill="#ffffff" stroke="#15171c" stroke-width="2.4"/>
-          <ellipse cx="13.58" cy="24.96" rx="1.95" ry="2.73" fill="#15171c"/>
-          <ellipse cx="22.42" cy="24.96" rx="1.95" ry="2.73" fill="#15171c"/>
-          <circle cx="14.1" cy="24.18" r="0.65" fill="#ffffff"/>
-          <circle cx="22.94" cy="24.18" r="0.65" fill="#ffffff"/>
-          <path d="M15.4 30.42 q2.6 2.86 5.2 0" fill="none" stroke="#15171c" stroke-width="1.9" stroke-linecap="round"/>
-          <g class="ic-mail">
-            <animateTransform attributeName="transform" type="translate" values="0 0;0 -3.5;0 0;0 0" keyTimes="0;0.12;0.28;1" dur="3s" repeatCount="indefinite"/><rect x="26" y="4" width="20" height="15" rx="4.5" fill="#ff4a1c" stroke="#15171c" stroke-width="2.2"/>
-          <path d="M29 19.5l.6-4.5 4 .8z" fill="#ff4a1c" stroke="#15171c" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M31 11.5l2.8 3 5.4-5.6" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>
-        </svg>
-        <h4>Get Answered</h4>
-        <p>Resumes and portfolios targeted to your list. Built to translate your experience into what North American hiring teams recognize, and to land the interview.</p>
-      </article>
-
-      <article class="pillar rv d4">
-        <span class="num" aria-hidden="true">04</span>
-        <svg class="pixicon connect-ic" viewBox="0 0 48 48" aria-hidden="true">
-          <g class="fist-l">
-            <animateTransform attributeName="transform" type="translate" values="0 0;0 0;4.5 0;0 0" keyTimes="0;0.55;0.72;1" dur="2.6s" repeatCount="indefinite"/>
-            <rect x="2" y="16" width="19" height="18" rx="7.5" fill="#ffffff" stroke="#15171c" stroke-width="2.4"/>
-            <path d="M7 16.5q3.5-4.5 8-1.5" fill="none" stroke="#15171c" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M14.5 20.5h4.5M14.5 25h4.5M14.5 29.5h4.5" stroke="#15171c" stroke-width="1.7" stroke-linecap="round"/>
-          </g>
-          <g class="fist-r">
-            <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-4.5 0;0 0" keyTimes="0;0.55;0.72;1" dur="2.6s" repeatCount="indefinite"/>
-            <rect x="27" y="16" width="19" height="18" rx="7.5" fill="#ff4a1c" stroke="#15171c" stroke-width="2.4"/>
-            <path d="M41 16.5q-3.5-4.5-8-1.5" fill="none" stroke="#15171c" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M29 20.5h4.5M29 25h4.5M29 29.5h4.5" stroke="#15171c" stroke-width="1.7" stroke-linecap="round"/>
-          </g>
-          <g class="spark" opacity="0">
-            <animate attributeName="opacity" values="0;0;1;0" keyTimes="0;0.68;0.75;0.92" dur="2.6s" repeatCount="indefinite"/>
-            <path d="M24 12V5M15 14l-3-5M33 14l3-5M24 38v5M15 36l-3 4M33 36l3 4" stroke="#ff4a1c" stroke-width="2.5" stroke-linecap="round"/>
-          </g>
-        </svg>
-        <h4>Connect</h4>
-        <p>Get to know people properly and be useful before you need anything, so people remember you when a door opens. We build your relationship engine: thoughtful at scale, never mechanical.</p>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- ————————— THE COFFEE CHAT TRAP ————————— -->
-<section class="void-band" aria-label="The interview trap">
-  <div class="wrap">
-    <h2 class="rv">You always pass the first interview.<br><b>You never pass the panel.</b></h2>
-    <p class="rv d1">Because you treat every round like the same interview. It is not. HR asks: are you safe to pass along. The manager asks: can you own this. The panel asks: do I want to work with you every day. One script cannot answer three different questions.</p>
+    <ul class="out-grid">
+      <li class="rv d1">Three people you already know, and a first note to each that's about them, not your ask</li>
+      <li class="rv d2">Your resume read the way a hiring manager reads it, with the rewrite started</li>
+      <li class="rv d3">A short list of companies, each with the problem you'd help them fix</li>
+      <li class="rv d4">A prep sheet for your next interview, round by round</li>
+    </ul>
   </div>
 </section>
 
@@ -2176,6 +2088,134 @@
   </div>
 </section>
 
+<!-- ————————— FOUNDER ————————— -->
+<section class="founder" id="founder">
+  <div class="wrap founder-grid">
+    <div class="portrait">
+      <img src="jose.jpg" alt="Jose Platero, Director of Product, Design and MarTech at Air Canada Aeroplan" width="798" height="1200" style="width:100%; height:100%; object-fit:cover; display:block;">
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <div>
+      <h2>Hi, I'm Jose. I built this because no one built it for&nbsp;me.</h2>
+      <p>My family left El Salvador during the civil war when I was three. I grew up in Canada watching my parents rebuild from zero. So I know exactly what it costs to start over in a country that does not yet know what you are worth.</p>
+      <p>I won't pretend I broke into this market as a foreign-trained newcomer. I didn't. I have spent my career on the <em>other</em> side of the table: hiring product people, and mentoring hundreds of international builders through this exact transition. I know what gets someone hired here, because I am one of the people who decides.</p>
+      <p>Today I am a Director of Product, Design &amp; MarTech at Air Canada | Aeroplan, leading a team of 45+ people. I teach at BrainStation, I have been an industry advisor and mentor at Queen's Smith School of Business, and I give keynotes on product and AI. Your experience is not worth less here. It is just untranslated. This curriculum is the translation layer: the specific moves that actually work in US and Canada tech companies.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ————————— STATS STRIP ————————— -->
+<section class="strip" aria-label="Key statistics">
+  <div class="wrap strip-inner">
+    <div class="stat"><b>100s</b>&nbsp;of Builders Taught</div>
+    <div class="stat"><b>45+</b>&nbsp;Person Product Org Led Today</div>
+    <div class="stat"><b>5★</b>&nbsp;Rated Mentor</div>
+  </div>
+</section>
+
+<!-- ————————— WHAT KEEPS IT GOING ————————— -->
+<section class="kits" id="kits">
+  <div class="wrap kits-grid">
+    <div class="section-head kits-head rv">
+      <span class="eyebrow">What Keeps It Going</span>
+      <h3>Your AI job search system</h3>
+      <p>The Job OS kits run these steps on your own laptop with AI, so you keep doing it after the morning, on the weeks you're tired. They're the container. The thinking is what you came for.</p>
+    </div>
+      <aside class="xlate rv d1" aria-label="The system, running">
+        <div class="xlate-top">
+          <span class="next-up-tag">Your AI job search system</span>
+          <span class="xlate-count"><b id="xnum">1</b> of 5</span>
+        </div>
+
+        <div class="xrail" id="xrail" role="tablist" aria-label="The five parts"></div>
+
+        <div class="xstage">
+          <p class="xkitline"><i aria-hidden="true"></i><span id="xkit">targeting-kit</span> <b id="xpart">Aim</b></p>
+
+          <div class="xin">
+            <span aria-hidden="true">&gt;</span>
+            <p id="xbefore">8 years in banking product. I like fintech. Toronto or remote.</p>
+          </div>
+
+          <div class="xarrow" aria-hidden="true"><i>&#8595;</i></div>
+
+          <div class="xout">
+            <span class="lab" id="xlab">Your target list</span>
+            <p id="xafter"><noscript>8 companies worth your time, ranked, with a written reason for each one.</noscript></p>
+          </div>
+        </div>
+
+        <p class="xsay" id="xsay">Stop applying to everything.</p>
+
+      </aside>
+  </div>
+</section>
+
+<!-- ————————— THE MACHINE, DEMONSTRATED ————————— -->
+<section class="machine-sec" id="machine">
+  <div class="wrap">
+    <div class="section-head rv">
+      <span class="eyebrow">Watch One Kit Work</span>
+      <h3>Look like you already work there.</h3>
+      <p>Give it a job posting, your resume, and a company. It builds a page that pitches you for that exact role, in the company's own brand. The person hiring stops reading a stranger and starts seeing a colleague. And this is one kit. The workshop builds the whole system around it: your targets, your resume, your warm circle, your interview prep, and the offer conversation at the end.</p>
+    </div>
+
+    <div class="machine rv">
+      <div class="m-in" aria-hidden="true">
+        <span class="m-chip c1"><i></i>Job posting</span>
+        <span class="m-chip c2"><i></i>Your resume</span>
+        <span class="m-chip c3"><i></i>Target company</span>
+      </div>
+      <div class="m-mid" aria-hidden="true">&rarr;</div>
+      <div class="m-out" aria-hidden="true">
+        <div class="m-bar"><i></i><i></i><i></i><span>yourname-for-company.com</span></div>
+        <div class="m-page">
+          <div class="m-el m-logo"><i></i><b></b></div>
+          <div class="m-el d2 m-h1"></div>
+          <div class="m-el d2 m-h2"></div>
+          <div class="m-el d3 m-cta"></div>
+          <div class="m-el d4 m-grid">
+            <div class="m-card"><i></i><i></i><i></i></div>
+            <div class="m-card"><i></i><i></i><i></i></div>
+            <div class="m-card"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="m-note rv" style="justify-content:center;">
+      <span><b>These are real, built with the same kit.</b> Open them and judge for yourself.</span>
+    </p>
+    <div class="receipts rv">
+      <a class="rcpt" href="/pointclickcare" target="_blank" rel="noopener">
+        <span class="live">Live</span>
+        <b>/pointclickcare</b>
+        <span>Healthcare tech &middot; see it live &#8594;</span>
+      </a>
+      <a class="rcpt" href="/affirm" target="_blank" rel="noopener">
+        <span class="live">Live</span>
+        <b>/affirm</b>
+        <span>Fintech &middot; see it live &#8594;</span>
+      </a>
+      <a class="rcpt" href="/thomsonreuters" target="_blank" rel="noopener">
+        <span class="live">Live</span>
+        <b>/thomsonreuters</b>
+        <span>Legal and news tech &middot; see it live &#8594;</span>
+      </a>
+    </div>
+
+    <div class="use-strip rv">
+      <span class="use-k">Where it goes</span>
+      <ol class="use-steps">
+        <li><b>A direct note</b><span>to one person at the company</span></li>
+        <li><b>After you apply</b><span>a short note to the hiring manager</span></li>
+        <li><b>Your outreach</b><span>any message to anyone at the company</span></li>
+        <li><b>The interview</b><span>the thing you walk them through</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
 <!-- ————————— DARK RESOURCES ————————— -->
 <section class="dark-section">
   <div class="wrap dark-grid">
@@ -2271,8 +2311,8 @@
       <div class="agenda-row rv">
         <span class="t">03</span>
         <div>
-          <h4>Connect: three warm contacts</h4>
-          <p>Most people only reach out when they need something. That is why it does not work. You pick three people, learn what they care about, and draft the first message to each one.</p>
+          <h4>Connect: three people you know</h4>
+          <p>Most people only reach out when they need something. That is why it does not work. You pick three people you already know, learn what they care about, and draft a first note to each that is about them, not your ask.</p>
         </div>
         <span class="out">You build: three first notes</span>
       </div>
@@ -2299,14 +2339,6 @@
   </div>
 </section>
 
-<!-- ————————— THE MONEY CLOCK ————————— -->
-<section class="void-band" aria-label="The networking trap">
-  <div class="wrap">
-    <h2 class="rv">A hundred coffee chats.<br><b>Zero referrals.</b></h2>
-    <p class="rv d1">A coffee chat does not get you a job, and that was never the point. If you only show up when you need something, people can feel it. Be useful first, stay in touch, and a wide circle that remembers you beats a small circle you exhaust.</p>
-  </div>
-</section>
-
 <!-- ————————— PRICE ————————— -->
 <section class="price-section" id="price">
   <div class="wrap">
@@ -2325,11 +2357,10 @@
         <p class="amt-note">Early bird, first 2 seats · then $349</p>
         <p class="desc">In the room with me. I walk the room the whole morning and look at your work as you build it.</p>
         <ul>
-          <li>Know which companies to go after, and why you</li>
-          <li>Your resume read like a hiring director reads it, and the rewrite started</li>
-          <li>Three warm contacts, with the first message drafted</li>
-          <li>A prep sheet for a real role, and the salary answer practised</li>
-          <li>Your Job OS page and a plan for your first week</li>
+          <li>Three people you already know, and a first note to each that's about them, not your ask</li>
+          <li>Your resume read the way a hiring manager reads it, with the rewrite started</li>
+          <li>A short list of companies, each with the problem you'd help them fix</li>
+          <li>A prep sheet for your next interview, round by round</li>
         </ul>
         <p class="inbox-line"><b>In the box, yours forever, with updates:</b> Setup &middot; Launch &middot; Today &middot; Story Miner &middot; Brand &middot; Teaser Video &middot; Aim &middot; Scout &middot; Audit &middot; Rewrite &middot; Tailor &middot; Pitch &middot; Circle &middot; Prep &middot; Offer &middot; Voice &amp; Tone &middot; Resume Formats</p>
         <p class="seat-alert"><b>5 seats only</b><span>Small on purpose &middot; sales close Jan 14</span></p>
@@ -2345,11 +2376,10 @@
         <p class="amt-note">Early bird, first 2 seats · then $249</p>
         <p class="desc">The same morning, live on video. Same kits, same steps, from wherever you are.</p>
         <ul>
-          <li>Know which companies to go after, and why you</li>
-          <li>Your resume read like a hiring director reads it, and the rewrite started</li>
-          <li>Three warm contacts, with the first message drafted</li>
-          <li>A prep sheet for a real role, and the salary answer practised</li>
-          <li>Your Job OS page and a plan for your first week</li>
+          <li>Three people you already know, and a first note to each that's about them, not your ask</li>
+          <li>Your resume read the way a hiring manager reads it, with the rewrite started</li>
+          <li>A short list of companies, each with the problem you'd help them fix</li>
+          <li>A prep sheet for your next interview, round by round</li>
         </ul>
         <p class="inbox-line"><b>In the box, yours forever, with updates:</b> Setup &middot; Launch &middot; Today &middot; Story Miner &middot; Brand &middot; Teaser Video &middot; Aim &middot; Scout &middot; Audit &middot; Rewrite &middot; Tailor &middot; Pitch &middot; Circle &middot; Prep &middot; Offer &middot; Voice &amp; Tone &middot; Resume Formats</p>
         <p class="seat-alert"><b>5 seats only</b><span>Small on purpose &middot; sales close Jan 14</span></p>
@@ -2418,7 +2448,7 @@
 <!-- ————————— BIG CTA ————————— -->
 <section class="cta-banner" id="cta">
   <div class="wrap cta-inner">
-    <h3>Stop sending resumes that get no reply.</h3>
+    <h3>Get your search read from the hiring side.</h3>
     <p>Jan 16 in Toronto or Jan 17 online. One morning, five seats each, and you walk out with your system running.</p>
     <div class="cta-row" style="justify-content:center;">
       <a class="btn lg" style="background:#fff; color:#1a1a18; border-color:#1a1a18;" href="https://luma.com/743dr3f5" target="_blank" rel="noopener">Toronto · Jan 16</a>
