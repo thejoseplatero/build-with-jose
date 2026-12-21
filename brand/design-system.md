@@ -36,6 +36,11 @@ If someone copied the palette and got everything else wrong, it would not look l
 3. **Solid offset shadows.** `4px 4px 0`, no blur, no alpha. It reads as printed, not floating. A blurred shadow is off-brand.
 4. **Mono eyebrows.** Uppercase, `letter-spacing: 0.16em`, orange, above the heading. This is the most recognisable single element.
 
+
+## The mark
+
+The logo is the **square full stop**: a lowercase serif letter with the orange square after it, on an ink tile. **b.** is Build with Jose, **j.** is Jose Platero. The full spec, the build geometry and the SVG files are in `brand/identity.md` and `brand/marks/`. The old 4x4 pixel mark is retired.
+
 ## Type
 
 | Role | Face | Where |
