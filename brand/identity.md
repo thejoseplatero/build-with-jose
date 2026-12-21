@@ -40,6 +40,8 @@ The orange square is a fill, so the rule that orange is never text does not appl
 - `*-paper.svg`: ink letter, no tile, for light grounds.
 - `*-on-dark.svg`: paper letter, no tile, for dark grounds and video.
 
+`brand/fonts/fraunces-mark.woff2` is a 4 KB lowercase subset of Fraunces at the mark axes, for typing the wordmark live on a page.
+
 ## The wordmark
 
 The name in lowercase Fraunces (same axes), followed by the orange square at x-height: **build with jose.** The square replaces the full stop; never add a second dot. In a site header, the tile sits left of the wordmark, gap `0.3` of the tile.
